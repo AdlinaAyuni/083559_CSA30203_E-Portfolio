@@ -1,0 +1,256 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fff8fb;
+    color: #29252a;
+    line-height: 1.6;
+}
+
+/* Navigation */
+
+header {
+    background: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f0e4e9;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #29252a;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #d97e9d;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #655d64;
+    font-size: 13px;
+    padding: 8px;
+    border-radius: 7px;
+}
+
+nav a:hover,
+nav a.active {
+    background: #fff0f5;
+    color: #b95e80;
+}
+
+/* Main layout */
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* Homepage hero */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.5fr 0.8fr;
+    gap: 30px;
+    align-items: center;
+    padding: 75px 0;
+}
+
+.subtitle {
+    color: #b95e80;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+.hero h1 span {
+    color: #c66e8e;
+}
+
+.hero h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.hero-text p:not(.subtitle) {
+    color: #777078;
+    max-width: 600px;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    background: #29252a;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #b95e80;
+}
+
+/* Profile */
+
+.profile-card {
+    background: white;
+    border: 1px solid #f0e4e9;
+    border-radius: 20px;
+    padding: 35px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(80, 40, 55, 0.06);
+}
+
+.profile-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: #e9a9bf;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 35px;
+    font-weight: bold;
+    margin: 0 auto 20px;
+}
+
+.profile-card p {
+    color: #777078;
+    font-size: 14px;
+    margin: 8px 0 15px;
+}
+
+.profile-card span {
+    background: #fff0f5;
+    color: #b95e80;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+/* Portfolio cards */
+
+.portfolio-section {
+    padding: 30px 0 70px;
+}
+
+.portfolio-section h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border: 1px solid #f0e4e9;
+    border-radius: 15px;
+    text-decoration: none;
+    color: #29252a;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #d97e9d;
+    box-shadow: 0 10px 25px rgba(80, 40, 55, 0.08);
+}
+
+.card span {
+    background: #fff0f5;
+    color: #b95e80;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.card h3 {
+    margin: 18px 0 8px;
+    font-size: 17px;
+}
+
+.card p {
+    color: #777078;
+    font-size: 13px;
+    min-height: 65px;
+}
+
+.card b {
+    color: #b95e80;
+    font-size: 13px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    background: white;
+    border-top: 1px solid #f0e4e9;
+    padding: 22px;
+    color: #888;
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 45px 0;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        gap: 4px;
+    }
+}
