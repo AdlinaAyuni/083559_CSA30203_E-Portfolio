@@ -5,11 +5,158 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Me | Adlina Ayuni</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Section A (About Me) Animations & Hover Line Accents */
+        @keyframes aboutFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .about-hero-animate {
+            animation: aboutFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .about-card {
+            position: relative;
+            overflow: hidden;
+            animation: aboutFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s ease,
+                        border-color 0.28s ease;
+        }
+
+        .about-card:nth-of-type(1) { animation-delay: 0.06s; }
+        .about-card:nth-of-type(2) { animation-delay: 0.14s; }
+        .about-card:nth-of-type(3) { animation-delay: 0.22s; }
+        .about-card:nth-of-type(4) { animation-delay: 0.30s; }
+
+        /* Animated bottom line when cursor hovers over an About card */
+        .about-card::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 3.5px;
+            background: linear-gradient(90deg, #d97e9d, #b95e80, #29252a);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .about-card:hover {
+            transform: translateY(-3px);
+            border-color: #e4bfd0;
+            box-shadow: 0 12px 26px rgba(185, 94, 128, 0.11);
+        }
+
+        .about-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Timeline hover line & lift */
+        .about-card .timeline-item {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.25s ease,
+                        border-color 0.25s ease,
+                        background 0.25s ease;
+        }
+
+        .about-card .timeline-item::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2.5px;
+            background: #d97e9d;
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.28s ease;
+        }
+
+        .about-card .timeline-item:hover {
+            background: #ffffff;
+            border-left-width: 5px;
+            border-left-color: #b95e80;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 18px rgba(185, 94, 128, 0.1);
+        }
+
+        .about-card .timeline-item:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Computing interest boxes with bottom line animation */
+        .about-card .interest-box {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.25s ease,
+                        border-color 0.25s ease,
+                        background 0.25s ease;
+        }
+
+        .about-card .interest-box::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #d97e9d, #b95e80);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.28s ease;
+        }
+
+        .about-card .interest-box:hover {
+            background: #ffffff;
+            border-color: #d97e9d;
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(185, 94, 128, 0.1);
+        }
+
+        .about-card .interest-box:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Skill tags subtle hover feedback */
+        .about-card .skill-tags span {
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .about-card .skill-tags span:hover {
+            background: #ffe6f0;
+            color: #b95e80;
+            border-color: #d97e9d;
+            transform: translateY(-2px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .about-hero-animate,
+            .about-card,
+            .about-card .timeline-item,
+            .about-card .interest-box,
+            .about-card .skill-tags span {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
 <body>
 
 <header>
-    <a href="index.html" class="logo">Adlina Ayuni<span>.</span></a>
+    <a href="index.html" class="logo">Adlina<span>.</span></a>
 
     <nav>
         <a href="index.html">Home</a>
@@ -17,151 +164,135 @@
         <a href="career-exploration.html">Career</a>
         <a href="selected-career.html">My Choice</a>
         <a href="future-prospects.html">Future</a>
-        <a href="skills-gaps.html">Skills</a>
+        <a href="skills.html">Skills</a>
         <a href="career-plan.html">Plan</a>
         <a href="reflection.html">Reflection</a>
         <a href="evidence.html">Evidence</a>
     </nav>
 </header>
 
+<!-- HERO SECTION -->
 <div class="page-hero">
-    <div class="page-hero-inner">
-        <section class="page-heading">
-            <p class="eyebrow">SECTION A</p>
-            <h1>About Me</h1>
-            <p>My Academic Background, Interests and Career Direction</p>
-        </section>
+    <div class="page-hero-inner about-hero-animate">
+        <div class="page-heading">
+            <p class="eyebrow">SECTION A · ABOUT ME</p>
+            <h1>Getting to Know <span>Adlina Ayuni</span></h1>
+            <p>
+                Final-year Computer Science (Software Development) student exploring
+                database systems, application development, and computer network security.
+            </p>
+        </div>
     </div>
 </div>
 
 <main class="page-container">
 
-    <section class="content-card">
-        <h2>01. Professional Introduction</h2>
+    <!-- PROFILE OVERVIEW -->
+    <section class="content-card about-card">
+        <div class="section-label">01 · BACKGROUND</div>
+        <h2>Who I Am &amp; What Drives Me</h2>
         <p>
-            Hello! I am a final-year Computer Science student specialising
-            in Software Development at Universiti Sultan Zainal Abidin
-            (UniSZA). Before pursuing my degree, I completed a Diploma
-            in Information Technology (Digital Technology) at Politeknik Seberang Perai.
+            I am a final-year Computer Science student majoring in Software Development.
+            Over the course of my studies and practical work, I have built systems,
+            worked with relational databases, and learned how applications depend on
+            reliable data and secure network connections.
         </p>
         <p>
-            Throughout my studies, I have gained knowledge and experience
-            in programming, database management and software development.
-            This portfolio presents my interests, skills and career
-            exploration, particularly in relation to network security.
+            I enjoy turning structured requirements into clean, practical solutions and
+            continuously improving how data is organized, queried, and protected.
         </p>
     </section>
 
-    <section class="content-card">
-        <h2>02. Academic Background</h2>
-
+    <!-- ACADEMIC TIMELINE -->
+    <section class="content-card about-card">
+        <div class="section-label">02 · JOURNEY</div>
+        <h2>Academic &amp; Practical Milestones</h2>
         <div class="timeline">
             <div class="timeline-item">
-                <span>Degree</span>
-                <h3>Universiti Sultan Zainal Abidin (UniSZA)</h3>
-                <p>Bachelor of Computer Science (Software Development)</p>
+                <span>DIPLOMA INTERNSHIP</span>
+                <h3>Web &amp; Database Foundation</h3>
+                <p>
+                    Independently built a company website using HTML, CSS, MySQL, and
+                    phpMyAdmin, gaining early hands-on database experience.
+                </p>
             </div>
 
             <div class="timeline-item">
-                <span>Diploma</span>
-                <h3>Politeknik Seberang Perai</h3>
-                <p>Diploma in Information Technology (Digital Technology)</p>
+                <span>UNDERGRADUATE STUDIES</span>
+                <h3>Software &amp; Systems Development</h3>
+                <p>
+                    Developed web, mobile, and data-driven applications while strengthening
+                    problem-solving, database design, and teamwork skills.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <span>SECURITY &amp; NETWORKING</span>
+                <h3>Security-Minded Thinking</h3>
+                <p>
+                    Explored network security concepts, access control, and how system
+                    vulnerabilities affect data and infrastructure.
+                </p>
+            </div>
+
+            <div class="timeline-item">
+                <span>CAREER DIRECTION</span>
+                <h3>Aiming for Database Administration</h3>
+                <p>
+                    Focused on growing my skills in SQL, MySQL administration, backup and
+                    recovery, and database security towards a DBA career.
+                </p>
             </div>
         </div>
     </section>
 
-    <section class="content-card">
-        <h2>03. Computing Interests</h2>
+    <!-- COMPUTING INTERESTS -->
+    <section class="content-card about-card">
+        <div class="section-label">03 · INTERESTS</div>
+        <h2>Computing Areas I Enjoy</h2>
         <div class="interest-grid">
             <div class="interest-box">
-                <h3>Database Management</h3>
+                <h3>Database Systems</h3>
                 <p>
-                    I am interested in database design, data organisation,
-                    ERD and working with SQL, MySQL and phpMyAdmin.
+                    Schema design, relational modeling, query structure, and keeping data
+                    accurate and accessible.
                 </p>
             </div>
 
             <div class="interest-box">
-                <h3>UI/UX Design</h3>
+                <h3>Software Development</h3>
                 <p>
-                    I enjoy designing user interfaces and exploring
-                    creative layouts using tools such as Canva and Figma.
+                    Building user-friendly web and mobile interfaces that connect smoothly
+                    with structured backend data.
                 </p>
             </div>
 
             <div class="interest-box">
-                <h3>Web & Application Development</h3>
+                <h3>Network &amp; Data Security</h3>
                 <p>
-                    I enjoy learning how websites and applications are
-                    designed and developed to solve real-world problems.
+                    Understanding access controls, safe connections, and protecting systems
+                    and data from threats.
                 </p>
             </div>
         </div>
     </section>
 
-    <section class="content-card">
-        <h2>04. Existing Skills</h2>
-
-        <h3>Technical Skills</h3>
+    <!-- CORE FOCUS TAGS -->
+    <section class="content-card about-card">
+        <div class="section-label">04 · HIGHLIGHTS</div>
+        <h2>Key Focus Areas</h2>
         <div class="skill-tags">
-            <span>HTML & CSS</span>
-            <span>JavaScript</span>
-            <span>PHP</span>
-            <span>Java</span>
-            <span>C++</span>
-            <span>Python</span>
-            <span>SQL</span>
-            <span>MySQL</span>
-            <span>Power BI</span>
-            <span>Linux</span>
-            <span>NetBeans</span>
-            <span>Android Studio</span>
-            <span>Figma</span>
-            <span>Canva</span>
-            <span>Microsoft Word</span>
-            <span>Microsoft Excel</span>
+            <span>Database Design &amp; SQL</span>
+            <span>MySQL &amp; phpMyAdmin</span>
+            <span>Web &amp; Mobile Development</span>
+            <span>Database &amp; Network Security</span>
+            <span>Team Collaboration</span>
+            <span>Continuous Learning</span>
         </div>
-
-        <h3>Personal Skills</h3>
-        <div class="skill-tags">
-            <span>Teamwork</span>
-            <span>Communication</span>
-            <span>Problem-solving</span>
-            <span>Time Management</span>
-        </div>
-    </section>
-
-    <section class="content-card">
-        <h2>05. Work Interests</h2>
-        <p>
-            I am interested in working in a technology-related environment
-            that involves creativity, problem-solving and system development.
-            I would enjoy tasks related to database management, UI design
-            and developing functional websites or applications.
-        </p>
-        <p>
-            I prefer work that combines technical knowledge with creative
-            thinking rather than focusing entirely on extensive coding.
-        </p>
-    </section>
-
-    <section class="content-card">
-        <h2>06. Initial Career Aspiration</h2>
-        <p>
-            At this stage, I am still exploring my future career options.
-            I am particularly interested in database-related roles,
-            such as Database Administrator, as this career connects
-            with my interest in databases and data organisation.
-        </p>
-        <p>
-            I also hope to improve my understanding of network security
-            because protecting information and maintaining secure
-            database systems are important in the computing industry.
-        </p>
     </section>
 
     <div class="page-navigation">
-        <a href="index.html" class="nav-button">← Home</a>
+        <a href="index.html" class="nav-button">← Back to Home</a>
         <a href="career-exploration.html" class="nav-button primary">Next: Section B →</a>
     </div>
 
