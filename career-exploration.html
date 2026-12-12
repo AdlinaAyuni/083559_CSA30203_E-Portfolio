@@ -14,7 +14,7 @@
     <nav>
         <a href="index.html">Home</a>
         <a href="about.html">About Me</a>
-        <a href="career.html" class="active">Career</a>
+        <a href="career-exploration.html" class="active">Career</a>
         <a href="selected-career.html">My Choice</a>
         <a href="future-prospects.html">Future</a>
         <a href="skills.html">Skills</a>
@@ -30,15 +30,15 @@
         <div class="career-hero-grid">
             <div class="page-heading">
                 <p class="eyebrow">SECTION B · CAREER EXPLORATION</p>
-                <h1>3 Security Paths, <span>Endless Possibilities</span></h1>
+                <h1>Exploring Security-Related <span>Career Pathways</span></h1>
                 <p>
-                    Take a peek inside three security-connected computing roles—Database
-                    Administrator, Cybersecurity Analyst, and Network Security Engineer—and
-                    see how each protects systems and networks in its own way.
+                    Switch between Database Administrator, Cybersecurity Analyst, and
+                    Network Security Engineer to compare responsibilities, technical skills,
+                    certifications, and computer network security relevance.
                 </p>
 
                 <div class="hero-actions">
-                    <a href="#explorer-zone" class="main-cta-btn">Play &amp; Explore Roles ↓</a>
+                    <a href="#explorer-zone" class="main-cta-btn">Explore Role Tabs ↓</a>
                     <a href="selected-career.html" class="secondary-cta-btn">See My Pick: DBA →</a>
                 </div>
             </div>
@@ -46,21 +46,16 @@
             <div class="career-visual-card">
                 <svg viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Three Security Career Pathways">
                     <rect x="16" y="16" width="228" height="158" rx="18" fill="#FFF8FB" stroke="#F0D8E2" stroke-width="2"/>
-                    <circle cx="72" cy="78" r="30" fill="#FFE6F0" stroke="#D97E9D" stroke-width="2"/>
-                    <text x="72" y="75" text-anchor="middle" fill="#29252A" font-family="Arial, sans-serif" font-size="11" font-weight="bold">DB</text>
-                    <text x="72" y="90" text-anchor="middle" fill="#B95E80" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">VAULT</text>
+                    <rect x="34" y="40" width="192" height="32" rx="16" fill="#FFE6F0" stroke="#D97E9D" stroke-width="1.5"/>
+                    <text x="130" y="60" text-anchor="middle" fill="#29252A" font-family="Arial, sans-serif" font-size="11" font-weight="bold">01 · Database Administrator</text>
 
-                    <circle cx="188" cy="78" r="30" fill="#FFF0F6" stroke="#D97E9D" stroke-width="2"/>
-                    <text x="188" y="75" text-anchor="middle" fill="#29252A" font-family="Arial, sans-serif" font-size="11" font-weight="bold">SOC</text>
-                    <text x="188" y="90" text-anchor="middle" fill="#B95E80" font-family="Arial, sans-serif" font-size="9.5" font-weight="bold">RADAR</text>
+                    <rect x="34" y="80" width="192" height="32" rx="16" fill="#FFFFFF" stroke="#D97E9D" stroke-width="1.5"/>
+                    <text x="130" y="100" text-anchor="middle" fill="#29252A" font-family="Arial, sans-serif" font-size="11" font-weight="bold">02 · Cybersecurity Analyst</text>
 
-                    <rect x="64" y="120" width="132" height="34" rx="17" fill="#29252A"/>
-                    <text x="130" y="141" text-anchor="middle" fill="#FFF0F5" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold">NET SHIELD</text>
-
-                    <line x1="98" y1="94" x2="112" y2="120" stroke="#D97E9D" stroke-width="2" stroke-dasharray="3 3"/>
-                    <line x1="162" y1="94" x2="148" y2="120" stroke="#D97E9D" stroke-width="2" stroke-dasharray="3 3"/>
+                    <rect x="34" y="120" width="192" height="32" rx="16" fill="#29252A"/>
+                    <text x="130" y="140" text-anchor="middle" fill="#FFF0F5" font-family="Arial, sans-serif" font-size="11" font-weight="bold">03 · Network Security Engineer</text>
                 </svg>
-                <p class="visual-caption">Data Vault · Threat Radar · Net Shield</p>
+                <p class="visual-caption">3 Security-Linked Pathways</p>
             </div>
         </div>
     </div>
@@ -68,176 +63,212 @@
 
 <main id="explorer-zone" class="page-container">
 
-    <!-- INTERACTIVE CAREER SWITCHER BAR -->
-    <section class="content-card explorer-bar-card">
-        <div class="explorer-top">
+    <!-- INTERACTIVE PATHWAY EXPLORER (PREVIEW UI STYLE) -->
+    <section class="content-card explorer-stage-card">
+        <div class="explorer-header">
             <div>
-                <div class="section-label">01 · INTERACTIVE PATHWAY PICKER</div>
-                <h2>Click a Role to Spotlight It</h2>
+                <div class="section-label">01 · INTERACTIVE PATHWAY EXPLORER</div>
+                <h2>Pick a Pathway to Inspect</h2>
             </div>
 
-            <div class="career-tabs" role="group" aria-label="Spotlight career pathway">
-                <button type="button" class="c-tab-btn active" data-role="all">All 3 Roles</button>
-                <button type="button" class="c-tab-btn" data-role="dba">🗄️ DBA</button>
-                <button type="button" class="c-tab-btn" data-role="analyst">🕵️ Security Analyst</button>
-                <button type="button" class="c-tab-btn" data-role="netsec">🛡️ Network Security</button>
+            <div class="role-switcher" role="tablist" aria-label="Career pathways">
+                <button type="button" class="role-pill-btn active" data-target="dba">01 · DBA</button>
+                <button type="button" class="role-pill-btn" data-target="analyst">02 · Cybersecurity Analyst</button>
+                <button type="button" class="role-pill-btn" data-target="netsec">03 · Network Security Engineer</button>
             </div>
         </div>
-        <p class="explorer-hint">
-            Tip: Click any button above to highlight one pathway or view all three side by side.
-        </p>
-    </section>
 
-    <!-- PATHWAY 1: DATABASE ADMINISTRATOR -->
-    <section class="content-card creative-role-card" data-career="dba">
-        <div class="role-banner">
-            <div class="role-title-group">
-                <span class="role-emoji-badge">🗄️</span>
-                <div>
-                    <div class="section-label">PATHWAY 01 · DATA VAULT GUARDIAN</div>
-                    <h2>Database Administrator (DBA)</h2>
+        <!-- PANEL 1: DATABASE ADMINISTRATOR -->
+        <div class="role-panel active" id="panel-dba">
+            <div class="panel-top-banner">
+                <div class="panel-title-wrap">
+                    <div class="svg-icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                            <ellipse cx="12" cy="6" rx="8" ry="3" stroke="#B95E80" stroke-width="2"/>
+                            <path d="M4 6V12C4 13.7 7.6 15 12 15C16.4 15 20 13.7 20 12V6" stroke="#B95E80" stroke-width="2"/>
+                            <path d="M4 12V18C4 19.7 7.6 21 12 21C16.4 21 20 19.7 20 18V12" stroke="#29252A" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="mini-code">PATHWAY 01</span>
+                        <h3>Database Administrator (DBA)</h3>
+                    </div>
+                </div>
+                <span class="focus-badge">Data Integrity &amp; Access Safety</span>
+            </div>
+
+            <div class="panel-split">
+                <div class="panel-box">
+                    <h4>Job Description &amp; Main Responsibilities</h4>
+                    <p>
+                        A DBA designs, sets up, maintains, and troubleshoots databases so stored
+                        information stays accurate, fast to retrieve, and reliable. Main duties
+                        include schema design, query and performance tuning, user permission
+                        management, and regular backup and recovery testing.
+                    </p>
+                </div>
+
+                <div class="panel-box pink-tint">
+                    <h4>Relation to Computer Network Security</h4>
+                    <p>
+                        Applications and users reach databases over networks. DBAs strengthen
+                        security by restricting database ports and allowed hosts, applying
+                        least-privilege roles, supporting encrypted connections, and keeping
+                        tested recovery backups against data loss or ransomware.
+                    </p>
                 </div>
             </div>
-            <span class="vibe-tag">Vibe: Tidy Data &amp; Safe Storage</span>
-        </div>
 
-        <div class="bento-top-row">
-            <div class="bento-main">
-                <h3>What You Do &amp; Main Responsibilities</h3>
-                <p>
-                    A DBA designs, sets up, maintains, and troubleshoots databases so stored
-                    information stays accurate, fast to retrieve, and available when needed.
-                    Key tasks include schema design, query/performance tuning, managing user
-                    permissions, and running regular backups and recovery tests.
-                </p>
-            </div>
-
-            <div class="bento-accent">
-                <h3>Link to Computer Network Security</h3>
-                <p>
-                    Apps and users reach databases over networks. DBAs tighten security by
-                    limiting database ports and network access, applying least-privilege
-                    roles, supporting encrypted connections, and keeping tested backups against
-                    data loss or ransomware.
-                </p>
-            </div>
-        </div>
-
-        <div class="bento-bottom-row">
-            <div class="mini-info-box">
-                <h4>⚡ Technical Skills</h4>
-                <p>SQL &amp; relational DBs (MySQL, PostgreSQL), data modeling, OS &amp; scripting basics, access &amp; backup habits.</p>
-            </div>
-            <div class="mini-info-box">
-                <h4>🎓 Certs &amp; Study</h4>
-                <p>CS/IT degree plus foundational database or cloud data paths (e.g., Oracle, Azure Data, MySQL).</p>
-            </div>
-            <div class="mini-info-box">
-                <h4>🏢 Workplaces</h4>
-                <p>Banks, healthcare, e-commerce, universities &amp; IT teams (Junior DBA, DB Support, Data Ops).</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- PATHWAY 2: CYBERSECURITY ANALYST -->
-    <section class="content-card creative-role-card" data-career="analyst">
-        <div class="role-banner">
-            <div class="role-title-group">
-                <span class="role-emoji-badge">🕵️</span>
-                <div>
-                    <div class="section-label">PATHWAY 02 · THREAT DETECTIVE</div>
-                    <h2>Cybersecurity Analyst</h2>
+            <div class="panel-triple">
+                <div class="detail-tile">
+                    <strong>Technical Skills &amp; Knowledge</strong>
+                    <p>SQL &amp; relational DBs (MySQL, PostgreSQL), ERD modeling, OS &amp; basic scripting, access &amp; backup habits.</p>
+                </div>
+                <div class="detail-tile">
+                    <strong>Certifications &amp; Qualifications</strong>
+                    <p>CS/IT degree plus foundational database or cloud data credentials (e.g., Oracle, Azure Data, MySQL).</p>
+                </div>
+                <div class="detail-tile">
+                    <strong>Opportunities &amp; Workplaces</strong>
+                    <p>Junior DBA, Database Support, or Data Ops in banks, healthcare, e-commerce, universities, and IT teams.</p>
                 </div>
             </div>
-            <span class="vibe-tag">Vibe: Spotting Clues &amp; Fast Action</span>
         </div>
 
-        <div class="bento-top-row">
-            <div class="bento-main">
-                <h3>What You Do &amp; Main Responsibilities</h3>
-                <p>
-                    A Cybersecurity Analyst watches systems and networks for suspicious activity,
-                    investigates security alerts, and helps respond to cyber incidents. They
-                    review logs, check for weak spots, and help teams follow security rules.
-                </p>
+        <!-- PANEL 2: CYBERSECURITY ANALYST -->
+        <div class="role-panel" id="panel-analyst">
+            <div class="panel-top-banner">
+                <div class="panel-title-wrap">
+                    <div class="svg-icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                            <circle cx="11" cy="11" r="7" stroke="#B95E80" stroke-width="2"/>
+                            <path d="M16.5 16.5L21 21" stroke="#29252A" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="mini-code">PATHWAY 02</span>
+                        <h3>Cybersecurity Analyst</h3>
+                    </div>
+                </div>
+                <span class="focus-badge">Threat Detection &amp; Response</span>
             </div>
 
-            <div class="bento-accent">
-                <h3>Link to Computer Network Security</h3>
-                <p>
-                    Network traffic and firewall or device logs often reveal early attack signs.
-                    Analysts monitor network alerts, trace unusual IP or login activity, and
-                    help stop threats quickly before they reach critical servers or databases.
-                </p>
-            </div>
-        </div>
+            <div class="panel-split">
+                <div class="panel-box">
+                    <h4>Job Description &amp; Main Responsibilities</h4>
+                    <p>
+                        A Cybersecurity Analyst monitors systems and networks for suspicious
+                        activity, investigates security alerts, reviews logs, checks for weak
+                        spots, and helps teams respond to cyber incidents and follow security policies.
+                    </p>
+                </div>
 
-        <div class="bento-bottom-row">
-            <div class="mini-info-box">
-                <h4>⚡ Technical Skills</h4>
-                <p>TCP/IP networking basics, OS fundamentals, common threats (phishing, malware), log &amp; SIEM monitoring.</p>
-            </div>
-            <div class="mini-info-box">
-                <h4>🎓 Certs &amp; Study</h4>
-                <p>Computing/security degree plus entry security certs like CompTIA Security+ or ISC2 CC.</p>
-            </div>
-            <div class="mini-info-box">
-                <h4>🏢 Workplaces</h4>
-                <p>SOC teams, MSSPs, finance, government &amp; enterprises (SOC Analyst, InfoSec Analyst).</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- PATHWAY 3: NETWORK SECURITY ENGINEER -->
-    <section class="content-card creative-role-card" data-career="netsec">
-        <div class="role-banner">
-            <div class="role-title-group">
-                <span class="role-emoji-badge">🛡️</span>
-                <div>
-                    <div class="section-label">PATHWAY 03 · PERIMETER ARCHITECT</div>
-                    <h2>Network Security Engineer</h2>
+                <div class="panel-box pink-tint">
+                    <h4>Relation to Computer Network Security</h4>
+                    <p>
+                        Network traffic, firewall logs, and endpoint alerts often show early
+                        signs of an attack, allowing analysts to trace suspicious logins or IPs
+                        and contain threats quickly before they spread to servers or databases.
+                    </p>
                 </div>
             </div>
-            <span class="vibe-tag">Vibe: Building Strong Network Walls</span>
-        </div>
 
-        <div class="bento-top-row">
-            <div class="bento-main">
-                <h3>What You Do &amp; Main Responsibilities</h3>
-                <p>
-                    A Network Security Engineer plans, configures, and maintains secure network
-                    setups to protect traffic across an organization. Core duties include
-                    managing firewalls, VPNs, network zones/segmentation, and intrusion controls.
-                </p>
-            </div>
-
-            <div class="bento-accent">
-                <h3>Link to Computer Network Security</h3>
-                <p>
-                    This role directly shapes network defense—deciding which traffic can pass,
-                    separating sensitive zones (like database or server subnets), and keeping
-                    network links safe from interception or unauthorized entry.
-                </p>
+            <div class="panel-triple">
+                <div class="detail-tile">
+                    <strong>Technical Skills &amp; Knowledge</strong>
+                    <p>TCP/IP networking basics, operating systems, common attacks (phishing, malware), log &amp; SIEM analysis.</p>
+                </div>
+                <div class="detail-tile">
+                    <strong>Certifications &amp; Qualifications</strong>
+                    <p>Computing/security degree plus entry security certs such as CompTIA Security+ or ISC2 CC.</p>
+                </div>
+                <div class="detail-tile">
+                    <strong>Opportunities &amp; Workplaces</strong>
+                    <p>SOC Analyst, Information Security Analyst, or Threat Monitoring in MSSPs, finance, government, and enterprises.</p>
+                </div>
             </div>
         </div>
 
-        <div class="bento-bottom-row">
-            <div class="mini-info-box">
-                <h4>⚡ Technical Skills</h4>
-                <p>Routing, switching, subnets, VLANs, VPNs, firewall/ACL setup, network troubleshooting.</p>
+        <!-- PANEL 3: NETWORK SECURITY ENGINEER -->
+        <div class="role-panel" id="panel-netsec">
+            <div class="panel-top-banner">
+                <div class="panel-title-wrap">
+                    <div class="svg-icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3L20 6.5V12C20 17 16.6 20.4 12 22C7.4 20.4 4 17 4 12V6.5L12 3Z" stroke="#B95E80" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M9 12L11 14L15 10" stroke="#29252A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="mini-code">PATHWAY 03</span>
+                        <h3>Network Security Engineer</h3>
+                    </div>
+                </div>
+                <span class="focus-badge">Secure Network Defense</span>
             </div>
-            <div class="mini-info-box">
-                <h4>🎓 Certs &amp; Study</h4>
-                <p>CS/Networking/Cybersecurity degree plus credentials like Cisco CCNA or CompTIA Network+/Security+.</p>
+
+            <div class="panel-split">
+                <div class="panel-box">
+                    <h4>Job Description &amp; Main Responsibilities</h4>
+                    <p>
+                        A Network Security Engineer designs, configures, and maintains secure
+                        network setups—managing firewalls, VPNs, network segmentation, and
+                        intrusion controls to protect organizational traffic.
+                    </p>
+                </div>
+
+                <div class="panel-box pink-tint">
+                    <h4>Relation to Computer Network Security</h4>
+                    <p>
+                        This role directly controls allowed network traffic, isolates sensitive
+                        subnets (such as database or server zones), and keeps network links safe
+                        from interception or unauthorized entry.
+                    </p>
+                </div>
             </div>
-            <div class="mini-info-box">
-                <h4>🏢 Workplaces</h4>
-                <p>Telcos, data centers, enterprise IT &amp; system integrators (Network/Security Engineer).</p>
+
+            <div class="panel-triple">
+                <div class="detail-tile">
+                    <strong>Technical Skills &amp; Knowledge</strong>
+                    <p>Routing, switching, subnets, VLANs, VPNs, firewall/ACL configuration, network troubleshooting.</p>
+                </div>
+                <div class="detail-tile">
+                    <strong>Certifications &amp; Qualifications</strong>
+                    <p>CS/Networking/Cybersecurity degree plus credentials such as Cisco CCNA or CompTIA Network+/Security+.</p>
+                </div>
+                <div class="detail-tile">
+                    <strong>Opportunities &amp; Workplaces</strong>
+                    <p>Junior Network Engineer, Network Security Engineer, or Infrastructure Support in telcos, data centers, and IT teams.</p>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- REFERENCES -->
+    <!-- AT A GLANCE COMPARISON -->
+    <section class="content-card">
+        <div class="section-label">02 · AT A GLANCE</div>
+        <h2>How the Three Roles Work Together</h2>
+
+        <div class="compare-strip">
+            <div class="compare-mini">
+                <span class="step-pill">01 · DBA</span>
+                <h3>Protects Data &amp; Access</h3>
+                <p>Focuses on structured data, least-privilege permissions, query speed, and backups.</p>
+            </div>
+            <div class="compare-mini">
+                <span class="step-pill">02 · Analyst</span>
+                <h3>Watches &amp; Investigates</h3>
+                <p>Focuses on security alerts, traffic logs, suspicious activity, and incident response.</p>
+            </div>
+            <div class="compare-mini">
+                <span class="step-pill">03 · NetSec Engineer</span>
+                <h3>Secures Network Paths</h3>
+                <p>Focuses on firewalls, VPNs, network segmentation, and traffic rules.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- RELIABLE REFERENCES -->
     <section class="content-card">
         <div class="section-label">REFERENCES</div>
         <h2>Reliable Career &amp; Security Sources</h2>
@@ -272,28 +303,18 @@
 </footer>
 
 <script>
-    const tabButtons = document.querySelectorAll('.c-tab-btn');
-    const careerCards = document.querySelectorAll('.creative-role-card');
+    const pillBtns = document.querySelectorAll('.role-pill-btn');
+    const rolePanels = document.querySelectorAll('.role-panel');
 
-    tabButtons.forEach((btn) => {
+    pillBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-            tabButtons.forEach((b) => b.classList.remove('active'));
+            const target = btn.getAttribute('data-target');
+
+            pillBtns.forEach((b) => b.classList.remove('active'));
             btn.classList.add('active');
 
-            const chosen = btn.getAttribute('data-role');
-
-            careerCards.forEach((card) => {
-                const cardRole = card.getAttribute('data-career');
-                card.classList.remove('is-spotlight', 'is-muted');
-
-                if (chosen === 'all') {
-                    return;
-                }
-                if (cardRole === chosen) {
-                    card.classList.add('is-spotlight');
-                } else {
-                    card.classList.add('is-muted');
-                }
+            rolePanels.forEach((panel) => {
+                panel.classList.toggle('active', panel.id === 'panel-' + target);
             });
         });
     });
