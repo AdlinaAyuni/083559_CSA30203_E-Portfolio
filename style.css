@@ -513,195 +513,6 @@ footer {
 }
 
 /* =========================================
-   Section B: Creative Bento & Switcher Styles
-   ========================================= */
-
-.explorer-bar-card {
-    background: linear-gradient(135deg, #fffdfd 0%, #fff4f8 100%);
-    border-top: 4px solid #d97e9d;
-}
-
-.explorer-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-
-.explorer-top h2 {
-    margin-bottom: 0 !important;
-    padding-bottom: 0 !important;
-    border-bottom: none !important;
-}
-
-.career-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.c-tab-btn {
-    background: white;
-    color: #4a434b;
-    border: 1px solid #e8cdd9;
-    padding: 8px 14px;
-    border-radius: 20px;
-    font-size: 12.5px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.c-tab-btn:hover {
-    border-color: #d97e9d;
-    color: #b95e80;
-    transform: translateY(-1px);
-}
-
-.c-tab-btn.active {
-    background: #29252a;
-    color: #fff8fb;
-    border-color: #29252a;
-}
-
-.explorer-hint {
-    margin-top: 12px !important;
-    font-size: 13px !important;
-    color: #777078 !important;
-}
-
-.creative-role-card {
-    border-left: 5px solid #d97e9d;
-    transition: 0.25s;
-}
-
-.creative-role-card.is-spotlight {
-    border-color: #b95e80;
-    box-shadow: 0 14px 30px rgba(185, 94, 128, 0.14);
-    transform: translateY(-2px);
-}
-
-.creative-role-card.is-muted {
-    opacity: 0.42;
-}
-
-.role-banner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding-bottom: 14px;
-    margin-bottom: 16px;
-    border-bottom: 1px solid #f5e6ed;
-}
-
-.role-title-group {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.role-emoji-badge {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    background: #fff0f5;
-    border: 1px solid #f0d8e2;
-    display: grid;
-    place-items: center;
-    font-size: 21px;
-    flex-shrink: 0;
-}
-
-.role-banner h2 {
-    margin: 0 !important;
-    padding: 0 !important;
-    border: none !important;
-}
-
-.vibe-tag {
-    background: #29252a;
-    color: #fff8fb;
-    font-size: 11.5px;
-    font-weight: bold;
-    padding: 6px 13px;
-    border-radius: 20px;
-}
-
-.bento-top-row {
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    gap: 16px;
-    margin-bottom: 14px;
-}
-
-.bento-main {
-    background: #fff8fb;
-    border: 1px solid #f0e4e9;
-    border-radius: 14px;
-    padding: 18px;
-}
-
-.bento-accent {
-    background: #fff0f6;
-    border: 1px solid #ecd0dc;
-    border-radius: 14px;
-    padding: 18px;
-}
-
-.bento-main h3,
-.bento-accent h3 {
-    margin: 0 0 8px !important;
-    font-size: 15.5px;
-    color: #29252a;
-}
-
-.bento-main p,
-.bento-accent p {
-    font-size: 13.5px;
-    margin: 0 !important;
-}
-
-.bento-bottom-row {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-}
-
-.mini-info-box {
-    background: white;
-    border: 1px solid #f0e4e9;
-    border-radius: 12px;
-    padding: 14px;
-}
-
-.mini-info-box h4 {
-    margin: 0 0 6px;
-    font-size: 13.5px;
-    color: #b95e80;
-}
-
-.mini-info-box p {
-    font-size: 12.8px;
-    margin: 0 !important;
-    color: #5c545b;
-}
-
-@media (max-width: 900px) {
-    .bento-bottom-row {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 768px) {
-    .bento-top-row {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* =========================================
    Section C: Selected Career (DBA) Styles
    ========================================= */
 
@@ -1464,12 +1275,190 @@ footer {
     margin-top: 18px;
 }
 
+/* =========================================
+   Section B: Creative Bento & Switcher Styles
+   ========================================= */
+
+.explorer-bar-card {
+    background: linear-gradient(135deg, #fffdfd 0%, #fff4f8 100%);
+    border-top: 4px solid #d97e9d;
+}
+
+.explorer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.explorer-top h2 {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom: none !important;
+}
+
+.career-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.c-tab-btn {
+    background: white;
+    color: #4a434b;
+    border: 1px solid #e8cdd9;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.c-tab-btn:hover {
+    border-color: #d97e9d;
+    color: #b95e80;
+    transform: translateY(-1px);
+}
+
+.c-tab-btn.active {
+    background: #29252a;
+    color: #fff8fb;
+    border-color: #29252a;
+}
+
+.explorer-hint {
+    margin-top: 12px !important;
+    font-size: 13px !important;
+    color: #777078 !important;
+}
+
+.creative-role-card {
+    border-left: 5px solid #d97e9d;
+    transition: 0.25s;
+}
+
+.creative-role-card.is-spotlight {
+    border-color: #b95e80;
+    box-shadow: 0 14px 30px rgba(185, 94, 128, 0.14);
+    transform: translateY(-2px);
+}
+
+.creative-role-card.is-muted {
+    opacity: 0.42;
+}
+
+.role-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #f5e6ed;
+}
+
+.role-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.role-emoji-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #fff0f5;
+    border: 1px solid #f0d8e2;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.role-banner h2 {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+}
+
+.vibe-tag {
+    background: #29252a;
+    color: #fff8fb;
+    font-size: 11.5px;
+    font-weight: bold;
+    padding: 6px 13px;
+    border-radius: 20px;
+}
+
+.bento-top-row {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.bento-main {
+    background: #fff8fb;
+    border: 1px solid #f0e4e9;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.bento-accent {
+    background: #fff0f6;
+    border: 1px solid #ecd0dc;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.bento-main h3,
+.bento-accent h3 {
+    margin: 0 0 8px !important;
+    font-size: 15.5px;
+    color: #29252a;
+}
+
+.bento-main p,
+.bento-accent p {
+    font-size: 13.5px;
+    margin: 0 !important;
+}
+
+.bento-bottom-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.mini-info-box {
+    background: white;
+    border: 1px solid #f0e4e9;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.mini-info-box h4 {
+    margin: 0 0 6px;
+    font-size: 13.5px;
+    color: #b95e80;
+}
+
+.mini-info-box p {
+    font-size: 12.8px;
+    margin: 0 !important;
+    color: #5c545b;
+}
+
 /* Responsive adjustments for Inner Sections */
 
 @media (max-width: 900px) {
     .strength-grid,
     .gap-cards-grid,
-    .roadmap-pillars {
+    .roadmap-pillars,
+    .bento-bottom-row {
         grid-template-columns: 1fr;
     }
 }
@@ -1481,7 +1470,8 @@ footer {
     .responsibility-list,
     .suitability-grid,
     .goals-grid,
-    .future-split {
+    .future-split,
+    .bento-top-row {
         grid-template-columns: 1fr;
     }
 
