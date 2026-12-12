@@ -1155,6 +1155,7 @@ footer {
     border-left: 4px solid #d97e9d;
     border-radius: 14px;
     padding: 18px 20px;
+    transition: opacity 0.2s;
 }
 
 .step-badge {
@@ -1177,6 +1178,90 @@ footer {
 .roadmap-step p {
     font-size: 13.5px;
     margin: 0;
+}
+
+/* =========================================
+   Interactive Buttons & Roadmap Filter (Section F)
+   ========================================= */
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.main-cta-btn {
+    display: inline-block;
+    background: #29252a;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.main-cta-btn:hover {
+    background: #b95e80;
+    transform: translateY(-2px);
+}
+
+.secondary-cta-btn {
+    display: inline-block;
+    background: white;
+    color: #b95e80;
+    border: 1px solid #e6bfd0;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.secondary-cta-btn:hover {
+    background: #fff0f5;
+    border-color: #d97e9d;
+}
+
+.filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.filter-btn {
+    background: #fff8fb;
+    color: #4a434b;
+    border: 1px solid #ecd6e0;
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-btn:hover {
+    border-color: #d97e9d;
+    color: #b95e80;
+}
+
+.filter-btn.active {
+    background: #29252a;
+    color: white;
+    border-color: #29252a;
+}
+
+.roadmap-step.is-dimmed {
+    opacity: 0.35;
+}
+
+.card-cta-row {
+    margin-top: 18px;
 }
 
 /* Responsive adjustments for Inner Sections */
