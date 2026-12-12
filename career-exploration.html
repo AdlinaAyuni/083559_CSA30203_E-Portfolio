@@ -5,6 +5,238 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Career Exploration | Adlina Ayuni</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Section B Interactive Tab & Bento Card Styling */
+        .explorer-stage-card {
+            border-top: 4px solid #d97e9d;
+            background: linear-gradient(180deg, #fffdfd 0%, #ffffff 100%);
+        }
+
+        .explorer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #f4e6ec;
+        }
+
+        .explorer-header h2 {
+            margin-bottom: 0 !important;
+            padding-bottom: 0 !important;
+            border-bottom: none !important;
+        }
+
+        .role-switcher {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .role-pill-btn {
+            background: #fff8fb;
+            color: #4a434b;
+            border: 1px solid #e6cad6;
+            padding: 9px 16px;
+            border-radius: 22px;
+            font-size: 12.5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .role-pill-btn:hover {
+            border-color: #d97e9d;
+            color: #b95e80;
+            transform: translateY(-1px);
+        }
+
+        .role-pill-btn.active {
+            background: #29252a;
+            color: #fff8fb;
+            border-color: #29252a;
+            box-shadow: 0 6px 14px rgba(41, 37, 42, 0.16);
+        }
+
+        .role-panel {
+            display: none;
+        }
+
+        .role-panel.active {
+            display: block;
+        }
+
+        .panel-top-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #fff4f8;
+            border: 1px solid #efd5e0;
+            border-left: 5px solid #d97e9d;
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+        }
+
+        .panel-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .svg-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            background: #ffffff;
+            border: 1px solid #ebd0dc;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .mini-code {
+            display: inline-block;
+            background: #29252a;
+            color: #fff8fb;
+            font-size: 10.5px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-bottom: 4px;
+        }
+
+        .panel-top-banner h3 {
+            margin: 0 !important;
+            font-size: 19px;
+            color: #29252a;
+        }
+
+        .focus-badge {
+            background: #ffffff;
+            color: #b95e80;
+            border: 1px solid #e8c9d6;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 6px 13px;
+            border-radius: 20px;
+        }
+
+        .panel-split {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .panel-box {
+            background: #fff8fb;
+            border: 1px solid #f0e4e9;
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .panel-box.pink-tint {
+            background: #fff0f6;
+            border-color: #ebd0dc;
+        }
+
+        .panel-box h4 {
+            margin: 0 0 8px;
+            font-size: 14.5px;
+            color: #29252a;
+        }
+
+        .panel-box p {
+            font-size: 13.5px;
+            margin: 0 !important;
+            color: #524a52;
+        }
+
+        .panel-triple {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .detail-tile {
+            background: #ffffff;
+            border: 1px solid #f0e4e9;
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .detail-tile strong {
+            display: block;
+            font-size: 13.5px;
+            color: #b95e80;
+            margin-bottom: 6px;
+        }
+
+        .detail-tile p {
+            font-size: 13px;
+            margin: 0 !important;
+            color: #524a52;
+        }
+
+        .compare-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .compare-mini {
+            background: #fff8fb;
+            border: 1px solid #f0e4e9;
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .step-pill {
+            display: inline-block;
+            background: #fff0f5;
+            color: #b95e80;
+            border: 1px solid #f0d8e2;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .compare-mini h3 {
+            margin: 0 0 6px !important;
+            font-size: 15.5px;
+        }
+
+        .compare-mini p {
+            font-size: 13px;
+            margin: 0 !important;
+        }
+
+        @media (max-width: 900px) {
+            .panel-triple,
+            .compare-strip {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .panel-split {
+                grid-template-columns: 1fr;
+            }
+
+            .explorer-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -63,7 +295,7 @@
 
 <main id="explorer-zone" class="page-container">
 
-    <!-- INTERACTIVE PATHWAY EXPLORER (PREVIEW UI STYLE) -->
+    <!-- INTERACTIVE PATHWAY EXPLORER -->
     <section class="content-card explorer-stage-card">
         <div class="explorer-header">
             <div>
