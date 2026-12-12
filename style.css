@@ -511,3 +511,333 @@ footer {
         gap: 4px;
     }
 }
+
+/* =========================================
+   Section C: Selected Career (DBA) Styles
+   ========================================= */
+
+.career-hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.9fr;
+    gap: 28px;
+    align-items: center;
+}
+
+.page-heading h1 span {
+    color: #c66e8e;
+}
+
+.hero-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.hero-badges span {
+    background: white;
+    color: #b95e80;
+    border: 1px solid #f0d8e2;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12.5px;
+    font-weight: bold;
+}
+
+.career-visual-card {
+    background: white;
+    border: 1px solid #f0e4e9;
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    box-shadow: 0 10px 26px rgba(185, 94, 128, 0.08);
+}
+
+.career-visual-card svg {
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    display: block;
+    margin: 0 auto 8px;
+}
+
+.visual-caption {
+    font-size: 12px;
+    font-weight: bold;
+    color: #777078;
+}
+
+.section-label {
+    color: #b95e80;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.8px;
+    margin-bottom: 6px;
+}
+
+.section-intro {
+    margin-bottom: 20px !important;
+}
+
+/* Quote & Motivation Card */
+
+.highlight-quote-card {
+    border-top: 4px solid #d97e9d;
+}
+
+.career-quote {
+    background: #fff8fb;
+    border-left: 4px solid #d97e9d;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 14px 0 18px;
+    font-size: 15.5px;
+    font-style: italic;
+    color: #29252a;
+}
+
+.two-col-text {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* Network Security 4-Card Grid */
+
+.security-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.security-box {
+    background: #fff8fb;
+    border: 1px solid #f0e4e9;
+    border-radius: 14px;
+    padding: 20px;
+    transition: 0.25s;
+}
+
+.security-box:hover {
+    background: white;
+    border-color: #d97e9d;
+    box-shadow: 0 8px 20px rgba(185, 94, 128, 0.08);
+}
+
+.icon-badge {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #fff0f5;
+    border: 1px solid #f3d7e2;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.security-box h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #29252a;
+}
+
+.security-box p {
+    font-size: 13.5px;
+    margin: 0;
+}
+
+/* DBA Responsibilities List */
+
+.responsibility-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.resp-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: #fff8fb;
+    border: 1px solid #f0e4e9;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.resp-num {
+    background: #29252a;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+.resp-item h3 {
+    margin: 0 0 5px;
+    font-size: 15px;
+}
+
+.resp-item p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Career Suitability */
+
+.suitability-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.suitability-box {
+    background: #fff8fb;
+    border: 1px solid #f0e4e9;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.suitability-box h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.suitability-box.strength h3 {
+    color: #29252a;
+}
+
+.suitability-box.improve h3 {
+    color: #b95e80;
+}
+
+.suitability-box p {
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.gap-tags span {
+    background: white;
+    border: 1px dashed #d97e9d;
+    color: #5c545b;
+}
+
+/* Short-Term & Long-Term Goals */
+
+.goals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.goal-card {
+    background: #fff8fb;
+    border: 1px solid #f0e4e9;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.goal-badge {
+    display: inline-block;
+    background: #fff0f5;
+    color: #b95e80;
+    border: 1px solid #f3d7e2;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    padding: 4px 11px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.goal-card h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+}
+
+.styled-list {
+    padding-left: 18px;
+    color: #5c545b;
+    font-size: 14px;
+}
+
+.styled-list li {
+    margin-bottom: 8px;
+}
+
+.styled-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Vertical Action Plan Timeline */
+
+.vertical-timeline {
+    position: relative;
+    padding-left: 28px;
+    border-left: 2px solid #f0d8e2;
+    margin-left: 8px;
+}
+
+.v-timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.v-timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.v-marker {
+    position: absolute;
+    left: -36px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #d97e9d;
+    border: 3px solid #fff0f5;
+    box-shadow: 0 0 0 2px #d97e9d;
+}
+
+.v-content {
+    background: #fff8fb;
+    border: 1px solid #f0e4e9;
+    border-radius: 12px;
+    padding: 16px 20px;
+}
+
+.v-period {
+    display: inline-block;
+    background: #fff0f5;
+    color: #b95e80;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+}
+
+.v-content h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.v-content p {
+    font-size: 13.5px;
+    margin: 0;
+}
+
+/* Responsive adjustments for Section C */
+
+@media (max-width: 768px) {
+    .career-hero-grid,
+    .two-col-text,
+    .security-grid,
+    .responsibility-list,
+    .suitability-grid,
+    .goals-grid {
+        grid-template-columns: 1fr;
+    }
+}
