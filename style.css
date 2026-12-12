@@ -941,7 +941,117 @@ footer {
     text-decoration: underline;
 }
 
+/* =========================================
+   Section E: Skills & Competency Gaps Styles
+   ========================================= */
+
+.strength-grid,
+.gap-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.strength-card,
+.gap-card {
+    background: #fff8fb;
+    border: 1px solid #f0e4e9;
+    border-radius: 14px;
+    padding: 20px;
+    transition: 0.25s;
+}
+
+.strength-card:hover,
+.gap-card:hover {
+    background: white;
+    border-color: #d97e9d;
+    box-shadow: 0 8px 20px rgba(185, 94, 128, 0.08);
+}
+
+.strength-card h3,
+.gap-card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #29252a;
+}
+
+.strength-card p,
+.gap-card p {
+    font-size: 13.5px;
+    margin-bottom: 12px;
+}
+
+.gap-tag {
+    display: inline-block;
+    background: #fff0f5;
+    color: #b95e80;
+    border: 1px solid #f3d7e2;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.competency-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+}
+
+.competency-table th {
+    background: #fff0f5;
+    color: #b95e80;
+    text-align: left;
+    padding: 13px 14px;
+    border-bottom: 2px solid #f0d8e2;
+    white-space: nowrap;
+}
+
+.competency-table td {
+    padding: 13px 14px;
+    border-bottom: 1px solid #f2e6ec;
+    color: #5c545b;
+    vertical-align: top;
+}
+
+.competency-table tr:last-child td {
+    border-bottom: none;
+}
+
+.competency-table tbody tr:hover {
+    background: #fffbfd;
+}
+
+.level-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.level-mid {
+    background: #fff0f5;
+    color: #b95e80;
+    border: 1px solid #f3d7e2;
+}
+
+.level-basic {
+    background: #f3f0f2;
+    color: #4a434b;
+    border: 1px solid #e2d8de;
+}
+
 /* Responsive adjustments for Inner Sections */
+
+@media (max-width: 900px) {
+    .strength-grid,
+    .gap-cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
 
 @media (max-width: 768px) {
     .career-hero-grid,
