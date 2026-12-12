@@ -1106,4 +1106,537 @@ footer {
     transition: 0.2s;
 }
 
-.t
+.t-filter-btn:hover {
+    border-color: #d97e9d;
+    color: #b95e80;
+}
+
+.t-filter-btn.active {
+    background: #29252a;
+    color: white;
+    border-color: #29252a;
+}
+
+.pretty-plan-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    font-size: 13.5px;
+}
+
+.pretty-plan-table thead th {
+    background: linear-gradient(135deg, #ffeaf2, #fff4f8);
+    color: #9e4768;
+    text-align: left;
+    padding: 13px 16px;
+    font-size: 12.5px;
+    letter-spacing: 0.5px;
+    border-top: 1px solid #f0d8e2;
+    border-bottom: 1px solid #f0d8e2;
+}
+
+.pretty-plan-table thead th:first-child {
+    border-left: 1px solid #f0d8e2;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+}
+
+.pretty-plan-table thead th:last-child {
+    border-right: 1px solid #f0d8e2;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.pretty-plan-table tbody tr {
+    background: #fff8fb;
+    box-shadow: 0 4px 12px rgba(185, 94, 128, 0.05);
+    transition: 0.2s;
+}
+
+.pretty-plan-table tbody tr:hover {
+    background: #fff0f6;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(185, 94, 128, 0.11);
+}
+
+.pretty-plan-table tbody td {
+    padding: 15px 16px;
+    color: #524a52;
+    vertical-align: top;
+    border-top: 1px solid #f1e1e8;
+    border-bottom: 1px solid #f1e1e8;
+}
+
+.pretty-plan-table tbody td:first-child {
+    border-left: 4px solid #d97e9d;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    color: #29252a;
+    min-width: 190px;
+}
+
+.pretty-plan-table tbody td:last-child {
+    border-right: 1px solid #f1e1e8;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.row-num {
+    display: inline-block;
+    background: #29252a;
+    color: #fff8fb;
+    font-size: 10.5px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+}
+
+.col-goal strong {
+    display: block;
+    font-size: 13.8px;
+}
+
+.time-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.time-short {
+    background: #fff0f5;
+    color: #b95e80;
+    border: 1px solid #f3d7e2;
+}
+
+.time-mid {
+    background: #fce4ee;
+    color: #9e4768;
+    border: 1px solid #eabfd1;
+}
+
+.time-long {
+    background: #29252a;
+    color: #fff8fb;
+}
+
+.time-ongoing {
+    background: #f2eef1;
+    color: #4a434b;
+    border: 1px solid #dfd5dc;
+}
+
+.plan-skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.plan-skill-card {
+    background: #fff8fb;
+    border: 1px solid #f0e4e9;
+    border-radius: 14px;
+    padding: 20px;
+    transition: 0.25s;
+}
+
+.plan-skill-card:hover {
+    background: #ffffff;
+    border-color: #d97e9d;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(185, 94, 128, 0.08);
+}
+
+.plan-icon-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #fff0f5;
+    border: 1px solid #f0d8e2;
+    display: grid;
+    place-items: center;
+    margin-bottom: 12px;
+}
+
+.plan-skill-card h3 {
+    margin: 0 0 8px !important;
+    font-size: 15.5px;
+    color: #29252a;
+}
+
+.plan-skill-card p {
+    font-size: 13.5px;
+    margin: 0 !important;
+    color: #5c545b;
+}
+
+.roadmap-milestone-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.milestone-card {
+    background: #fff8fb;
+    border: 1px solid #f0e4e9;
+    border-top: 4px solid #d97e9d;
+    border-radius: 14px;
+    padding: 18px;
+    transition: 0.25s;
+}
+
+.milestone-card:hover {
+    background: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(185, 94, 128, 0.08);
+}
+
+.milestone-card.milestone-target {
+    background: #fff0f6;
+    border-color: #e6bfd0;
+    border-top-color: #29252a;
+}
+
+.milestone-badge {
+    display: inline-block;
+    background: #fff0f5;
+    color: #b95e80;
+    border: 1px solid #f3d7e2;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.milestone-badge.dark {
+    background: #29252a;
+    color: #fff8fb;
+    border-color: #29252a;
+}
+
+.milestone-card h3 {
+    margin: 0 0 8px !important;
+    font-size: 15.5px;
+    color: #29252a;
+}
+
+.milestone-card p {
+    font-size: 13px;
+    margin: 0 !important;
+    color: #5c545b;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.main-cta-btn {
+    display: inline-block;
+    background: #29252a;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.main-cta-btn:hover {
+    background: #b95e80;
+    transform: translateY(-2px);
+}
+
+.secondary-cta-btn {
+    display: inline-block;
+    background: white;
+    color: #b95e80;
+    border: 1px solid #e6bfd0;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.secondary-cta-btn:hover {
+    background: #fff0f5;
+    border-color: #d97e9d;
+}
+
+.card-cta-row {
+    margin-top: 18px;
+}
+
+/* =========================================
+   Section B: Preview Tab Stage Styles
+   ========================================= */
+
+.explorer-stage-card {
+    border-top: 4px solid #d97e9d;
+    background: linear-gradient(180deg, #fffdfd 0%, #ffffff 100%);
+}
+
+.explorer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #f4e6ec;
+}
+
+.explorer-header h2 {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom: none !important;
+}
+
+.role-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.role-pill-btn {
+    background: #fff8fb;
+    color: #4a434b;
+    border: 1px solid #e6cad6;
+    padding: 9px 16px;
+    border-radius: 22px;
+    font-size: 12.5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.role-pill-btn:hover {
+    border-color: #d97e9d;
+    color: #b95e80;
+}
+
+.role-pill-btn.active {
+    background: #29252a;
+    color: #fff8fb;
+    border-color: #29252a;
+    box-shadow: 0 6px 14px rgba(41, 37, 42, 0.16);
+}
+
+.role-panel {
+    display: none;
+}
+
+.role-panel.active {
+    display: block;
+}
+
+.panel-top-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #fff4f8;
+    border: 1px solid #efd5e0;
+    border-left: 5px solid #d97e9d;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+}
+
+.panel-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.svg-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    background: white;
+    border: 1px solid #ebd0dc;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.mini-code {
+    display: inline-block;
+    background: #29252a;
+    color: #fff8fb;
+    font-size: 10.5px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+}
+
+.panel-top-banner h3 {
+    margin: 0 !important;
+    font-size: 19px;
+    color: #29252a;
+}
+
+.focus-badge {
+    background: white;
+    color: #b95e80;
+    border: 1px solid #e8c9d6;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 6px 13px;
+    border-radius: 20px;
+}
+
+.panel-split {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.panel-box {
+    background: #fff8fb;
+    border: 1px solid #f0e4e9;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.panel-box.pink-tint {
+    background: #fff0f6;
+    border-color: #ebd0dc;
+}
+
+.panel-box h4 {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    color: #29252a;
+}
+
+.panel-box p {
+    font-size: 13.5px;
+    margin: 0 !important;
+    color: #524a52;
+}
+
+.panel-triple {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.detail-tile {
+    background: white;
+    border: 1px solid #f0e4e9;
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.detail-tile strong {
+    display: block;
+    font-size: 13.5px;
+    color: #b95e80;
+    margin-bottom: 6px;
+}
+
+.detail-tile p {
+    font-size: 13px;
+    margin: 0 !important;
+    color: #524a52;
+}
+
+.compare-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.compare-mini {
+    background: #fff8fb;
+    border: 1px solid #f0e4e9;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.step-pill {
+    display: inline-block;
+    background: #fff0f5;
+    color: #b95e80;
+    border: 1px solid #f0d8e2;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+}
+
+.compare-mini h3 {
+    margin: 0 0 6px !important;
+    font-size: 15.5px;
+}
+
+.compare-mini p {
+    font-size: 13px;
+    margin: 0 !important;
+}
+
+/* Responsive adjustments for Inner Sections */
+
+@media (max-width: 960px) {
+    .plan-skills-grid,
+    .roadmap-milestone-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .strength-grid,
+    .gap-cards-grid,
+    .roadmap-pillars,
+    .panel-triple,
+    .compare-strip {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .career-hero-grid,
+    .two-col-text,
+    .security-grid,
+    .responsibility-list,
+    .suitability-grid,
+    .goals-grid,
+    .future-split,
+    .panel-split {
+        grid-template-columns: 1fr;
+    }
+
+    .future-card-header,
+    .plan-header-row,
+    .explorer-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .trend-pill {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 600px) {
+    .plan-skills-grid,
+    .roadmap-milestone-grid {
+        grid-template-columns: 1fr;
+    }
+}
