@@ -513,6 +513,59 @@ footer {
 }
 
 /* =========================================
+   Section B: Career Exploration Styles
+   ========================================= */
+
+.pathway-card {
+    border-left: 4px solid #d97e9d;
+}
+
+.pathway-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.pathway-box {
+    background: #fff8fb;
+    border: 1px solid #f0e4e9;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.pathway-box h3 {
+    margin: 0 0 8px;
+    font-size: 15.5px;
+    color: #29252a;
+}
+
+.pathway-box p {
+    font-size: 13.5px;
+    margin: 0;
+}
+
+.pathway-footer-note {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: #fff0f5;
+    border: 1px solid #f0d8e2;
+    border-radius: 12px;
+    font-size: 13.5px;
+    color: #4a434b;
+}
+
+.pathway-footer-note strong {
+    color: #b95e80;
+}
+
+@media (max-width: 768px) {
+    .pathway-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
    Section C: Selected Career (DBA) Styles
    ========================================= */
 
