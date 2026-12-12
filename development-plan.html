@@ -6,7 +6,18 @@
     <title>Career Development Plan | Adlina Ayuni</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Section F Enhanced Card & Action Table Styling */
+        /* Section F Interactive Cards & Line Hover Animations */
+        @keyframes fadeUpSoft {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         .plan-skills-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -14,18 +25,47 @@
         }
 
         .plan-skill-card {
+            position: relative;
+            overflow: hidden;
             background: #fff8fb;
             border: 1px solid #f0e4e9;
             border-radius: 14px;
             padding: 20px;
-            transition: 0.25s;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s ease,
+                        border-color 0.28s ease,
+                        background 0.28s ease;
+        }
+
+        /* Animated bottom accent line on skill cards */
+        .plan-skill-card::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 3.5px;
+            background: linear-gradient(90deg, #d97e9d, #b95e80, #29252a);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .plan-skill-card:hover {
             background: #ffffff;
+            border-color: #e4bfd0;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(185, 94, 128, 0.12);
+        }
+
+        .plan-skill-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .plan-skill-card:hover .plan-icon-badge {
+            transform: translateY(-2px) scale(1.05);
+            background: #ffe6f0;
             border-color: #d97e9d;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(185, 94, 128, 0.08);
         }
 
         .plan-icon-badge {
@@ -37,6 +77,7 @@
             display: grid;
             place-items: center;
             margin-bottom: 12px;
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
         }
 
         .plan-skill-card h3 {
@@ -51,6 +92,7 @@
             color: #5c545b;
         }
 
+        /* Action Plan Card List */
         .plan-showcase-card {
             border-top: 4px solid #d97e9d;
             background: linear-gradient(180deg, #fffdfd 0%, #ffffff 100%);
@@ -78,91 +120,115 @@
         }
 
         .t-filter-btn {
+            position: relative;
             background: #fff8fb;
             color: #4a434b;
             border: 1px solid #ebd2de;
-            padding: 6px 12px;
+            padding: 7px 13px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: bold;
             cursor: pointer;
-            transition: 0.2s;
+            transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
         }
 
         .t-filter-btn:hover {
             border-color: #d97e9d;
             color: #b95e80;
+            transform: translateY(-1px);
         }
 
         .t-filter-btn.active {
             background: #29252a;
             color: #ffffff;
             border-color: #29252a;
+            box-shadow: 0 4px 12px rgba(41, 37, 42, 0.16);
         }
 
-        .pretty-plan-table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0 12px;
-            font-size: 13.5px;
+        .action-cards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 14px;
         }
 
-        .pretty-plan-table thead th {
-            background: linear-gradient(135deg, #ffeaf2, #fff4f8);
-            color: #9e4768;
-            text-align: left;
-            padding: 13px 16px;
-            font-size: 12.5px;
-            letter-spacing: 0.4px;
-            border-top: 1px solid #f0d8e2;
-            border-bottom: 1px solid #f0d8e2;
-        }
-
-        .pretty-plan-table thead th:first-child {
-            border-left: 1px solid #f0d8e2;
-            border-top-left-radius: 12px;
-            border-bottom-left-radius: 12px;
-        }
-
-        .pretty-plan-table thead th:last-child {
-            border-right: 1px solid #f0d8e2;
-            border-top-right-radius: 12px;
-            border-bottom-right-radius: 12px;
-        }
-
-        .pretty-plan-table tbody tr {
+        .action-plan-item {
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.15fr 1.45fr 1.2fr auto;
+            gap: 18px;
+            align-items: start;
             background: #fff8fb;
-            box-shadow: 0 5px 14px rgba(185, 94, 128, 0.06);
-            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+            border: 1px solid #efdce4;
+            border-radius: 16px;
+            padding: 20px 22px;
+            animation: fadeUpSoft 0.35s ease both;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s ease,
+                        background 0.28s ease,
+                        border-color 0.28s ease;
         }
 
-        .pretty-plan-table tbody tr:hover {
-            background: #fff0f6;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(185, 94, 128, 0.13);
+        /* Left animated vertical bar */
+        .action-plan-item::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: #d97e9d;
+            transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease;
         }
 
-        .pretty-plan-table tbody td {
-            padding: 16px;
-            color: #524a52;
-            vertical-align: top;
-            border-top: 1px solid #f1e1e8;
-            border-bottom: 1px solid #f1e1e8;
+        /* Bottom sliding underline across the card */
+        .action-plan-item::after {
+            content: "";
+            position: absolute;
+            left: 22px;
+            right: 22px;
+            bottom: 0;
+            height: 2.5px;
+            background: linear-gradient(90deg, #d97e9d, #b95e80);
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        .pretty-plan-table tbody td:first-child {
-            border-left: 4px solid #d97e9d;
-            border-top-left-radius: 12px;
-            border-bottom-left-radius: 12px;
-            color: #29252a;
-            min-width: 195px;
+        .action-plan-item:hover {
+            background: #ffffff;
+            border-color: #e2b8cb;
+            transform: translateY(-3px) translateX(3px);
+            box-shadow: 0 12px 24px rgba(185, 94, 128, 0.13);
         }
 
-        .pretty-plan-table tbody td:last-child {
-            border-right: 1px solid #f1e1e8;
-            border-top-right-radius: 12px;
-            border-bottom-right-radius: 12px;
-            white-space: nowrap;
+        .action-plan-item:hover::before {
+            width: 6px;
+            background: #b95e80;
+        }
+
+        .action-plan-item:hover::after {
+            transform: scaleX(1);
+        }
+
+        .action-plan-item:hover .row-num {
+            background: #b95e80;
+            transform: translateX(2px);
+        }
+
+        .action-plan-item:hover .time-pill {
+            transform: scale(1.04);
+        }
+
+        .action-col-label {
+            display: none;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: #b95e80;
+            margin-bottom: 5px;
         }
 
         .row-num {
@@ -173,22 +239,33 @@
             font-weight: bold;
             padding: 2px 8px;
             border-radius: 6px;
-            margin-bottom: 6px;
+            margin-bottom: 7px;
+            transition: background 0.25s ease, transform 0.25s ease;
         }
 
-        .col-goal strong {
+        .action-goal-title {
             display: block;
-            font-size: 14px;
+            font-size: 14.5px;
+            font-weight: bold;
             color: #29252a;
+            line-height: 1.4;
+        }
+
+        .action-detail-text {
+            font-size: 13.5px;
+            color: #524a52;
+            line-height: 1.55;
+            margin: 0;
         }
 
         .time-pill {
             display: inline-block;
-            padding: 6px 12px;
+            padding: 6px 13px;
             border-radius: 20px;
             font-size: 11.5px;
             font-weight: bold;
             white-space: nowrap;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
         .time-short {
@@ -214,6 +291,7 @@
             border: 1px solid #dfd5dc;
         }
 
+        /* Visual Timeline Cards */
         .roadmap-milestone-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -221,18 +299,39 @@
         }
 
         .milestone-card {
+            position: relative;
+            overflow: hidden;
             background: #fff8fb;
             border: 1px solid #f0e4e9;
             border-top: 4px solid #d97e9d;
             border-radius: 14px;
             padding: 18px;
-            transition: 0.25s;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s ease,
+                        background 0.28s ease;
+        }
+
+        .milestone-card::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 3px;
+            background: #b95e80;
+            transform: scaleX(0);
+            transform-origin: left center;
+            transition: transform 0.3s ease;
         }
 
         .milestone-card:hover {
             background: #ffffff;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(185, 94, 128, 0.08);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(185, 94, 128, 0.12);
+        }
+
+        .milestone-card:hover::after {
+            transform: scaleX(1);
         }
 
         .milestone-card.milestone-target {
@@ -276,6 +375,10 @@
             .roadmap-milestone-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
+
+            .action-plan-item {
+                grid-template-columns: 1fr 1fr;
+            }
         }
 
         @media (max-width: 768px) {
@@ -283,12 +386,34 @@
                 flex-direction: column;
                 align-items: flex-start;
             }
+
+            .action-plan-item {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .action-col-label {
+                display: block;
+            }
         }
 
         @media (max-width: 600px) {
             .plan-skills-grid,
             .roadmap-milestone-grid {
                 grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .action-plan-item,
+            .plan-skill-card,
+            .milestone-card,
+            .t-filter-btn,
+            .row-num,
+            .time-pill,
+            .plan-icon-badge {
+                animation: none !important;
+                transition: none !important;
             }
         }
     </style>
@@ -473,129 +598,187 @@
             </div>
         </div>
         <p class="section-intro">
-            My goals, learning and practical actions, expected evidence, and realistic timelines.
+            Hover over each item to see the accent line highlight—or filter by timeline phase.
         </p>
 
-        <div class="table-wrap">
-            <table class="pretty-plan-table">
-                <thead>
-                    <tr>
-                        <th>Goal</th>
-                        <th>Action</th>
-                        <th>Expected Evidence</th>
-                        <th>Timeline</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr data-tphase="short">
-                        <td class="col-goal">
-                            <span class="row-num">01</span>
-                            <strong>Improve Database Management Skills</strong>
-                        </td>
-                        <td>
-                            Practise advanced SQL queries, indexing, query tuning, and routine
-                            MySQL administration through weekly hands-on exercises.
-                        </td>
-                        <td>
-                            SQL practice scripts, query tuning notes, and sample MySQL setups.
-                        </td>
-                        <td><span class="time-pill time-short">0–3 months</span></td>
-                    </tr>
+        <div class="action-cards-list">
+            <article class="action-plan-item" data-tphase="short">
+                <div>
+                    <span class="action-col-label">Goal</span>
+                    <span class="row-num">01</span>
+                    <strong class="action-goal-title">Improve Database Management Skills</strong>
+                </div>
+                <div>
+                    <span class="action-col-label">Action</span>
+                    <p class="action-detail-text">
+                        Practise advanced SQL queries, indexing, query tuning, and routine
+                        MySQL administration through weekly hands-on exercises.
+                    </p>
+                </div>
+                <div>
+                    <span class="action-col-label">Expected Evidence</span>
+                    <p class="action-detail-text">
+                        SQL practice scripts, query tuning notes, and sample MySQL setups.
+                    </p>
+                </div>
+                <div>
+                    <span class="action-col-label">Timeline</span>
+                    <span class="time-pill time-short">0–3 months</span>
+                </div>
+            </article>
 
-                    <tr data-tphase="short">
-                        <td class="col-goal">
-                            <span class="row-num">02</span>
-                            <strong>Strengthen Security Fundamentals</strong>
-                        </td>
-                        <td>
-                            Complete an introductory cybersecurity course and study database
-                            access control, user privileges, and network security basics.
-                        </td>
-                        <td>
-                            Course certificate or completion record, security notes, and lab
-                            checklist.
-                        </td>
-                        <td><span class="time-pill time-short">0–3 months</span></td>
-                    </tr>
+            <article class="action-plan-item" data-tphase="short">
+                <div>
+                    <span class="action-col-label">Goal</span>
+                    <span class="row-num">02</span>
+                    <strong class="action-goal-title">Strengthen Security Fundamentals</strong>
+                </div>
+                <div>
+                    <span class="action-col-label">Action</span>
+                    <p class="action-detail-text">
+                        Complete an introductory cybersecurity course and study database
+                        access control, user privileges, and network security basics.
+                    </p>
+                </div>
+                <div>
+                    <span class="action-col-label">Expected Evidence</span>
+                    <p class="action-detail-text">
+                        Course certificate or completion record, security notes, and lab
+                        checklist.
+                    </p>
+                </div>
+                <div>
+                    <span class="action-col-label">Timeline</span>
+                    <span class="time-pill time-short">0–3 months</span>
+                </div>
+            </article>
 
-                    <tr data-tphase="mid">
-                        <td class="col-goal">
-                            <span class="row-num">03</span>
-                            <strong>Improve Backup and Recovery Skills</strong>
-                        </td>
-                        <td>
-                            Practise creating MySQL backups, testing data restoration steps,
-                            and writing a clear backup and recovery procedure guide.
-                        </td>
-                        <td>
-                            Backup and restore test logs and a documented recovery guide.
-                        </td>
-                        <td><span class="time-pill time-mid">3–6 months</span></td>
-                    </tr>
+            <article class="action-plan-item" data-tphase="mid">
+                <div>
+                    <span class="action-col-label">Goal</span>
+                    <span class="row-num">03</span>
+                    <strong class="action-goal-title">Improve Backup and Recovery Skills</strong>
+                </div>
+                <div>
+                    <span class="action-col-label">Action</span>
+                    <p class="action-detail-text">
+                        Practise creating MySQL backups, testing data restoration steps,
+                        and writing a clear backup and recovery procedure guide.
+                    </p>
+                </div>
+                <div>
+                    <span class="action-col-label">Expected Evidence</span>
+                    <p class="action-detail-text">
+                        Backup and restore test logs and a documented recovery guide.
+                    </p>
+                </div>
+                <div>
+                    <span class="action-col-label">Timeline</span>
+                    <span class="time-pill time-mid">3–6 months</span>
+                </div>
+            </article>
 
-                    <tr data-tphase="mid">
-                        <td class="col-goal">
-                            <span class="row-num">04</span>
-                            <strong>Gain Practical Experience</strong>
-                        </td>
-                        <td>
-                            Apply structured database design, query optimization, and backup
-                            habits in academic system projects or practical work.
-                        </td>
-                        <td>
-                            Completed database-backed project, schema/ERD notes, and project
-                            records.
-                        </td>
-                        <td><span class="time-pill time-mid">3–6 months</span></td>
-                    </tr>
+            <article class="action-plan-item" data-tphase="mid">
+                <div>
+                    <span class="action-col-label">Goal</span>
+                    <span class="row-num">04</span>
+                    <strong class="action-goal-title">Gain Practical Experience</strong>
+                </div>
+                <div>
+                    <span class="action-col-label">Action</span>
+                    <p class="action-detail-text">
+                        Apply structured database design, query optimization, and backup
+                        habits in academic system projects or practical work.
+                    </p>
+                </div>
+                <div>
+                    <span class="action-col-label">Expected Evidence</span>
+                    <p class="action-detail-text">
+                        Completed database-backed project, schema/ERD notes, and project
+                        records.
+                    </p>
+                </div>
+                <div>
+                    <span class="action-col-label">Timeline</span>
+                    <span class="time-pill time-mid">3–6 months</span>
+                </div>
+            </article>
 
-                    <tr data-tphase="long">
-                        <td class="col-goal">
-                            <span class="row-num">05</span>
-                            <strong>Obtain Relevant Certifications or Courses</strong>
-                        </td>
-                        <td>
-                            Complete structured courses or foundational certifications in
-                            database systems, cloud databases, or cybersecurity.
-                        </td>
-                        <td>
-                            Course completion certificates, badges, or assessment records.
-                        </td>
-                        <td><span class="time-pill time-long">6–12 months</span></td>
-                    </tr>
+            <article class="action-plan-item" data-tphase="long">
+                <div>
+                    <span class="action-col-label">Goal</span>
+                    <span class="row-num">05</span>
+                    <strong class="action-goal-title">Obtain Relevant Certifications or Courses</strong>
+                </div>
+                <div>
+                    <span class="action-col-label">Action</span>
+                    <p class="action-detail-text">
+                        Complete structured courses or foundational certifications in
+                        database systems, cloud databases, or cybersecurity.
+                    </p>
+                </div>
+                <div>
+                    <span class="action-col-label">Expected Evidence</span>
+                    <p class="action-detail-text">
+                        Course completion certificates, badges, or assessment records.
+                    </p>
+                </div>
+                <div>
+                    <span class="action-col-label">Timeline</span>
+                    <span class="time-pill time-long">6–12 months</span>
+                </div>
+            </article>
 
-                    <tr data-tphase="mid">
-                        <td class="col-goal">
-                            <span class="row-num">06</span>
-                            <strong>Develop a Professional Portfolio</strong>
-                        </td>
-                        <td>
-                            Organize database schemas, ERDs, SQL exercises, recovery notes, and
-                            project work into a clean e-portfolio and repository.
-                        </td>
-                        <td>
-                            Updated E-Portfolio and organized project artifacts.
-                        </td>
-                        <td><span class="time-pill time-mid">3–6 months</span></td>
-                    </tr>
+            <article class="action-plan-item" data-tphase="mid">
+                <div>
+                    <span class="action-col-label">Goal</span>
+                    <span class="row-num">06</span>
+                    <strong class="action-goal-title">Develop a Professional Portfolio</strong>
+                </div>
+                <div>
+                    <span class="action-col-label">Action</span>
+                    <p class="action-detail-text">
+                        Organize database schemas, ERDs, SQL exercises, recovery notes, and
+                        project work into a clean e-portfolio and repository.
+                    </p>
+                </div>
+                <div>
+                    <span class="action-col-label">Expected Evidence</span>
+                    <p class="action-detail-text">
+                        Updated E-Portfolio and organized project artifacts.
+                    </p>
+                </div>
+                <div>
+                    <span class="action-col-label">Timeline</span>
+                    <span class="time-pill time-mid">3–6 months</span>
+                </div>
+            </article>
 
-                    <tr data-tphase="ongoing">
-                        <td class="col-goal">
-                            <span class="row-num">07</span>
-                            <strong>Participate in Professional Activities</strong>
-                        </td>
-                        <td>
-                            Join IT webinars, database or cloud workshops, and computing
-                            seminars while practising clear technical communication.
-                        </td>
-                        <td>
-                            Workshop or webinar notes, attendance records, and presentation
-                            practice notes.
-                        </td>
-                        <td><span class="time-pill time-ongoing">Long-term</span></td>
-                    </tr>
-                </tbody>
-            </table>
+            <article class="action-plan-item" data-tphase="ongoing">
+                <div>
+                    <span class="action-col-label">Goal</span>
+                    <span class="row-num">07</span>
+                    <strong class="action-goal-title">Participate in Professional Activities</strong>
+                </div>
+                <div>
+                    <span class="action-col-label">Action</span>
+                    <p class="action-detail-text">
+                        Join IT webinars, database or cloud workshops, and computing
+                        seminars while practising clear technical communication.
+                    </p>
+                </div>
+                <div>
+                    <span class="action-col-label">Expected Evidence</span>
+                    <p class="action-detail-text">
+                        Workshop or webinar notes, attendance records, and presentation
+                        practice notes.
+                    </p>
+                </div>
+                <div>
+                    <span class="action-col-label">Timeline</span>
+                    <span class="time-pill time-ongoing">Long-term</span>
+                </div>
+            </article>
         </div>
     </section>
 
@@ -673,7 +856,7 @@
 
 <script>
     const tFilterBtns = document.querySelectorAll('.t-filter-btn');
-    const tRows = document.querySelectorAll('.pretty-plan-table tbody tr');
+    const actionItems = document.querySelectorAll('.action-plan-item');
 
     tFilterBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -681,9 +864,15 @@
             tFilterBtns.forEach((b) => b.classList.remove('active'));
             btn.classList.add('active');
 
-            tRows.forEach((row) => {
-                const rowPhase = row.getAttribute('data-tphase');
-                row.style.display = (filterVal === 'all' || rowPhase === filterVal) ? '' : 'none';
+            actionItems.forEach((item) => {
+                const itemPhase = item.getAttribute('data-tphase');
+                const shouldShow = (filterVal === 'all' || itemPhase === filterVal);
+                item.style.display = shouldShow ? 'grid' : 'none';
+                if (shouldShow) {
+                    item.style.animation = 'none';
+                    void item.offsetWidth;
+                    item.style.animation = 'fadeUpSoft 0.32s ease both';
+                }
             });
         });
     });
