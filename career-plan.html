@@ -24,7 +24,7 @@
     </nav>
 </header>
 
-<!-- HERO SECTION WITH MAIN ACTION BUTTONS -->
+<!-- HERO SECTION -->
 <div class="page-hero">
     <div class="page-hero-inner">
         <div class="career-hero-grid">
@@ -38,8 +38,8 @@
                 </p>
 
                 <div class="hero-actions">
-                    <a href="#plan-matrix" class="main-cta-btn">View Action Matrix ↓</a>
-                    <a href="#interactive-roadmap" class="secondary-cta-btn">Filter Timeline</a>
+                    <a href="#plan-matrix" class="main-cta-btn">Explore Plan Table ↓</a>
+                    <a href="reflection.html" class="secondary-cta-btn">Next: Reflection →</a>
                 </div>
             </div>
 
@@ -65,50 +65,62 @@
 
 <main class="page-container">
 
-    <!-- 1. SHORT INTRODUCTION & DEVELOPMENT PILLARS -->
+    <!-- 1. SHORT INTRODUCTION -->
     <section class="content-card">
-        <div class="section-label">01 · INTRODUCTION &amp; FOCUS AREAS</div>
+        <div class="section-label">01 · INTRODUCTION</div>
         <h2>Building Readiness Step by Step</h2>
         <p class="section-intro">
-            Transitioning from a final-year Computer Science (Software Development) student
-            into an entry-level or junior Database Administrator (DBA) role requires structured
-            practice beyond basic SQL queries. This plan combines learning activities,
-            certifications or courses, hands-on practice, portfolio building, and active
-            participation in tech communities over realistic timeframes.
+            As a final-year Computer Science (Software Development) student aiming toward a
+            Database Administrator (DBA) pathway, I want a structured plan that goes beyond
+            basic queries. Below is my practical roadmap covering skills, learning activities,
+            hands-on practice, courses or certifications, portfolio work, and tech community
+            participation across realistic timelines.
         </p>
 
         <div class="roadmap-pillars">
             <div class="pillar-card">
-                <div class="icon-badge">🛠️</div>
-                <h3>Skills &amp; Practical Labs</h3>
-                <p>Practice SQL tuning, backup/recovery drills, automation scripts, and cloud database setups.</p>
+                <div class="icon-badge">🗄️</div>
+                <h3>Database &amp; Security Labs</h3>
+                <p>Practice query tuning, access control, encryption basics, and backup/recovery drills.</p>
             </div>
 
             <div class="pillar-card">
-                <div class="icon-badge">🎓</div>
-                <h3>Courses &amp; Certifications</h3>
-                <p>Complete structured database, cloud, and security modules to build formal credibility.</p>
+                <div class="icon-badge">☁️</div>
+                <h3>Cloud &amp; Certifications</h3>
+                <p>Explore cloud database concepts and complete relevant courses or foundational credentials.</p>
             </div>
 
             <div class="pillar-card">
-                <div class="icon-badge">📂</div>
-                <h3>Portfolio &amp; Community</h3>
-                <p>Document projects clearly and join workshops, webinars, and tech talks to keep learning.</p>
+                <div class="icon-badge">✨</div>
+                <h3>Portfolio &amp; Workshops</h3>
+                <p>Showcase documented work in my portfolio and grow through webinars and tech workshops.</p>
             </div>
         </div>
     </section>
 
-    <!-- 2. REQUIRED 4-COLUMN DEVELOPMENT PLAN TABLE -->
-    <section id="plan-matrix" class="content-card">
-        <div class="section-label">02 · ACTION MATRIX</div>
-        <h2>Personal Career Development Plan</h2>
+    <!-- 2. ATTRACTIVE 4-COLUMN DEVELOPMENT PLAN TABLE -->
+    <section id="plan-matrix" class="content-card plan-showcase-card">
+        <div class="plan-header-row">
+            <div>
+                <div class="section-label">02 · ACTION ROADMAP TABLE</div>
+                <h2>Personal Career Development Plan</h2>
+            </div>
+
+            <div class="table-filter-group" role="group" aria-label="Filter table by timeline">
+                <button type="button" class="t-filter-btn active" data-tfilter="all">All (7)</button>
+                <button type="button" class="t-filter-btn" data-tfilter="short">3 Months</button>
+                <button type="button" class="t-filter-btn" data-tfilter="mid">3–6 Months</button>
+                <button type="button" class="t-filter-btn" data-tfilter="long">6–12 Months</button>
+                <button type="button" class="t-filter-btn" data-tfilter="ongoing">Long-Term</button>
+            </div>
+        </div>
+
         <p class="section-intro">
-            Each goal below outlines concrete actions, tangible evidence, and a realistic
-            timeline aligned with my current stage of study and early career preparation.
+            Clear goals, concrete steps, verifiable evidence, and realistic timelines for my DBA journey:
         </p>
 
         <div class="table-wrap">
-            <table class="plan-table">
+            <table class="pretty-plan-table">
                 <thead>
                     <tr>
                         <th>Goal</th>
@@ -118,46 +130,67 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td><strong>Improve database management skills</strong></td>
-                        <td>Practice MySQL/relational database administration, indexing, query optimization, and basic shell/Python scripting for routine checks.</td>
-                        <td>Database setup notes, query tuning examples, and small automation scripts stored in a project repository.</td>
+                    <tr data-tphase="short">
+                        <td class="col-goal">
+                            <span class="row-num">01</span>
+                            <strong>Improve database management skills</strong>
+                        </td>
+                        <td>Practice MySQL administration, indexing, query tuning, and basic automation scripts for routine database checks.</td>
+                        <td>Query optimization notes, schema/tuning samples, and small scripts saved in my project repo.</td>
                         <td><span class="time-pill time-short">3 months</span></td>
                     </tr>
-                    <tr>
-                        <td><strong>Strengthen database and cybersecurity fundamentals</strong></td>
-                        <td>Study user privilege management, role-based access, encryption basics, and network security concepts applied to database servers.</td>
-                        <td>Access control checklist, security configuration notes, and lab summary from practice exercises.</td>
+                    <tr data-tphase="mid">
+                        <td class="col-goal">
+                            <span class="row-num">02</span>
+                            <strong>Strengthen database and cybersecurity fundamentals</strong>
+                        </td>
+                        <td>Study user privilege control, role-based access, encryption basics, and network security principles for databases.</td>
+                        <td>Database security checklist, access control notes, and lab summary from practice exercises.</td>
                         <td><span class="time-pill time-mid">3–6 months</span></td>
                     </tr>
-                    <tr>
-                        <td><strong>Develop cloud database knowledge</strong></td>
-                        <td>Explore managed cloud database concepts, automated backups, network isolation, and basic cloud security settings through guided labs.</td>
-                        <td>Cloud database deployment walkthrough, architecture diagram, and configuration notes.</td>
+                    <tr data-tphase="mid">
+                        <td class="col-goal">
+                            <span class="row-num">03</span>
+                            <strong>Develop cloud database knowledge</strong>
+                        </td>
+                        <td>Learn managed cloud database setup, automated backups, network isolation, and cloud security settings via guided labs.</td>
+                        <td>Cloud database setup notes, architecture diagram, and configuration summary.</td>
                         <td><span class="time-pill time-mid">3–6 months</span></td>
                     </tr>
-                    <tr>
-                        <td><strong>Gain practical experience</strong></td>
-                        <td>Apply database design, backup/restore testing, and troubleshooting in academic systems, personal lab projects, and internship/entry-level opportunities.</td>
-                        <td>Working sample database setups, backup/recovery test logs, and internship or project task records.</td>
+                    <tr data-tphase="long">
+                        <td class="col-goal">
+                            <span class="row-num">04</span>
+                            <strong>Gain practical experience</strong>
+                        </td>
+                        <td>Apply database design, backup/restore testing, and troubleshooting in academic systems, lab projects, and internships.</td>
+                        <td>Backup/recovery test records, sample database setups, and internship or project logs.</td>
                         <td><span class="time-pill time-long">6–12 months</span></td>
                     </tr>
-                    <tr>
-                        <td><strong>Obtain relevant certifications or complete courses</strong></td>
-                        <td>Complete structured online courses or foundational certifications in database management, cloud fundamentals, or data/security basics.</td>
-                        <td>Course completion certificates, learning badges, or assessment records.</td>
+                    <tr data-tphase="long">
+                        <td class="col-goal">
+                            <span class="row-num">05</span>
+                            <strong>Obtain relevant certifications or complete courses</strong>
+                        </td>
+                        <td>Complete structured courses or foundational certifications in database systems, cloud concepts, or data security.</td>
+                        <td>Completion certificates, course badges, or assessment records.</td>
                         <td><span class="time-pill time-long">6–12 months</span></td>
                     </tr>
-                    <tr>
-                        <td><strong>Build a professional portfolio</strong></td>
-                        <td>Organize ERD designs, SQL scripts, backup/recovery guides, and system database case studies into a clean, well-documented portfolio.</td>
-                        <td>Updated e-portfolio and documented database/system artifacts ready to share with employers.</td>
+                    <tr data-tphase="mid">
+                        <td class="col-goal">
+                            <span class="row-num">06</span>
+                            <strong>Build a professional portfolio</strong>
+                        </td>
+                        <td>Organize ERDs, SQL scripts, recovery guides, and database/system project work into a neat, easy-to-review portfolio.</td>
+                        <td>Updated e-portfolio and well-documented project artifacts ready to share.</td>
                         <td><span class="time-pill time-mid">3–6 months</span></td>
                     </tr>
-                    <tr>
-                        <td><strong>Improve professional skills through webinars, workshops and technology activities</strong></td>
-                        <td>Attend tech webinars, database/cloud workshops, and student or industry computing activities while practicing clear technical communication.</td>
-                        <td>Event attendance notes, workshop takeaways, and improved project/interview explanations.</td>
+                    <tr data-tphase="ongoing">
+                        <td class="col-goal">
+                            <span class="row-num">07</span>
+                            <strong>Improve professional skills through webinars, workshops and technology activities</strong>
+                        </td>
+                        <td>Join tech webinars, database/cloud workshops, and computing events while practicing clear technical explanation.</td>
+                        <td>Workshop notes, event takeaways, and stronger presentation/interview delivery.</td>
                         <td><span class="time-pill time-ongoing">Long-term</span></td>
                     </tr>
                 </tbody>
@@ -165,76 +198,19 @@
         </div>
     </section>
 
-    <!-- 3. INTERACTIVE TIMELINE ROADMAP -->
-    <section id="interactive-roadmap" class="content-card">
-        <div class="section-label">03 · TIMELINE OVERVIEW</div>
-        <h2>Phased Growth Timeline</h2>
-        <p class="section-intro">
-            Click a timeline filter button to focus on a specific stage of my development plan:
-        </p>
-
-        <div class="filter-buttons" role="group" aria-label="Filter development phases">
-            <button type="button" class="filter-btn active" data-filter="all">All Phases</button>
-            <button type="button" class="filter-btn" data-filter="3m">0–3 Months</button>
-            <button type="button" class="filter-btn" data-filter="6m">3–6 Months</button>
-            <button type="button" class="filter-btn" data-filter="12m">6–12 Months</button>
-            <button type="button" class="filter-btn" data-filter="long">Long-Term</button>
-        </div>
-
-        <div class="roadmap-timeline">
-            <div class="roadmap-step" data-phase="3m">
-                <div class="step-badge">0–3 Months</div>
-                <h3>Core Database &amp; Scripting Habits</h3>
-                <p>
-                    Build consistent practice in MySQL administration, query optimization,
-                    and simple automation scripts alongside ongoing coursework.
-                </p>
-            </div>
-
-            <div class="roadmap-step" data-phase="6m">
-                <div class="step-badge">3–6 Months</div>
-                <h3>Security, Cloud &amp; Portfolio Polish</h3>
-                <p>
-                    Strengthen database/network security and cloud database basics while
-                    compiling clear project documentation and portfolio samples.
-                </p>
-            </div>
-
-            <div class="roadmap-step" data-phase="12m">
-                <div class="step-badge">6–12 Months</div>
-                <h3>Hands-On Application &amp; Courses</h3>
-                <p>
-                    Test backup and recovery workflows in practice, complete relevant
-                    courses or foundational certifications, and gain real project or
-                    internship experience.
-                </p>
-            </div>
-
-            <div class="roadmap-step" data-phase="long">
-                <div class="step-badge">Long-Term</div>
-                <h3>Continuous Learning &amp; Community</h3>
-                <p>
-                    Stay active in workshops, webinars, and tech activities while steadily
-                    expanding database reliability and security skills in real environments.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. EXPECTED OUTCOME -->
+    <!-- 3. EXPECTED OUTCOME / CONCLUSION -->
     <section class="content-card highlight-quote-card">
-        <div class="section-label">04 · EXPECTED OUTCOME</div>
-        <h2>What This Plan Prepares Me For</h2>
+        <div class="section-label">03 · EXPECTED OUTCOME</div>
+        <h2>What This Plan Helps Me Achieve</h2>
         <p>
-            By following this plan consistently, I expect to graduate with a stronger
-            practical foundation in database administration, data protection, cloud concepts,
-            and clear technical documentation. Rather than claiming instant mastery, this
-            roadmap gives me realistic milestones to build confidence, produce verifiable
-            evidence, and prepare competitively for junior database or data-related roles.
+            Following this roadmap step by step will help me grow from strong academic
+            foundations into practical readiness for junior database or data-focused roles.
+            By pairing hands-on database and security practice with clear portfolio evidence
+            and continuous learning, I can build steady confidence without making unrealistic claims.
         </p>
 
         <div class="card-cta-row">
-            <a href="reflection.html" class="main-cta-btn">Proceed to Personal Reflection →</a>
+            <a href="reflection.html" class="main-cta-btn">Continue to Personal Reflection →</a>
         </div>
     </section>
 
@@ -250,22 +226,22 @@
 </footer>
 
 <script>
-    const filterButtons = document.querySelectorAll('.filter-btn');
-    const roadmapSteps = document.querySelectorAll('.roadmap-step');
+    const tFilterBtns = document.querySelectorAll('.t-filter-btn');
+    const tRows = document.querySelectorAll('.pretty-plan-table tbody tr');
 
-    filterButtons.forEach((btn) => {
+    tFilterBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-            filterButtons.forEach((b) => b.classList.remove('active'));
+            tFilterBtns.forEach((b) => b.classList.remove('active'));
             btn.classList.add('active');
 
-            const selectedPhase = btn.getAttribute('data-filter');
+            const filterVal = btn.getAttribute('data-tfilter');
 
-            roadmapSteps.forEach((step) => {
-                const stepPhase = step.getAttribute('data-phase');
-                if (selectedPhase === 'all' || stepPhase === selectedPhase) {
-                    step.classList.remove('is-dimmed');
+            tRows.forEach((row) => {
+                const rowPhase = row.getAttribute('data-tphase');
+                if (filterVal === 'all' || rowPhase === filterVal) {
+                    row.style.display = '';
                 } else {
-                    step.classList.add('is-dimmed');
+                    row.style.display = 'none';
                 }
             });
         });
