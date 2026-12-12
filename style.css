@@ -1032,487 +1032,78 @@ footer {
     border: 1px solid #e2d8de;
 }
 
-
-/* =================================
-   CAREER DEVELOPMENT PLAN
-================================= */
-
-.plan-hero {
-    text-align: center;
-    padding: 100px 20px;
-    background: #f8eaf0;
-}
-
-.plan-hero h1 {
-    font-size: 42px;
-    color: #493744;
-    margin: 15px 0;
-}
-
-.plan-hero p {
-    color: #765f6e;
-    max-width: 650px;
-    margin: 10px auto 25px;
-    line-height: 1.8;
-}
-
-.plan-section {
-    max-width: 1150px;
-    margin: auto;
-    padding: 65px 25px;
-}
-
-.plan-intro {
-    background: #fff8fb;
-    padding: 35px;
-    border-radius: 18px;
-    border: 1px solid #f0dce6;
-}
-
-.plan-intro h2,
-.section-heading h2 {
-    color: #493744;
-    margin-bottom: 18px;
-}
-
-.plan-intro p {
-    color: #665c63;
-    line-height: 1.9;
-    margin-bottom: 15px;
-}
-
-.section-heading {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.section-heading p {
-    color: #81727c;
-    line-height: 1.7;
-}
-
-.eyebrow {
-    color: #c0789b;
-    font-weight: bold;
-    letter-spacing: 2px;
-    font-size: 12px;
-}
-
-/* DEVELOPMENT CARDS */
-
-.development-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
-
-.development-card {
-    padding: 28px;
-    background: #fff;
-    border: 1px solid #f0dce6;
-    border-radius: 18px;
-    transition: 0.3s;
-}
-
-.development-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(100, 60, 80, 0.09);
-}
-
-.development-icon {
-    display: inline-block;
-    background: #f8eaf0;
-    color: #a75d80;
-    padding: 12px 16px;
-    border-radius: 12px;
-    font-weight: bold;
-    margin-bottom: 18px;
-}
-
-.development-card h3 {
-    color: #493744;
-    margin-bottom: 12px;
-}
-
-.development-card p {
-    color: #756a71;
-    line-height: 1.7;
-}
-
-/* ACTION PLAN TABLE */
-
-.action-table-wrapper {
-    overflow-x: auto;
-    border-radius: 15px;
-    border: 1px solid #f0dce6;
-}
-
-.action-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 750px;
-    background: white;
-}
-
-.action-table th {
-    background: #f5e3ec;
-    color: #493744;
-    text-align: left;
-    padding: 18px 15px;
-}
-
-.action-table td {
-    padding: 18px 15px;
-    border-bottom: 1px solid #f0e6eb;
-    color: #625861;
-    line-height: 1.6;
-}
-
-.action-table tbody tr:hover {
-    background: #fff8fb;
-}
-
-/* CAREER TIMELINE */
-
-.career-timeline {
-    max-width: 800px;
-    margin: auto;
-    position: relative;
-}
-
-.timeline-step {
-    display: flex;
-    gap: 25px;
-    padding-bottom: 35px;
-    position: relative;
-}
-
-.timeline-number {
-    min-width: 48px;
-    height: 48px;
-    background: #f3dce7;
-    color: #9b5276;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: bold;
-}
-
-.timeline-step span {
-    color: #bd7898;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.timeline-step h3 {
-    color: #493744;
-    margin: 8px 0;
-}
-
-.timeline-step p {
-    color: #756a71;
-    line-height: 1.8;
-}
-
-/* EXPECTED OUTCOME */
-
-.plan-outcome {
-    text-align: center;
-    background: #f8eaf0;
-    padding: 65px 25px;
-}
-
-.plan-outcome h2 {
-    color: #493744;
-    margin: 15px 0;
-}
-
-.plan-outcome p:last-child {
-    max-width: 750px;
-    margin: auto;
-    color: #765f6e;
-    line-height: 1.9;
-}
-
-/* RESPONSIVE DESIGN */
-
-@media (max-width: 900px) {
-    .development-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 600px) {
-    .plan-hero h1 {
-        font-size: 30px;
-    }
-
-    .development-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .plan-section {
-        padding: 45px 18px;
-    }
-
-    .plan-intro {
-        padding: 25px;
-    }
-
-    .timeline-step {
-        gap: 15px;
-    }
-}
-
 /* =========================================
-   Section B: Preview Tab Stage Styles
+   Section F: Creative Plan & Pretty Table
    ========================================= */
 
-.explorer-stage-card {
+.roadmap-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.pillar-card {
+    background: #fff8fb;
+    border: 1px solid #f0e4e9;
+    border-top: 3px solid #d97e9d;
+    border-radius: 14px;
+    padding: 20px;
+    transition: 0.25s;
+}
+
+.pillar-card:hover {
+    background: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(185, 94, 128, 0.08);
+}
+
+.pillar-card h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #29252a;
+}
+
+.pillar-card p {
+    font-size: 13.5px;
+    margin: 0;
+}
+
+.plan-showcase-card {
     border-top: 4px solid #d97e9d;
     background: linear-gradient(180deg, #fffdfd 0%, #ffffff 100%);
 }
 
-.explorer-header {
+.plan-header-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     flex-wrap: wrap;
     gap: 14px;
-    padding-bottom: 16px;
-    margin-bottom: 20px;
-    border-bottom: 1px solid #f4e6ec;
+    margin-bottom: 10px;
 }
 
-.explorer-header h2 {
+.plan-header-row h2 {
     margin-bottom: 0 !important;
     padding-bottom: 0 !important;
     border-bottom: none !important;
 }
 
-.role-switcher {
+.table-filter-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
 }
 
-.role-pill-btn {
+.t-filter-btn {
     background: #fff8fb;
     color: #4a434b;
-    border: 1px solid #e6cad6;
-    padding: 9px 16px;
-    border-radius: 22px;
-    font-size: 12.5px;
+    border: 1px solid #ebd2de;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
     font-weight: bold;
     cursor: pointer;
     transition: 0.2s;
 }
 
-.role-pill-btn:hover {
-    border-color: #d97e9d;
-    color: #b95e80;
-}
-
-.role-pill-btn.active {
-    background: #29252a;
-    color: #fff8fb;
-    border-color: #29252a;
-    box-shadow: 0 6px 14px rgba(41, 37, 42, 0.16);
-}
-
-.role-panel {
-    display: none;
-}
-
-.role-panel.active {
-    display: block;
-}
-
-.panel-top-banner {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    background: #fff4f8;
-    border: 1px solid #efd5e0;
-    border-left: 5px solid #d97e9d;
-    border-radius: 14px;
-    padding: 16px 20px;
-    margin-bottom: 16px;
-}
-
-.panel-title-wrap {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
-
-.svg-icon-box {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-    background: white;
-    border: 1px solid #ebd0dc;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-}
-
-.mini-code {
-    display: inline-block;
-    background: #29252a;
-    color: #fff8fb;
-    font-size: 10.5px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    padding: 2px 8px;
-    border-radius: 6px;
-    margin-bottom: 4px;
-}
-
-.panel-top-banner h3 {
-    margin: 0 !important;
-    font-size: 19px;
-    color: #29252a;
-}
-
-.focus-badge {
-    background: white;
-    color: #b95e80;
-    border: 1px solid #e8c9d6;
-    font-size: 12px;
-    font-weight: bold;
-    padding: 6px 13px;
-    border-radius: 20px;
-}
-
-.panel-split {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    margin-bottom: 14px;
-}
-
-.panel-box {
-    background: #fff8fb;
-    border: 1px solid #f0e4e9;
-    border-radius: 14px;
-    padding: 18px;
-}
-
-.panel-box.pink-tint {
-    background: #fff0f6;
-    border-color: #ebd0dc;
-}
-
-.panel-box h4 {
-    margin: 0 0 8px;
-    font-size: 14.5px;
-    color: #29252a;
-}
-
-.panel-box p {
-    font-size: 13.5px;
-    margin: 0 !important;
-    color: #524a52;
-}
-
-.panel-triple {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-}
-
-.detail-tile {
-    background: white;
-    border: 1px solid #f0e4e9;
-    border-radius: 12px;
-    padding: 15px;
-}
-
-.detail-tile strong {
-    display: block;
-    font-size: 13.5px;
-    color: #b95e80;
-    margin-bottom: 6px;
-}
-
-.detail-tile p {
-    font-size: 13px;
-    margin: 0 !important;
-    color: #524a52;
-}
-
-.compare-strip {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-}
-
-.compare-mini {
-    background: #fff8fb;
-    border: 1px solid #f0e4e9;
-    border-radius: 14px;
-    padding: 18px;
-}
-
-.step-pill {
-    display: inline-block;
-    background: #fff0f5;
-    color: #b95e80;
-    border: 1px solid #f0d8e2;
-    font-size: 11px;
-    font-weight: bold;
-    padding: 3px 10px;
-    border-radius: 20px;
-    margin-bottom: 8px;
-}
-
-.compare-mini h3 {
-    margin: 0 0 6px !important;
-    font-size: 15.5px;
-}
-
-.compare-mini p {
-    font-size: 13px;
-    margin: 0 !important;
-}
-
-/* Responsive adjustments for Inner Sections */
-
-@media (max-width: 900px) {
-    .strength-grid,
-    .gap-cards-grid,
-    .roadmap-pillars,
-    .panel-triple,
-    .compare-strip {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 768px) {
-    .career-hero-grid,
-    .two-col-text,
-    .security-grid,
-    .responsibility-list,
-    .suitability-grid,
-    .goals-grid,
-    .future-split,
-    .panel-split {
-        grid-template-columns: 1fr;
-    }
-
-    .future-card-header,
-    .plan-header-row,
-    .explorer-header {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .trend-pill {
-        white-space: normal;
-    }
-}
+.t
