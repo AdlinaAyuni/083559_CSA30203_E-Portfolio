@@ -579,8 +579,6 @@ footer {
     margin-bottom: 20px !important;
 }
 
-/* Quote & Motivation Card */
-
 .highlight-quote-card {
     border-top: 4px solid #d97e9d;
 }
@@ -601,8 +599,6 @@ footer {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
 }
-
-/* Network Security 4-Card Grid */
 
 .security-grid {
     display: grid;
@@ -647,8 +643,6 @@ footer {
     margin: 0;
 }
 
-/* DBA Responsibilities List */
-
 .responsibility-list {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -684,8 +678,6 @@ footer {
     font-size: 13px;
     margin: 0;
 }
-
-/* Career Suitability */
 
 .suitability-grid {
     display: grid;
@@ -723,8 +715,6 @@ footer {
     border: 1px dashed #d97e9d;
     color: #5c545b;
 }
-
-/* Short-Term & Long-Term Goals */
 
 .goals-grid {
     display: grid;
@@ -770,8 +760,6 @@ footer {
 .styled-list li:last-child {
     margin-bottom: 0;
 }
-
-/* Vertical Action Plan Timeline */
 
 .vertical-timeline {
     position: relative;
@@ -1045,7 +1033,7 @@ footer {
 }
 
 /* =========================================
-   Section F: Personal Career Development Plan
+   Section F: Creative Plan & Pretty Table
    ========================================= */
 
 .roadmap-pillars {
@@ -1080,39 +1068,138 @@ footer {
     margin: 0;
 }
 
-.plan-table {
+.plan-showcase-card {
+    border-top: 4px solid #d97e9d;
+    background: linear-gradient(180deg, #fffdfd 0%, #ffffff 100%);
+}
+
+.plan-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 10px;
+}
+
+.plan-header-row h2 {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom: none !important;
+}
+
+.table-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.t-filter-btn {
+    background: #fff8fb;
+    color: #4a434b;
+    border: 1px solid #ebd2de;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.t-filter-btn:hover {
+    border-color: #d97e9d;
+    color: #b95e80;
+}
+
+.t-filter-btn.active {
+    background: #29252a;
+    color: white;
+    border-color: #29252a;
+}
+
+.pretty-plan-table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0 10px;
     font-size: 13.5px;
 }
 
-.plan-table th {
-    background: #fff0f5;
-    color: #b95e80;
+.pretty-plan-table thead th {
+    background: linear-gradient(135deg, #ffeaf2, #fff4f8);
+    color: #9e4768;
     text-align: left;
-    padding: 13px 14px;
-    border-bottom: 2px solid #f0d8e2;
-    white-space: nowrap;
+    padding: 13px 16px;
+    font-size: 12.5px;
+    letter-spacing: 0.5px;
+    border-top: 1px solid #f0d8e2;
+    border-bottom: 1px solid #f0d8e2;
 }
 
-.plan-table td {
-    padding: 13px 14px;
-    border-bottom: 1px solid #f2e6ec;
-    color: #5c545b;
+.pretty-plan-table thead th:first-child {
+    border-left: 1px solid #f0d8e2;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+}
+
+.pretty-plan-table thead th:last-child {
+    border-right: 1px solid #f0d8e2;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.pretty-plan-table tbody tr {
+    background: #fff8fb;
+    box-shadow: 0 4px 12px rgba(185, 94, 128, 0.05);
+    transition: 0.2s;
+}
+
+.pretty-plan-table tbody tr:hover {
+    background: #fff0f6;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(185, 94, 128, 0.11);
+}
+
+.pretty-plan-table tbody td {
+    padding: 15px 16px;
+    color: #524a52;
     vertical-align: top;
+    border-top: 1px solid #f1e1e8;
+    border-bottom: 1px solid #f1e1e8;
 }
 
-.plan-table tr:last-child td {
-    border-bottom: none;
+.pretty-plan-table tbody td:first-child {
+    border-left: 4px solid #d97e9d;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 12px;
+    color: #29252a;
+    min-width: 190px;
 }
 
-.plan-table tbody tr:hover {
-    background: #fffbfd;
+.pretty-plan-table tbody td:last-child {
+    border-right: 1px solid #f1e1e8;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+}
+
+.row-num {
+    display: inline-block;
+    background: #29252a;
+    color: #fff8fb;
+    font-size: 10.5px;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+}
+
+.col-goal strong {
+    display: block;
+    font-size: 13.8px;
 }
 
 .time-pill {
     display: inline-block;
-    padding: 4px 10px;
+    padding: 5px 12px;
     border-radius: 20px;
     font-size: 11.5px;
     font-weight: bold;
@@ -1126,9 +1213,9 @@ footer {
 }
 
 .time-mid {
-    background: #fde7ef;
+    background: #fce4ee;
     color: #9e4768;
-    border: 1px solid #efc6d6;
+    border: 1px solid #eabfd1;
 }
 
 .time-long {
@@ -1137,52 +1224,10 @@ footer {
 }
 
 .time-ongoing {
-    background: #f3f0f2;
+    background: #f2eef1;
     color: #4a434b;
-    border: 1px solid #e2d8de;
+    border: 1px solid #dfd5dc;
 }
-
-.roadmap-timeline {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-}
-
-.roadmap-step {
-    position: relative;
-    background: #fff8fb;
-    border: 1px solid #f0e4e9;
-    border-left: 4px solid #d97e9d;
-    border-radius: 14px;
-    padding: 18px 20px;
-    transition: opacity 0.2s;
-}
-
-.step-badge {
-    display: inline-block;
-    background: #29252a;
-    color: white;
-    font-size: 11.5px;
-    font-weight: bold;
-    padding: 4px 11px;
-    border-radius: 20px;
-    margin-bottom: 10px;
-}
-
-.roadmap-step h3 {
-    margin: 0 0 6px;
-    font-size: 16px;
-    color: #29252a;
-}
-
-.roadmap-step p {
-    font-size: 13.5px;
-    margin: 0;
-}
-
-/* =========================================
-   Interactive Buttons & Roadmap Filter (Section F)
-   ========================================= */
 
 .hero-actions {
     display: flex;
@@ -1226,40 +1271,6 @@ footer {
     border-color: #d97e9d;
 }
 
-.filter-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 18px;
-}
-
-.filter-btn {
-    background: #fff8fb;
-    color: #4a434b;
-    border: 1px solid #ecd6e0;
-    padding: 7px 14px;
-    border-radius: 20px;
-    font-size: 12.5px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.filter-btn:hover {
-    border-color: #d97e9d;
-    color: #b95e80;
-}
-
-.filter-btn.active {
-    background: #29252a;
-    color: white;
-    border-color: #29252a;
-}
-
-.roadmap-step.is-dimmed {
-    opacity: 0.35;
-}
-
 .card-cta-row {
     margin-top: 18px;
 }
@@ -1281,12 +1292,12 @@ footer {
     .responsibility-list,
     .suitability-grid,
     .goals-grid,
-    .future-split,
-    .roadmap-timeline {
+    .future-split {
         grid-template-columns: 1fr;
     }
 
-    .future-card-header {
+    .future-card-header,
+    .plan-header-row {
         flex-direction: column;
         align-items: flex-start;
     }
