@@ -1032,247 +1032,238 @@ footer {
     border: 1px solid #e2d8de;
 }
 
-/* =========================================
-   Section F: Creative Plan & Pretty Table
-   ========================================= */
 
-.roadmap-pillars {
+/* =================================
+   CAREER DEVELOPMENT PLAN
+================================= */
+
+.plan-hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: #f8eaf0;
+}
+
+.plan-hero h1 {
+    font-size: 42px;
+    color: #493744;
+    margin: 15px 0;
+}
+
+.plan-hero p {
+    color: #765f6e;
+    max-width: 650px;
+    margin: 10px auto 25px;
+    line-height: 1.8;
+}
+
+.plan-section {
+    max-width: 1150px;
+    margin: auto;
+    padding: 65px 25px;
+}
+
+.plan-intro {
+    background: #fff8fb;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid #f0dce6;
+}
+
+.plan-intro h2,
+.section-heading h2 {
+    color: #493744;
+    margin-bottom: 18px;
+}
+
+.plan-intro p {
+    color: #665c63;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading p {
+    color: #81727c;
+    line-height: 1.7;
+}
+
+.eyebrow {
+    color: #c0789b;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+/* DEVELOPMENT CARDS */
+
+.development-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: 22px;
 }
 
-.pillar-card {
-    background: #fff8fb;
-    border: 1px solid #f0e4e9;
-    border-top: 3px solid #d97e9d;
-    border-radius: 14px;
-    padding: 20px;
-    transition: 0.25s;
+.development-card {
+    padding: 28px;
+    background: #fff;
+    border: 1px solid #f0dce6;
+    border-radius: 18px;
+    transition: 0.3s;
 }
 
-.pillar-card:hover {
+.development-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(100, 60, 80, 0.09);
+}
+
+.development-icon {
+    display: inline-block;
+    background: #f8eaf0;
+    color: #a75d80;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.development-card h3 {
+    color: #493744;
+    margin-bottom: 12px;
+}
+
+.development-card p {
+    color: #756a71;
+    line-height: 1.7;
+}
+
+/* ACTION PLAN TABLE */
+
+.action-table-wrapper {
+    overflow-x: auto;
+    border-radius: 15px;
+    border: 1px solid #f0dce6;
+}
+
+.action-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
     background: white;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(185, 94, 128, 0.08);
 }
 
-.pillar-card h3 {
-    margin: 0 0 8px;
-    font-size: 16px;
-    color: #29252a;
+.action-table th {
+    background: #f5e3ec;
+    color: #493744;
+    text-align: left;
+    padding: 18px 15px;
 }
 
-.pillar-card p {
-    font-size: 13.5px;
-    margin: 0;
+.action-table td {
+    padding: 18px 15px;
+    border-bottom: 1px solid #f0e6eb;
+    color: #625861;
+    line-height: 1.6;
 }
 
-.plan-showcase-card {
-    border-top: 4px solid #d97e9d;
-    background: linear-gradient(180deg, #fffdfd 0%, #ffffff 100%);
-}
-
-.plan-header-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-bottom: 10px;
-}
-
-.plan-header-row h2 {
-    margin-bottom: 0 !important;
-    padding-bottom: 0 !important;
-    border-bottom: none !important;
-}
-
-.table-filter-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.t-filter-btn {
+.action-table tbody tr:hover {
     background: #fff8fb;
-    color: #4a434b;
-    border: 1px solid #ebd2de;
-    padding: 6px 12px;
-    border-radius: 20px;
+}
+
+/* CAREER TIMELINE */
+
+.career-timeline {
+    max-width: 800px;
+    margin: auto;
+    position: relative;
+}
+
+.timeline-step {
+    display: flex;
+    gap: 25px;
+    padding-bottom: 35px;
+    position: relative;
+}
+
+.timeline-number {
+    min-width: 48px;
+    height: 48px;
+    background: #f3dce7;
+    color: #9b5276;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.timeline-step span {
+    color: #bd7898;
     font-size: 12px;
     font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
+    letter-spacing: 1px;
 }
 
-.t-filter-btn:hover {
-    border-color: #d97e9d;
-    color: #b95e80;
+.timeline-step h3 {
+    color: #493744;
+    margin: 8px 0;
 }
 
-.t-filter-btn.active {
-    background: #29252a;
-    color: white;
-    border-color: #29252a;
+.timeline-step p {
+    color: #756a71;
+    line-height: 1.8;
 }
 
-.pretty-plan-table {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0 10px;
-    font-size: 13.5px;
+/* EXPECTED OUTCOME */
+
+.plan-outcome {
+    text-align: center;
+    background: #f8eaf0;
+    padding: 65px 25px;
 }
 
-.pretty-plan-table thead th {
-    background: linear-gradient(135deg, #ffeaf2, #fff4f8);
-    color: #9e4768;
-    text-align: left;
-    padding: 13px 16px;
-    font-size: 12.5px;
-    letter-spacing: 0.5px;
-    border-top: 1px solid #f0d8e2;
-    border-bottom: 1px solid #f0d8e2;
+.plan-outcome h2 {
+    color: #493744;
+    margin: 15px 0;
 }
 
-.pretty-plan-table thead th:first-child {
-    border-left: 1px solid #f0d8e2;
-    border-top-left-radius: 12px;
-    border-bottom-left-radius: 12px;
+.plan-outcome p:last-child {
+    max-width: 750px;
+    margin: auto;
+    color: #765f6e;
+    line-height: 1.9;
 }
 
-.pretty-plan-table thead th:last-child {
-    border-right: 1px solid #f0d8e2;
-    border-top-right-radius: 12px;
-    border-bottom-right-radius: 12px;
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .development-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-.pretty-plan-table tbody tr {
-    background: #fff8fb;
-    box-shadow: 0 4px 12px rgba(185, 94, 128, 0.05);
-    transition: 0.2s;
-}
+@media (max-width: 600px) {
+    .plan-hero h1 {
+        font-size: 30px;
+    }
 
-.pretty-plan-table tbody tr:hover {
-    background: #fff0f6;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(185, 94, 128, 0.11);
-}
+    .development-grid {
+        grid-template-columns: 1fr;
+    }
 
-.pretty-plan-table tbody td {
-    padding: 15px 16px;
-    color: #524a52;
-    vertical-align: top;
-    border-top: 1px solid #f1e1e8;
-    border-bottom: 1px solid #f1e1e8;
-}
+    .plan-section {
+        padding: 45px 18px;
+    }
 
-.pretty-plan-table tbody td:first-child {
-    border-left: 4px solid #d97e9d;
-    border-top-left-radius: 12px;
-    border-bottom-left-radius: 12px;
-    color: #29252a;
-    min-width: 190px;
-}
+    .plan-intro {
+        padding: 25px;
+    }
 
-.pretty-plan-table tbody td:last-child {
-    border-right: 1px solid #f1e1e8;
-    border-top-right-radius: 12px;
-    border-bottom-right-radius: 12px;
-}
-
-.row-num {
-    display: inline-block;
-    background: #29252a;
-    color: #fff8fb;
-    font-size: 10.5px;
-    font-weight: bold;
-    padding: 2px 7px;
-    border-radius: 6px;
-    margin-bottom: 6px;
-}
-
-.col-goal strong {
-    display: block;
-    font-size: 13.8px;
-}
-
-.time-pill {
-    display: inline-block;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-size: 11.5px;
-    font-weight: bold;
-    white-space: nowrap;
-}
-
-.time-short {
-    background: #fff0f5;
-    color: #b95e80;
-    border: 1px solid #f3d7e2;
-}
-
-.time-mid {
-    background: #fce4ee;
-    color: #9e4768;
-    border: 1px solid #eabfd1;
-}
-
-.time-long {
-    background: #29252a;
-    color: #fff8fb;
-}
-
-.time-ongoing {
-    background: #f2eef1;
-    color: #4a434b;
-    border: 1px solid #dfd5dc;
-}
-
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.main-cta-btn {
-    display: inline-block;
-    background: #29252a;
-    color: white;
-    padding: 12px 22px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-    transition: 0.25s;
-}
-
-.main-cta-btn:hover {
-    background: #b95e80;
-    transform: translateY(-2px);
-}
-
-.secondary-cta-btn {
-    display: inline-block;
-    background: white;
-    color: #b95e80;
-    border: 1px solid #e6bfd0;
-    padding: 12px 20px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-    transition: 0.25s;
-}
-
-.secondary-cta-btn:hover {
-    background: #fff0f5;
-    border-color: #d97e9d;
-}
-
-.card-cta-row {
-    margin-top: 18px;
+    .timeline-step {
+        gap: 15px;
+    }
 }
 
 /* =========================================
