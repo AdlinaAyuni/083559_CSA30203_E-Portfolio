@@ -1,4 +1,4 @@
-style.css
+/* style.css */
 
 * {
     margin: 0;
@@ -16,8 +16,9 @@ body {
 /* Navigation */
 
 header {
-    background: white;
-    padding: 20px 5%;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    padding: 18px 5%;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -48,14 +49,17 @@ nav a {
     text-decoration: none;
     color: #655d64;
     font-size: 13px;
-    padding: 8px;
-    border-radius: 7px;
+    font-weight: 500;
+    padding: 8px 11px;
+    border-radius: 8px;
+    transition: 0.2s;
 }
 
 nav a:hover,
 nav a.active {
     background: #fff0f5;
     color: #b95e80;
+    font-weight: bold;
 }
 
 /* Main layout */
@@ -66,6 +70,18 @@ nav a.active {
     margin: auto;
 }
 
+/* Soft pastel grid hero background */
+
+.hero-wrapper,
+.page-hero {
+    background-color: #fff3f8;
+    background-image:
+        linear-gradient(to right, rgba(217, 126, 157, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(217, 126, 157, 0.12) 1px, transparent 1px);
+    background-size: 36px 36px;
+    border-bottom: 1px solid #f0e4e9;
+}
+
 /* Homepage hero */
 
 .hero {
@@ -73,15 +89,20 @@ nav a.active {
     grid-template-columns: 1.5fr 0.8fr;
     gap: 30px;
     align-items: center;
-    padding: 75px 0;
+    padding: 70px 0;
 }
 
 .subtitle {
+    display: inline-block;
+    background: white;
+    border: 1px solid #f0d8e2;
     color: #b95e80;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: bold;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
+    letter-spacing: 1.8px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
 }
 
 .hero h1 {
@@ -96,11 +117,12 @@ nav a.active {
 
 .hero h2 {
     font-size: 20px;
+    color: #4a434b;
     margin-bottom: 15px;
 }
 
 .hero-text p:not(.subtitle) {
-    color: #777078;
+    color: #655d64;
     max-width: 600px;
     margin-bottom: 25px;
 }
@@ -110,12 +132,16 @@ nav a.active {
     background: #29252a;
     color: white;
     padding: 12px 22px;
-    border-radius: 8px;
+    border-radius: 10px;
     text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.25s;
 }
 
 .btn:hover {
     background: #b95e80;
+    transform: translateY(-2px);
 }
 
 /* Profile */
@@ -126,20 +152,21 @@ nav a.active {
     border-radius: 20px;
     padding: 35px 20px;
     text-align: center;
-    box-shadow: 0 10px 30px rgba(80, 40, 55, 0.06);
+    box-shadow: 0 12px 30px rgba(185, 94, 128, 0.1);
 }
 
 .profile-circle {
     width: 110px;
     height: 110px;
     border-radius: 50%;
-    background: #e9a9bf;
+    background: linear-gradient(135deg, #f3bfd1, #d97e9d);
     color: white;
     display: grid;
     place-items: center;
     font-size: 35px;
     font-weight: bold;
     margin: 0 auto 20px;
+    border: 4px solid #fff0f5;
 }
 
 .profile-card p {
@@ -151,15 +178,17 @@ nav a.active {
 .profile-card span {
     background: #fff0f5;
     color: #b95e80;
-    padding: 6px 13px;
+    border: 1px solid #f3d7e2;
+    padding: 6px 14px;
     border-radius: 20px;
     font-size: 12px;
+    font-weight: bold;
 }
 
 /* Portfolio cards */
 
 .portfolio-section {
-    padding: 30px 0 70px;
+    padding: 45px 0 70px;
 }
 
 .portfolio-section h2 {
@@ -177,40 +206,248 @@ nav a.active {
     background: white;
     padding: 23px;
     border: 1px solid #f0e4e9;
-    border-radius: 15px;
+    border-radius: 16px;
     text-decoration: none;
     color: #29252a;
     transition: 0.3s;
+    box-shadow: 0 6px 18px rgba(80, 40, 55, 0.03);
 }
 
 .card:hover {
     transform: translateY(-5px);
     border-color: #d97e9d;
-    box-shadow: 0 10px 25px rgba(80, 40, 55, 0.08);
+    box-shadow: 0 12px 26px rgba(185, 94, 128, 0.12);
 }
 
 .card span {
+    display: inline-block;
     background: #fff0f5;
     color: #b95e80;
-    padding: 7px 12px;
+    border: 1px solid #f3d7e2;
+    padding: 6px 12px;
     border-radius: 8px;
+    font-size: 13px;
     font-weight: bold;
 }
 
 .card h3 {
-    margin: 18px 0 8px;
+    margin: 16px 0 8px;
     font-size: 17px;
 }
 
 .card p {
     color: #777078;
     font-size: 13px;
-    min-height: 65px;
+    min-height: 60px;
 }
 
 .card b {
     color: #b95e80;
     font-size: 13px;
+}
+
+/* Inner Pages (Sections A to H) */
+
+.page-hero {
+    padding: 42px 0;
+}
+
+.page-hero-inner {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.eyebrow {
+    display: inline-block;
+    background: white;
+    border: 1px solid #f0d8e2;
+    color: #b95e80;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.8px;
+    padding: 5px 13px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+
+.page-heading h1 {
+    font-size: 36px;
+    line-height: 1.2;
+    margin-bottom: 8px;
+}
+
+.page-heading p:last-child {
+    color: #655d64;
+    font-size: 15px;
+}
+
+.page-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+    padding: 36px 0 70px;
+}
+
+.content-card {
+    background: white;
+    border: 1px solid #f0e4e9;
+    border-radius: 18px;
+    padding: 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 24px rgba(80, 40, 55, 0.04);
+}
+
+.content-card h2 {
+    font-size: 20px;
+    margin-bottom: 14px;
+    color: #29252a;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #f7edf1;
+}
+
+.content-card h3 {
+    font-size: 16px;
+    margin: 18px 0 10px;
+    color: #29252a;
+}
+
+.content-card p {
+    color: #5c545b;
+    font-size: 14.5px;
+    margin-bottom: 12px;
+}
+
+.content-card p:last-child {
+    margin-bottom: 0;
+}
+
+/* Academic Timeline */
+
+.timeline {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.timeline-item {
+    background: #fff8fb;
+    border: 1px solid #f0e4e9;
+    border-left: 4px solid #d97e9d;
+    border-radius: 12px;
+    padding: 18px;
+}
+
+.timeline-item span {
+    display: inline-block;
+    background: #fff0f5;
+    color: #b95e80;
+    border: 1px solid #f3d7e2;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 11px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.timeline-item h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.timeline-item p {
+    font-size: 13.5px;
+    margin: 0;
+}
+
+/* Computing Interests Grid */
+
+.interest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.interest-box {
+    background: #fff8fb;
+    border: 1px solid #f0e4e9;
+    border-radius: 14px;
+    padding: 20px;
+    transition: 0.25s;
+}
+
+.interest-box:hover {
+    border-color: #d97e9d;
+    background: white;
+}
+
+.interest-box h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #b95e80;
+}
+
+.interest-box p {
+    font-size: 13.5px;
+    margin: 0;
+}
+
+/* Skill Tags */
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.skill-tags span {
+    background: #fff0f5;
+    color: #29252a;
+    border: 1px solid #f0d8e2;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* Bottom Page Navigation */
+
+.page-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.nav-button {
+    display: inline-block;
+    background: white;
+    color: #29252a;
+    border: 1px solid #f0e4e9;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.25s;
+}
+
+.nav-button:hover {
+    border-color: #d97e9d;
+    color: #b95e80;
+}
+
+.nav-button.primary {
+    background: #29252a;
+    color: white;
+    border-color: #29252a;
+}
+
+.nav-button.primary:hover {
+    background: #b95e80;
+    border-color: #b95e80;
+    color: white;
 }
 
 /* Footer */
@@ -230,10 +467,15 @@ footer {
     header {
         align-items: flex-start;
         flex-direction: column;
+        gap: 10px;
     }
 
     .card-grid {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    .interest-grid {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -249,6 +491,20 @@ footer {
 
     .card-grid {
         grid-template-columns: 1fr;
+    }
+
+    .timeline {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+
+    .page-navigation {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
     }
 
     nav {
