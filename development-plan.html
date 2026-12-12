@@ -1,136 +1,196 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Career Development Plan | My E-Portfolio</title>
+    <title>Career Development Plan | Adlina Ayuni</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header class="navbar">
-    <a href="index.html" class="logo">My<span>Portfolio.</span></a>
+<header>
+    <a href="index.html" class="logo">Adlina<span>.</span></a>
 
     <nav>
         <a href="index.html">Home</a>
         <a href="about.html">About Me</a>
-        <a href="career.html">Career Exploration</a>
-        <a href="selected-career.html">Selected Career</a>
-        <a href="future-prospects.html">Future Prospects</a>
-        <a href="skills.html">My Skills</a>
-        <a href="career-plan.html" class="active">Career Plan</a>
+        <a href="career-exploration.html">Career</a>
+        <a href="selected-career.html">My Choice</a>
+        <a href="future-prospects.html">Future</a>
+        <a href="skills-gaps.html">Skills</a>
+        <a href="career-plan.html" class="active">Plan</a>
+        <a href="reflection.html">Reflection</a>
+        <a href="evidence.html">Evidence</a>
     </nav>
 </header>
 
-<main>
-
-    <!-- HERO SECTION -->
-    <section class="plan-hero">
-        <p class="eyebrow">SECTION F</p>
-        <h1>My Career Development Plan</h1>
-        <p>
-            A personal roadmap towards becoming a
-            skilled Database Administrator.
-        </p>
-        <a href="#action-plan" class="btn">Explore My Plan</a>
-    </section>
-
-    <!-- INTRODUCTION -->
-    <section class="plan-section">
-        <div class="plan-intro">
-            <h2>Preparing for My Future Career</h2>
-            <p>
-                To prepare myself for a future career as a Database
-                Administrator (DBA), I need to continuously improve
-                my technical knowledge and gain relevant practical
-                experience.
-            </p>
-            <p>
-                During my diploma internship, I independently developed
-                a company website using HTML, CSS, MySQL and phpMyAdmin.
-                This experience gave me a basic foundation in web
-                development and database management.
-            </p>
-            <p>
-                However, I still need to strengthen my knowledge in
-                advanced database administration, database security,
-                backup and recovery, and cloud database technologies.
-            </p>
-        </div>
-    </section>
-
-    <!-- SKILLS TO DEVELOP -->
-    <section class="plan-section">
-        <div class="section-heading">
-            <p class="eyebrow">MY LEARNING FOCUS</p>
-            <h2>Skills I Want to Develop</h2>
-            <p>Important areas that will support my future DBA career.</p>
-        </div>
-
-        <div class="development-grid">
-
-            <div class="development-card">
-                <span class="development-icon">01</span>
-                <h3>Database Management</h3>
+<!-- A. HERO SECTION -->
+<div class="page-hero">
+    <div class="page-hero-inner">
+        <div class="career-hero-grid">
+            <div class="page-heading">
+                <p class="eyebrow">SECTION F · PERSONAL CAREER DEVELOPMENT PLAN</p>
+                <h1>My Personal Career <span>Development Plan</span></h1>
                 <p>
-                    Improve advanced SQL, MySQL and database
-                    administration skills.
+                    A personal roadmap towards becoming a skilled Database Administrator.
+                </p>
+                <p>
+                    Building on my diploma internship experience and software development
+                    studies, this plan sets out clear steps for technical growth, hands-on
+                    practice, certifications, portfolio building, and professional activities.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#action-plan" class="main-cta-btn">Explore My Plan ↓</a>
+                    <a href="reflection.html" class="secondary-cta-btn">Next: Reflection →</a>
+                </div>
+            </div>
+
+            <div class="career-visual-card">
+                <svg viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Career Development Roadmap Illustration">
+                    <rect x="16" y="16" width="228" height="158" rx="18" fill="#FFF8FB" stroke="#F0D8E2" stroke-width="2"/>
+                    <path d="M44 140C74 140 78 108 108 108C138 108 142 74 174 74C194 74 202 54 216 44" stroke="#D97E9D" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 4"/>
+                    <circle cx="44" cy="140" r="12" fill="#FFFFFF" stroke="#B95E80" stroke-width="2.5"/>
+                    <text x="44" y="144" text-anchor="middle" fill="#B95E80" font-family="Arial, sans-serif" font-size="10" font-weight="bold">1</text>
+                    <circle cx="108" cy="108" r="12" fill="#FFFFFF" stroke="#B95E80" stroke-width="2.5"/>
+                    <text x="108" y="112" text-anchor="middle" fill="#B95E80" font-family="Arial, sans-serif" font-size="10" font-weight="bold">2</text>
+                    <circle cx="174" cy="74" r="12" fill="#FFFFFF" stroke="#B95E80" stroke-width="2.5"/>
+                    <text x="174" y="78" text-anchor="middle" fill="#B95E80" font-family="Arial, sans-serif" font-size="10" font-weight="bold">3</text>
+                    <circle cx="216" cy="44" r="14" fill="#29252A"/>
+                    <path d="M216 37L218 42L223 42.5L219.2 46L220.4 51L216 48.3L211.6 51L212.8 46L209 42.5L214 42L216 37Z" fill="#FFF0F5"/>
+                </svg>
+                <p class="visual-caption">Foundation · Practice · Growth · DBA</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main class="page-container">
+
+    <!-- B. INTRODUCTION -->
+    <section class="content-card highlight-quote-card">
+        <div class="section-label">01 · INTRODUCTION</div>
+        <h2>Building on My Internship &amp; Database Foundation</h2>
+        <p>
+            During my diploma internship, I independently developed a company website using
+            HTML, CSS, MySQL, and phpMyAdmin. That experience gave me a practical starting
+            point in web development and basic relational database management.
+        </p>
+        <p>
+            As a final-year Computer Science (Software Development) student aiming to become
+            a Database Administrator (DBA), I want to move beyond basic database setup. In
+            real-world systems, databases run over networks where performance tuning, access
+            control, reliable backups, and cloud familiarity are essential, so I need to keep
+            building both my technical and security skills.
+        </p>
+    </section>
+
+    <!-- C. SKILLS I WANT TO DEVELOP -->
+    <section class="content-card">
+        <div class="section-label">02 · TARGET COMPETENCIES</div>
+        <h2>Skills I Want to Develop</h2>
+        <p class="section-intro">
+            Five key areas I am focusing on to prepare for a future Database Administrator role.
+        </p>
+
+        <div class="plan-skills-grid">
+            <div class="plan-skill-card">
+                <div class="plan-icon-badge">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <ellipse cx="12" cy="6" rx="8" ry="3" stroke="#B95E80" stroke-width="2"/>
+                        <path d="M4 6V12C4 13.7 7.6 15 12 15C16.4 15 20 13.7 20 12V6" stroke="#B95E80" stroke-width="2"/>
+                        <path d="M4 12V18C4 19.7 7.6 21 12 21C16.4 21 20 19.7 20 18V12" stroke="#29252A" stroke-width="2"/>
+                    </svg>
+                </div>
+                <h3>Advanced Database Management (SQL and MySQL)</h3>
+                <p>
+                    Practise complex SQL queries, indexing, query tuning, and routine MySQL
+                    administration tasks.
                 </p>
             </div>
 
-            <div class="development-card">
-                <span class="development-icon">02</span>
+            <div class="plan-skill-card">
+                <div class="plan-icon-badge">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 3L19 6.2V11.8C19 16.5 16 19.8 12 21C8 19.8 5 16.5 5 11.8V6.2L12 3Z" stroke="#B95E80" stroke-width="2" stroke-linejoin="round"/>
+                        <rect x="9.5" y="10.5" width="5" height="4.5" rx="1" stroke="#29252A" stroke-width="1.8"/>
+                        <path d="M10.5 10.5V9C10.5 8.2 11.2 7.5 12 7.5C12.8 7.5 13.5 8.2 13.5 9V10.5" stroke="#29252A" stroke-width="1.8"/>
+                    </svg>
+                </div>
                 <h3>Database Security</h3>
                 <p>
-                    Learn authentication, access control,
-                    encryption and data protection.
+                    Learn least-privilege user permissions, role-based access, encrypted
+                    connections, and network security basics for databases.
                 </p>
             </div>
 
-            <div class="development-card">
-                <span class="development-icon">03</span>
-                <h3>Backup & Recovery</h3>
+            <div class="plan-skill-card">
+                <div class="plan-icon-badge">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M4 12A8 8 0 0 1 19.5 8.5" stroke="#B95E80" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M20 4.5V9H15.5" stroke="#B95E80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M20 12A8 8 0 0 1 4.5 15.5" stroke="#29252A" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M4 19.5V15H8.5" stroke="#29252A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>Database Backup and Recovery</h3>
                 <p>
-                    Understand how to create database backups
-                    and restore lost data.
+                    Create regular backups, test restoration workflows, and document clear
+                    recovery steps against data loss.
                 </p>
             </div>
 
-            <div class="development-card">
-                <span class="development-icon">04</span>
-                <h3>Cloud Database</h3>
+            <div class="plan-skill-card">
+                <div class="plan-icon-badge">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M7 18H17.5C19.4 18 21 16.5 21 14.6C21 12.8 19.7 11.4 17.9 11.2C17.3 8.2 14.7 6 11.5 6C7.9 6 5 8.9 5 12.5C5 12.7 5 12.9 5 13.1C3.8 13.6 3 14.7 3 16C3 17.1 3.9 18 5 18H7Z" stroke="#B95E80" stroke-width="2" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>Cloud Database Knowledge</h3>
                 <p>
-                    Explore cloud database platforms and
-                    cloud security technologies.
+                    Explore cloud database concepts, automated snapshots, network rules, and
+                    basic cloud monitoring through guided practice.
                 </p>
             </div>
 
-            <div class="development-card">
-                <span class="development-icon">05</span>
-                <h3>Professional Skills</h3>
+            <div class="plan-skill-card">
+                <div class="plan-icon-badge">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                        <path d="M5 6H19V15H8L5 18V6Z" stroke="#B95E80" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M8.5 10.5H15.5M8.5 13H13" stroke="#29252A" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3>Professional and Communication Skills</h3>
                 <p>
-                    Improve communication, teamwork and
-                    problem-solving abilities.
+                    Write clear technical documentation, collaborate well in teams, and
+                    explain database and security topics simply.
                 </p>
             </div>
-
         </div>
     </section>
 
-    <!-- ACTION PLAN TABLE -->
-    <section class="plan-section" id="action-plan">
+    <!-- D. CAREER DEVELOPMENT ACTION PLAN -->
+    <section id="action-plan" class="content-card plan-showcase-card">
+        <div class="plan-header-row">
+            <div>
+                <div class="section-label">03 · ACTION PLAN</div>
+                <h2>Career Development Action Plan</h2>
+            </div>
 
-        <div class="section-heading">
-            <p class="eyebrow">STEP-BY-STEP ACTIONS</p>
-            <h2>Career Development Action Plan</h2>
-            <p>
-                My goals, planned activities and expected achievements.
-            </p>
+            <div class="table-filter-group" role="group" aria-label="Filter action plan by timeline">
+                <button type="button" class="t-filter-btn active" data-tfilter="all">All (7)</button>
+                <button type="button" class="t-filter-btn" data-tfilter="short">0–3 Months</button>
+                <button type="button" class="t-filter-btn" data-tfilter="mid">3–6 Months</button>
+                <button type="button" class="t-filter-btn" data-tfilter="long">6–12 Months</button>
+                <button type="button" class="t-filter-btn" data-tfilter="ongoing">Long-Term</button>
+            </div>
         </div>
+        <p class="section-intro">
+            My goals, learning and practical actions, expected evidence, and realistic timelines.
+        </p>
 
-        <div class="action-table-wrapper">
-            <table class="action-table">
+        <div class="table-wrap">
+            <table class="pretty-plan-table">
                 <thead>
                     <tr>
                         <th>Goal</th>
@@ -139,166 +199,208 @@
                         <th>Timeline</th>
                     </tr>
                 </thead>
-
                 <tbody>
-                    <tr>
-                        <td>Improve Database Management Skills</td>
-                        <td>
-                            Practise advanced SQL queries, MySQL
-                            and database administration.
+                    <tr data-tphase="short">
+                        <td class="col-goal">
+                            <span class="row-num">01</span>
+                            <strong>Improve Database Management Skills</strong>
                         </td>
-                        <td>SQL exercises and database project.</td>
-                        <td>3 months</td>
+                        <td>
+                            Practise advanced SQL queries, indexing, query tuning, and routine
+                            MySQL administration through weekly hands-on exercises.
+                        </td>
+                        <td>
+                            SQL practice scripts, query tuning notes, and sample MySQL setups.
+                        </td>
+                        <td><span class="time-pill time-short">0–3 months</span></td>
                     </tr>
 
-                    <tr>
-                        <td>Strengthen Security Fundamentals</td>
-                        <td>
-                            Complete an introductory cybersecurity
-                            course and learn database security.
+                    <tr data-tphase="short">
+                        <td class="col-goal">
+                            <span class="row-num">02</span>
+                            <strong>Strengthen Security Fundamentals</strong>
                         </td>
-                        <td>Course certificate and learning notes.</td>
-                        <td>3 months</td>
+                        <td>
+                            Complete an introductory cybersecurity course and study database
+                            access control, user privileges, and network security basics.
+                        </td>
+                        <td>
+                            Course certificate or completion record, security notes, and lab
+                            checklist.
+                        </td>
+                        <td><span class="time-pill time-short">0–3 months</span></td>
                     </tr>
 
-                    <tr>
-                        <td>Improve Backup and Recovery Skills</td>
-                        <td>
-                            Practise creating database backups
-                            and restoring databases using MySQL.
+                    <tr data-tphase="mid">
+                        <td class="col-goal">
+                            <span class="row-num">03</span>
+                            <strong>Improve Backup and Recovery Skills</strong>
                         </td>
-                        <td>Backup and recovery documentation.</td>
-                        <td>3–6 months</td>
+                        <td>
+                            Practise creating MySQL backups, testing data restoration steps,
+                            and writing a clear backup and recovery procedure guide.
+                        </td>
+                        <td>
+                            Backup and restore test logs and a documented recovery guide.
+                        </td>
+                        <td><span class="time-pill time-mid">3–6 months</span></td>
                     </tr>
 
-                    <tr>
-                        <td>Gain Practical Experience</td>
-                        <td>
-                            Develop a database-based project and
-                            apply database management concepts.
+                    <tr data-tphase="mid">
+                        <td class="col-goal">
+                            <span class="row-num">04</span>
+                            <strong>Gain Practical Experience</strong>
                         </td>
-                        <td>Completed project and documentation.</td>
-                        <td>6 months</td>
+                        <td>
+                            Apply structured database design, query optimization, and backup
+                            habits in academic system projects or practical work.
+                        </td>
+                        <td>
+                            Completed database-backed project, schema/ERD notes, and project
+                            records.
+                        </td>
+                        <td><span class="time-pill time-mid">3–6 months</span></td>
                     </tr>
 
-                    <tr>
-                        <td>Obtain Relevant Certifications</td>
-                        <td>
-                            Complete relevant database, cloud
-                            computing or cybersecurity courses.
+                    <tr data-tphase="long">
+                        <td class="col-goal">
+                            <span class="row-num">05</span>
+                            <strong>Obtain Relevant Certifications or Courses</strong>
                         </td>
-                        <td>Course or professional certificates.</td>
-                        <td>6–12 months</td>
+                        <td>
+                            Complete structured courses or foundational certifications in
+                            database systems, cloud databases, or cybersecurity.
+                        </td>
+                        <td>
+                            Course completion certificates, badges, or assessment records.
+                        </td>
+                        <td><span class="time-pill time-long">6–12 months</span></td>
                     </tr>
 
-                    <tr>
-                        <td>Develop a Professional Portfolio</td>
-                        <td>
-                            Add database projects, SQL exercises
-                            and ERD diagrams to my portfolio.
+                    <tr data-tphase="mid">
+                        <td class="col-goal">
+                            <span class="row-num">06</span>
+                            <strong>Develop a Professional Portfolio</strong>
                         </td>
-                        <td>Updated e-portfolio and GitHub.</td>
-                        <td>3–12 months</td>
+                        <td>
+                            Organize database schemas, ERDs, SQL exercises, recovery notes, and
+                            project work into a clean e-portfolio and repository.
+                        </td>
+                        <td>
+                            Updated E-Portfolio and organized project artifacts.
+                        </td>
+                        <td><span class="time-pill time-mid">3–6 months</span></td>
                     </tr>
 
-                    <tr>
-                        <td>Participate in Professional Activities</td>
-                        <td>
-                            Attend IT webinars, workshops
-                            and technology seminars.
+                    <tr data-tphase="ongoing">
+                        <td class="col-goal">
+                            <span class="row-num">07</span>
+                            <strong>Participate in Professional Activities</strong>
                         </td>
-                        <td>Participation certificates and records.</td>
-                        <td>Ongoing</td>
+                        <td>
+                            Join IT webinars, database or cloud workshops, and computing
+                            seminars while practising clear technical communication.
+                        </td>
+                        <td>
+                            Workshop or webinar notes, attendance records, and presentation
+                            practice notes.
+                        </td>
+                        <td><span class="time-pill time-ongoing">Long-term</span></td>
                     </tr>
                 </tbody>
             </table>
         </div>
-
     </section>
 
-    <!-- TIMELINE -->
-    <section class="plan-section">
-        <div class="section-heading">
-            <p class="eyebrow">MY ROADMAP</p>
-            <h2>Career Development Timeline</h2>
-            <p>My planned progress towards becoming a DBA.</p>
-        </div>
+    <!-- E. CAREER DEVELOPMENT TIMELINE -->
+    <section class="content-card">
+        <div class="section-label">04 · VISUAL TIMELINE</div>
+        <h2>Career Development Timeline</h2>
+        <p class="section-intro">
+            My step-by-step progression towards becoming a Database Administrator.
+        </p>
 
-        <div class="career-timeline">
-
-            <div class="timeline-step">
-                <div class="timeline-number">01</div>
-                <div>
-                    <span>0–3 MONTHS</span>
-                    <h3>Build My Foundation</h3>
-                    <p>
-                        Improve SQL and MySQL skills, complete an
-                        introductory cybersecurity course and
-                        practise database administration.
-                    </p>
-                </div>
+        <div class="roadmap-milestone-grid">
+            <div class="milestone-card">
+                <span class="milestone-badge">0–3 Months</span>
+                <h3>Build My Foundation</h3>
+                <p>
+                    Strengthen SQL and MySQL skills, complete an introductory cybersecurity
+                    course, and learn core database access control and security basics.
+                </p>
             </div>
 
-            <div class="timeline-step">
-                <div class="timeline-number">02</div>
-                <div>
-                    <span>3–6 MONTHS</span>
-                    <h3>Develop Practical Skills</h3>
-                    <p>
-                        Learn database security, backup and recovery,
-                        and develop a database-based project.
-                    </p>
-                </div>
+            <div class="milestone-card">
+                <span class="milestone-badge">3–6 Months</span>
+                <h3>Develop Practical Skills</h3>
+                <p>
+                    Practise database backup and recovery, explore cloud database concepts,
+                    apply database skills in projects, and organize my portfolio.
+                </p>
             </div>
 
-            <div class="timeline-step">
-                <div class="timeline-number">03</div>
-                <div>
-                    <span>6–12 MONTHS</span>
-                    <h3>Professional Development</h3>
-                    <p>
-                        Explore cloud databases, complete relevant
-                        courses and certifications, and improve
-                        my professional portfolio.
-                    </p>
-                </div>
+            <div class="milestone-card">
+                <span class="milestone-badge">6–12 Months</span>
+                <h3>Professional Development</h3>
+                <p>
+                    Complete relevant database or cloud courses and certifications, attend
+                    workshops and seminars, and prepare for entry-level data/DBA roles.
+                </p>
             </div>
 
-            <div class="timeline-step">
-                <div class="timeline-number">04</div>
-                <div>
-                    <span>LONG-TERM GOAL</span>
-                    <h3>Become a Database Administrator</h3>
-                    <p>
-                        Build professional experience and work
-                        towards becoming a skilled DBA who can
-                        manage and secure organisational databases.
-                    </p>
-                </div>
+            <div class="milestone-card milestone-target">
+                <span class="milestone-badge dark">Long-Term Goal</span>
+                <h3>Become a Database Administrator</h3>
+                <p>
+                    Grow into a reliable Database Administrator who maintains, optimizes,
+                    backs up, and secures organizational databases.
+                </p>
             </div>
-
         </div>
     </section>
 
-    <!-- EXPECTED OUTCOME -->
-    <section class="plan-outcome">
-        <p class="eyebrow">LOOKING AHEAD</p>
-        <h2>My Future, My Goals</h2>
+    <!-- F. EXPECTED OUTCOME -->
+    <section class="content-card">
+        <div class="section-label">05 · EXPECTED OUTCOME</div>
+        <h2>How This Plan Prepares Me for a DBA Career</h2>
         <p>
-            Through this career development plan, I aim to improve
-            my database management skills and gain a better
-            understanding of database security. By building on
-            my previous internship experience and continuously
-            improving my skills, I hope to become more confident
-            and prepared for a career as a Database Administrator.
+            Through this career development plan, I aim to build on my diploma internship
+            experience and grow from basic database management into confident, security-aware
+            database administration. By practising SQL tuning, access control, backup and
+            recovery, and cloud basics—and keeping clear evidence of my progress—I will be
+            better prepared for junior database or data-related roles and my long-term goal
+            as a Database Administrator.
         </p>
     </section>
+
+    <div class="page-navigation">
+        <a href="skills-gaps.html" class="nav-button">← Previous: Section E</a>
+        <a href="reflection.html" class="nav-button primary">Next: Section G →</a>
+    </div>
 
 </main>
 
 <footer>
-    <p>© 2026 My E-Portfolio. All Rights Reserved.</p>
+    <p>© 2026 Adlina Ayuni | CSA30203 E-Portfolio</p>
 </footer>
+
+<script>
+    const tFilterBtns = document.querySelectorAll('.t-filter-btn');
+    const tRows = document.querySelectorAll('.pretty-plan-table tbody tr');
+
+    tFilterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const filterVal = btn.getAttribute('data-tfilter');
+            tFilterBtns.forEach((b) => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            tRows.forEach((row) => {
+                const rowPhase = row.getAttribute('data-tphase');
+                row.style.display = (filterVal === 'all' || rowPhase === filterVal) ? '' : 'none';
+            });
+        });
+    });
+</script>
 
 </body>
 </html>
