@@ -6,124 +6,130 @@
     <title>Supporting Evidence &amp; References | Adlina Ayuni</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Refined Section H Styling: Clean Modern Portfolio Cards & Modal */
-        .gallery-main-card {
+        /* Styled Cards Inspired by Reference Layout in Pastel Pink, White & Charcoal */
+        .evidence-stage-card {
             border-top: 4px solid #d97e9d;
             background: #ffffff;
         }
 
-        .cat-showcase-grid {
+        .styled-cat-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(3, 1fr);
             gap: 20px;
         }
 
-        .cat-showcase-card {
+        .styled-ev-card {
             background: #ffffff;
-            border: 1px solid #f0dde5;
-            border-radius: 20px;
-            padding: 24px;
-            text-align: left;
-            cursor: pointer;
+            border: 1.5px solid #e6cad6;
+            border-radius: 16px;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 18px;
-            width: 100%;
-            font-family: inherit;
-            color: #29252a;
-            box-shadow: 0 8px 24px rgba(41, 37, 42, 0.04);
+            box-shadow: 0 8px 22px rgba(41, 37, 42, 0.05);
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
-        .cat-showcase-card:hover {
+        .styled-ev-card:hover {
             transform: translateY(-4px);
-            border-color: #d97e9d;
-            box-shadow: 0 14px 30px rgba(185, 94, 128, 0.13);
+            border-color: #b95e80;
+            box-shadow: 0 14px 28px rgba(185, 94, 128, 0.14);
         }
 
-        .cat-card-header {
+        .ev-card-banner {
+            background: linear-gradient(135deg, #c66e8e 0%, #b95e80 100%);
+            color: #ffffff;
+            padding: 20px 16px;
             display: flex;
-            justify-content: space-between;
+            flex-direction: column;
             align-items: center;
-            gap: 12px;
+            justify-content: center;
+            gap: 8px;
+            text-align: center;
+            border-bottom: 1.5px solid #e6cad6;
         }
 
-        .cat-icon-square {
-            width: 46px;
-            height: 46px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #fff0f6 0%, #ffe3ee 100%);
-            border: 1px solid #f0d2df;
-            color: #b95e80;
-            font-size: 14px;
-            font-weight: bold;
-            display: grid;
-            place-items: center;
-            flex-shrink: 0;
-        }
-
-        .cat-showcase-card:hover .cat-icon-square {
-            background: #29252a;
-            border-color: #29252a;
+        .ev-card-banner.dark-banner {
+            background: linear-gradient(135deg, #3a343b 0%, #29252a 100%);
             color: #fff8fb;
         }
 
-        .cat-count-chip {
-            background: #fff4f8;
-            color: #9e4768;
-            border: 1px solid #ecd0dc;
-            font-size: 12px;
+        .ev-banner-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.18);
+            display: grid;
+            place-items: center;
+            font-size: 15px;
             font-weight: bold;
-            padding: 5px 12px;
-            border-radius: 999px;
         }
 
-        .cat-showcase-card h3 {
+        .ev-banner-label {
+            font-size: 12.5px;
+            font-weight: bold;
+            letter-spacing: 0.4px;
+        }
+
+        .ev-card-body {
+            padding: 18px 18px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 14px;
+        }
+
+        .ev-card-body h3 {
             margin: 0 0 8px !important;
-            font-size: 18px;
+            font-size: 16.5px;
+            line-height: 1.3;
             color: #29252a;
         }
 
-        .cat-showcase-card p {
-            font-size: 13.5px;
-            color: #655d64;
-            margin: 0 0 14px !important;
+        .ev-card-body p {
+            font-size: 13px;
+            color: #5c545b;
+            margin: 0 !important;
         }
 
-        .cat-sub-pills {
+        .ev-card-meta-footer {
             display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            padding-top: 8px;
         }
 
-        .cat-sub-pills span {
-            background: #fff8fb;
-            color: #4a434b;
-            border: 1px solid #f0e2e8;
-            font-size: 11.5px;
+        .ev-chip-tag {
+            background: #fff0f6;
+            color: #9e4768;
+            border: 1px solid #eccad8;
+            font-size: 11px;
+            font-weight: bold;
             padding: 4px 10px;
             border-radius: 8px;
         }
 
-        .cat-card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 14px;
-            border-top: 1px solid #f5eaef;
-        }
-
-        .cat-action-label {
-            font-size: 13px;
+        .ev-view-btn {
+            background: #b95e80;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 18px;
+            font-size: 12.5px;
             font-weight: bold;
-            color: #29252a;
-            transition: color 0.2s ease, transform 0.2s ease;
+            cursor: pointer;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
 
-        .cat-showcase-card:hover .cat-action-label {
-            color: #b95e80;
-            transform: translateX(3px);
+        .ev-view-btn:hover {
+            background: #29252a;
+            transform: translateY(-1px);
         }
 
         /* Category Detail View */
@@ -143,7 +149,7 @@
             flex-wrap: wrap;
             gap: 14px;
             background: #fff6fa;
-            border: 1px solid #efd5e0;
+            border: 1.5px solid #e6cad6;
             border-left: 5px solid #29252a;
             border-radius: 16px;
             padding: 18px 22px;
@@ -198,107 +204,56 @@
             transform: translateY(-1px);
         }
 
-        .items-showcase-grid {
+        .styled-items-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
         }
 
-        .item-preview-card {
-            background: #ffffff;
-            border: 1px solid #f0dde5;
-            border-radius: 18px;
+        .ev-item-thumb-banner {
+            height: 145px;
+            background: #fff4f8;
+            border-bottom: 1.5px solid #e6cad6;
             overflow: hidden;
-            cursor: pointer;
             display: flex;
-            flex-direction: column;
-            box-shadow: 0 6px 18px rgba(41, 37, 42, 0.04);
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+            align-items: center;
+            justify-content: center;
         }
 
-        .item-preview-card:hover {
-            transform: translateY(-4px);
-            border-color: #d97e9d;
-            box-shadow: 0 12px 26px rgba(185, 94, 128, 0.13);
-        }
-
-        .item-thumb-wrap {
-            width: 100%;
-            height: 165px;
-            background: #fff3f8;
-            border-bottom: 1px solid #f2e2e9;
-            overflow: hidden;
-        }
-
-        .item-thumb-wrap img {
+        .ev-item-thumb-banner img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
         }
 
-        .item-thumb-placeholder {
+        .ev-item-placeholder {
             width: 100%;
             height: 100%;
-            padding: 14px;
+            padding: 12px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 6px;
             text-align: center;
-            background: repeating-linear-gradient(
-                -45deg,
-                #fff8fb,
-                #fff8fb 10px,
-                #fff0f6 10px,
-                #fff0f6 20px
-            );
+            background: linear-gradient(135deg, #fff0f6 0%, #ffe6f0 100%);
         }
 
-        .item-badge-code {
+        .ev-placeholder-badge {
             background: #29252a;
             color: #fff8fb;
             font-size: 10px;
             font-weight: bold;
-            letter-spacing: 0.9px;
-            padding: 3px 10px;
+            letter-spacing: 0.8px;
+            padding: 3px 9px;
             border-radius: 6px;
         }
 
-        .item-file-hint {
+        .ev-placeholder-file {
             font-size: 11px;
-            color: #655d64;
-            word-break: break-all;
-        }
-
-        .item-card-body {
-            padding: 18px 20px 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            flex: 1;
-            gap: 12px;
-        }
-
-        .item-card-body h3 {
-            margin: 0 0 6px !important;
-            font-size: 16px;
-            color: #29252a;
-        }
-
-        .item-card-body p {
-            font-size: 13px;
             color: #5c545b;
-            margin: 0 !important;
-        }
-
-        .item-inspect-link {
-            font-size: 12.5px;
-            font-weight: bold;
-            color: #b95e80;
-            padding-top: 10px;
-            border-top: 1px dashed #ebd2de;
+            word-break: break-all;
         }
 
         /* Modal Preview */
@@ -320,7 +275,7 @@
 
         .evidence-modal-dialog {
             background: #ffffff;
-            border: 1px solid #f0dce5;
+            border: 1.5px solid #e6cad6;
             border-radius: 20px;
             max-width: 780px;
             width: 100%;
@@ -449,16 +404,17 @@
             text-decoration: underline;
         }
 
-        @media (max-width: 820px) {
-            .cat-showcase-grid,
-            .items-showcase-grid {
-                grid-template-columns: 1fr;
+        @media (max-width: 920px) {
+            .styled-cat-grid,
+            .styled-items-grid {
+                grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 600px) {
-            .cat-showcase-card {
-                padding: 20px;
+            .styled-cat-grid,
+            .styled-items-grid {
+                grid-template-columns: 1fr;
             }
 
             .evidence-modal-dialog {
@@ -494,7 +450,7 @@
                 <h1>Supporting <span>Evidence</span> &amp; References</h1>
                 <p>
                     Explore my supporting evidence by category. Click any category card to
-                    open its items, then click any item to view a larger preview.
+                    view its items, then click View on any item to open a larger preview.
                 </p>
 
                 <div class="hero-actions">
@@ -521,112 +477,121 @@
 <main class="page-container">
 
     <!-- INTERACTIVE EVIDENCE GALLERY -->
-    <section id="evidence-gallery-section" class="content-card gallery-main-card">
+    <section id="evidence-gallery-section" class="content-card evidence-stage-card">
 
-        <!-- INITIAL VIEW: ONLY CATEGORY CARDS -->
+        <!-- INITIAL VIEW: CATEGORY CARDS ONLY -->
         <div id="category-overview-view">
             <div class="section-label">01 · INTERACTIVE EVIDENCE GALLERY</div>
-            <h2>Select an Evidence Category</h2>
+            <h2>Evidence of Learning &amp; Exploration</h2>
             <p class="section-intro">
-                Each category groups related proof neatly so images, certificates, and
-                documents are only opened when selected.
+                Select a category card below to open only the evidence items inside that category.
             </p>
 
-            <div class="cat-showcase-grid">
-                <button type="button" class="cat-showcase-card" data-category="career">
-                    <div>
-                        <div class="cat-card-header">
-                            <span class="cat-icon-square">01</span>
-                            <span class="cat-count-chip">3 Items</span>
+            <div class="styled-cat-grid">
+                <!-- 1. Career and Industry Evidence -->
+                <article class="styled-ev-card">
+                    <div class="ev-card-banner">
+                        <span class="ev-banner-icon">01</span>
+                        <span class="ev-banner-label">Career &amp; Job Listings</span>
+                    </div>
+                    <div class="ev-card-body">
+                        <div>
+                            <h3>Career and Industry Evidence</h3>
+                            <p>
+                                Includes DBA job advertisement 1, DBA job advertisement 2, and
+                                career websites &amp; industry reports.
+                            </p>
                         </div>
-                        <h3 style="margin-top: 14px !important;">Career and Industry Evidence</h3>
-                        <p>Verified DBA job advertisements, job portal listings, and industry reports.</p>
-                        <div class="cat-sub-pills">
-                            <span>DBA Job Ad 1</span>
-                            <span>DBA Job Ad 2</span>
-                            <span>Career Websites &amp; Reports</span>
+                        <div class="ev-card-meta-footer">
+                            <span class="ev-chip-tag">3 Items · DBA &amp; Market</span>
+                            <button type="button" class="ev-view-btn" data-category="career">◎ View</button>
                         </div>
                     </div>
-                    <div class="cat-card-footer">
-                        <span class="cat-action-label">Open Category →</span>
-                    </div>
-                </button>
+                </article>
 
-                <button type="button" class="cat-showcase-card" data-category="development">
-                    <div>
-                        <div class="cat-card-header">
-                            <span class="cat-icon-square">02</span>
-                            <span class="cat-count-chip">3 Items</span>
+                <!-- 2. Professional Development -->
+                <article class="styled-ev-card">
+                    <div class="ev-card-banner dark-banner">
+                        <span class="ev-banner-icon">02</span>
+                        <span class="ev-banner-label">Standards &amp; Growth</span>
+                    </div>
+                    <div class="ev-card-body">
+                        <div>
+                            <h3>Professional Development</h3>
+                            <p>
+                                Covers professional body information, certification requirements, and
+                                training opportunities.
+                            </p>
                         </div>
-                        <h3 style="margin-top: 14px !important;">Professional Development</h3>
-                        <p>Workforce standards, target certifications, and upskilling pathways.</p>
-                        <div class="cat-sub-pills">
-                            <span>Professional Body</span>
-                            <span>Certifications</span>
-                            <span>Training</span>
+                        <div class="ev-card-meta-footer">
+                            <span class="ev-chip-tag">3 Items · Certs &amp; Training</span>
+                            <button type="button" class="ev-view-btn" data-category="development">◎ View</button>
                         </div>
                     </div>
-                    <div class="cat-card-footer">
-                        <span class="cat-action-label">Open Category →</span>
-                    </div>
-                </button>
+                </article>
 
-                <button type="button" class="cat-showcase-card" data-category="certificates">
-                    <div>
-                        <div class="cat-card-header">
-                            <span class="cat-icon-square">03</span>
-                            <span class="cat-count-chip">3 Items</span>
+                <!-- 3. Certificates and Achievements -->
+                <article class="styled-ev-card">
+                    <div class="ev-card-banner">
+                        <span class="ev-banner-icon">03</span>
+                        <span class="ev-banner-label">Certificates &amp; Events</span>
+                    </div>
+                    <div class="ev-card-body">
+                        <div>
+                            <h3>Certificates and Achievements</h3>
+                            <p>
+                                Includes GNOME Asia Summit 2026, Microsoft Excel programme, and
+                                other participation records.
+                            </p>
                         </div>
-                        <h3 style="margin-top: 14px !important;">Certificates and Achievements</h3>
-                        <p>Summit participation, technical programmes, and achievement records.</p>
-                        <div class="cat-sub-pills">
-                            <span>GNOME Asia Summit 2026</span>
-                            <span>Microsoft Excel</span>
-                            <span>Other Records</span>
+                        <div class="ev-card-meta-footer">
+                            <span class="ev-chip-tag">3 Items · Credentials</span>
+                            <button type="button" class="ev-view-btn" data-category="certificates">◎ View</button>
                         </div>
                     </div>
-                    <div class="cat-card-footer">
-                        <span class="cat-action-label">Open Category →</span>
-                    </div>
-                </button>
+                </article>
 
-                <button type="button" class="cat-showcase-card" data-category="projects">
-                    <div>
-                        <div class="cat-card-header">
-                            <span class="cat-icon-square">04</span>
-                            <span class="cat-count-chip">4 Items</span>
+                <!-- 4. Personal Projects and Internship -->
+                <article class="styled-ev-card">
+                    <div class="ev-card-banner dark-banner">
+                        <span class="ev-banner-icon">04</span>
+                        <span class="ev-banner-label">Internship &amp; Databases</span>
+                    </div>
+                    <div class="ev-card-body">
+                        <div>
+                            <h3>Personal Projects and Internship</h3>
+                            <p>
+                                Covers diploma internship company website, HTML/CSS,
+                                MySQL/phpMyAdmin, and database ERDs.
+                            </p>
                         </div>
-                        <h3 style="margin-top: 14px !important;">Personal Projects and Internship</h3>
-                        <p>Internship web work, front-end interfaces, MySQL/phpMyAdmin, and ERDs.</p>
-                        <div class="cat-sub-pills">
-                            <span>Internship Website</span>
-                            <span>HTML &amp; CSS</span>
-                            <span>MySQL &amp; phpMyAdmin</span>
-                            <span>Database &amp; ERD</span>
+                        <div class="ev-card-meta-footer">
+                            <span class="ev-chip-tag">4 Items · Web &amp; SQL</span>
+                            <button type="button" class="ev-view-btn" data-category="projects">◎ View</button>
                         </div>
                     </div>
-                    <div class="cat-card-footer">
-                        <span class="cat-action-label">Open Category →</span>
-                    </div>
-                </button>
+                </article>
 
-                <button type="button" class="cat-showcase-card" data-category="profile">
-                    <div>
-                        <div class="cat-card-header">
-                            <span class="cat-icon-square">05</span>
-                            <span class="cat-count-chip">2 Items</span>
+                <!-- 5. Professional Profile -->
+                <article class="styled-ev-card">
+                    <div class="ev-card-banner">
+                        <span class="ev-banner-icon">05</span>
+                        <span class="ev-banner-label">CV &amp; Online Profile</span>
+                    </div>
+                    <div class="ev-card-body">
+                        <div>
+                            <h3>Professional Profile</h3>
+                            <p>
+                                Includes my updated resume/CV and LinkedIn professional profile
+                                summary.
+                            </p>
                         </div>
-                        <h3 style="margin-top: 14px !important;">Professional Profile</h3>
-                        <p>Updated resume/CV and LinkedIn professional profile summary.</p>
-                        <div class="cat-sub-pills">
-                            <span>Resume / CV</span>
-                            <span>LinkedIn Profile</span>
+                        <div class="ev-card-meta-footer">
+                            <span class="ev-chip-tag">2 Items · Readiness</span>
+                            <button type="button" class="ev-view-btn" data-category="profile">◎ View</button>
                         </div>
                     </div>
-                    <div class="cat-card-footer">
-                        <span class="cat-action-label">Open Category →</span>
-                    </div>
-                </button>
+                </article>
             </div>
         </div>
 
@@ -646,10 +611,10 @@
             </div>
 
             <p id="active-category-desc" class="section-intro">
-                Click any item card below to open a larger preview modal.
+                Click View on any item card below to open a larger preview modal.
             </p>
 
-            <div id="category-items-container" class="items-showcase-grid"></div>
+            <div id="category-items-container" class="styled-items-grid"></div>
         </div>
 
     </section>
@@ -735,6 +700,7 @@
                     shortDesc: "SNSOFT Sdn. Bhd. listing on JobStreet Malaysia for production database management and security.",
                     fullDesc: "Verified Malaysian DBA job advertisement from SNSOFT Sdn. Bhd. (Kuala Lumpur) highlighting production database maintenance, performance optimization, reliability, and data security.",
                     placeholderLabel: "JOB AD 1 · SNSOFT",
+                    tagLabel: "JobStreet · DBA",
                     image: null,
                     placeholderPath: "assets/evidence/job-ad-1-snsoft.png",
                     sourceUrl: "https://my.jobstreet.com/database-administration-jobs-in-information-communication-technology/in-Kuala-Lumpur?jobId=96456106&type=standard",
@@ -746,6 +712,7 @@
                     shortDesc: "UWC Industrial Sdn Bhd fresh-graduate IT SQL DBA posting on Indeed Malaysia.",
                     fullDesc: "Verified entry-level IT SQL Database Administrator posting from UWC Industrial Sdn Bhd (Batu Kawan), covering SQL database setup, monitoring, backup/recovery, access control, and SOP documentation.",
                     placeholderLabel: "JOB AD 2 · UWC INDUSTRIAL",
+                    tagLabel: "Indeed · SQL DBA",
                     image: null,
                     placeholderPath: "assets/evidence/job-ad-2-uwc.png",
                     sourceUrl: "https://malaysia.indeed.com/viewjob?jk=a89d12a450882ad5",
@@ -757,6 +724,7 @@
                     shortDesc: "Captured job portal results and industry outlook notes on database and data protection trends.",
                     fullDesc: "Screenshots and notes from career portals and industry reports showing ongoing demand for database administration, cloud data management, backup resilience, and data security.",
                     placeholderLabel: "PORTALS & REPORTS",
+                    tagLabel: "Market & Outlook",
                     image: null,
                     placeholderPath: "assets/evidence/career-websites-reports.png",
                     sourceUrl: "https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm",
@@ -774,6 +742,7 @@
                     shortDesc: "Reference captures from occupational and cybersecurity workforce frameworks.",
                     fullDesc: "Documentation from recognized workforce and occupational sources outlining core competencies for data administration, access protection, and operational resilience.",
                     placeholderLabel: "PROFESSIONAL BODY",
+                    tagLabel: "BLS · NIST NICE",
                     image: null,
                     placeholderPath: "assets/evidence/professional-body-info.png",
                     sourceUrl: "https://niccs.cisa.gov/workforce-development/nice-framework",
@@ -785,6 +754,7 @@
                     shortDesc: "Target relational database, cloud data, and foundational security credentials.",
                     fullDesc: "Summary of certification requirements and study areas planned across my 6–12 month roadmap to strengthen database administration and security credibility.",
                     placeholderLabel: "CERTIFICATION SPECS",
+                    tagLabel: "Certifications",
                     image: null,
                     placeholderPath: "assets/evidence/certification-requirements.png",
                     sourceUrl: null,
@@ -796,6 +766,7 @@
                     shortDesc: "Courses, labs, and workshops on SQL tuning, MySQL, and backup/recovery.",
                     fullDesc: "Selected online courses and hands-on practice tracks focused on complex SQL queries, MySQL administration, access permissions, and recovery workflows.",
                     placeholderLabel: "TRAINING & LABS",
+                    tagLabel: "MySQL · SQL Labs",
                     image: null,
                     placeholderPath: "assets/evidence/training-opportunities.png",
                     sourceUrl: "https://dev.mysql.com/doc/",
@@ -813,6 +784,7 @@
                     shortDesc: "Certificate or participation record from GNOME Asia Summit 2026.",
                     fullDesc: "Supporting evidence for participating in GNOME Asia Summit 2026, reflecting open-source and computing community engagement.",
                     placeholderLabel: "GNOME ASIA 2026",
+                    tagLabel: "Summit · 2026",
                     image: null,
                     placeholderPath: "assets/evidence/cert-gnome-asia-2026.png",
                     sourceUrl: null,
@@ -824,6 +796,7 @@
                     shortDesc: "Certificate or completion record from the Microsoft Excel programme.",
                     fullDesc: "Evidence of completing structured spreadsheet and data organization training using Microsoft Excel.",
                     placeholderLabel: "EXCEL PROGRAMME",
+                    tagLabel: "Microsoft Excel",
                     image: null,
                     placeholderPath: "assets/evidence/cert-microsoft-excel.png",
                     sourceUrl: null,
@@ -835,6 +808,7 @@
                     shortDesc: "Additional workshops, courses, and academic/co-curricular certificates.",
                     fullDesc: "Collection of additional certificates and participation records supporting continuous skill development.",
                     placeholderLabel: "OTHER RECORDS",
+                    tagLabel: "Participation",
                     image: null,
                     placeholderPath: "assets/evidence/cert-other-records.png",
                     sourceUrl: null,
@@ -852,6 +826,7 @@
                     shortDesc: "Screenshot and notes from the company website worked on during diploma internship.",
                     fullDesc: "Visual evidence from my diploma internship experience involving company web systems and practical workplace tasks.",
                     placeholderLabel: "INTERNSHIP WEB",
+                    tagLabel: "Internship · Web",
                     image: null,
                     placeholderPath: "assets/evidence/project-internship-website.png",
                     sourceUrl: null,
@@ -863,6 +838,7 @@
                     shortDesc: "Front-end layout and responsive styling captures built across coursework and projects.",
                     fullDesc: "Screenshots showing structured HTML markup and clean CSS layouts developed for academic and personal web projects.",
                     placeholderLabel: "HTML & CSS",
+                    tagLabel: "HTML · CSS",
                     image: null,
                     placeholderPath: "assets/evidence/project-html-css.png",
                     sourceUrl: null,
@@ -874,6 +850,7 @@
                     shortDesc: "Database tables, queries, and management views in MySQL and phpMyAdmin.",
                     fullDesc: "Screenshots demonstrating relational table structures, SQL queries, and database management tasks in MySQL and phpMyAdmin.",
                     placeholderLabel: "MYSQL & PHPMYADMIN",
+                    tagLabel: "MySQL · phpMyAdmin",
                     image: null,
                     placeholderPath: "assets/evidence/project-mysql-phpmyadmin.png",
                     sourceUrl: null,
@@ -885,6 +862,7 @@
                     shortDesc: "Entity-Relationship Diagrams and database-backed system designs.",
                     fullDesc: "Entity-Relationship Diagrams (ERD) and database design artifacts created for academic and personal software development projects.",
                     placeholderLabel: "DATABASE & ERD",
+                    tagLabel: "ERD · Schema",
                     image: null,
                     placeholderPath: "assets/evidence/project-database-erd.png",
                     sourceUrl: null,
@@ -902,6 +880,7 @@
                     shortDesc: "Summary preview or document capture of my academic and project background.",
                     fullDesc: "Highlights my Computer Science (Software Development) background, internship experience, database/programming skills, and project contributions.",
                     placeholderLabel: "RESUME / CV",
+                    tagLabel: "Resume / CV",
                     image: null,
                     placeholderPath: "assets/evidence/profile-resume-cv.png",
                     sourceUrl: null,
@@ -913,6 +892,7 @@
                     shortDesc: "Snapshot of my LinkedIn professional profile and career focus.",
                     fullDesc: "Showcases my professional profile, technical interests, and career alignment toward Database Administration.",
                     placeholderLabel: "LINKEDIN PROFILE",
+                    tagLabel: "LinkedIn",
                     image: null,
                     placeholderPath: "assets/evidence/profile-linkedin.png",
                     sourceUrl: null,
@@ -947,51 +927,48 @@
             return `<img src="${item.image}" alt="${item.title}">`;
         }
         return `
-            <div class="item-thumb-placeholder">
-                <span class="item-badge-code">${item.placeholderLabel}</span>
-                <span class="item-file-hint">${item.placeholderPath}</span>
+            <div class="ev-item-placeholder">
+                <span class="ev-placeholder-badge">${item.placeholderLabel}</span>
+                <span class="ev-placeholder-file">${item.placeholderPath}</span>
             </div>
         `;
     }
 
-    function openCategory(categoryKey) {
+    function openCategory(categoryKey, triggerEl) {
         const category = EVIDENCE_DATA[categoryKey];
         if (!category) return;
 
+        lastFocusedElement = triggerEl || document.activeElement;
         activeHeading.textContent = category.title;
         activeBreadcrumb.textContent = category.title;
         activeDesc.textContent = category.description;
 
         itemsContainer.innerHTML = category.items.map((item, idx) => `
-            <div class="item-preview-card" role="button" tabindex="0" data-cat="${categoryKey}" data-index="${idx}" aria-label="Preview ${item.title}">
-                <div class="item-thumb-wrap">
+            <article class="styled-ev-card">
+                <div class="ev-item-thumb-banner">
                     ${renderThumbMarkup(item)}
                 </div>
-                <div class="item-card-body">
+                <div class="ev-card-body">
                     <div>
                         <h3>${item.title}</h3>
                         <p>${item.shortDesc}</p>
                     </div>
-                    <span class="item-inspect-link">Click to enlarge preview ↗</span>
+                    <div class="ev-card-meta-footer">
+                        <span class="ev-chip-tag">${item.tagLabel || "Evidence"}</span>
+                        <button type="button" class="ev-view-btn item-modal-trigger" data-cat="${categoryKey}" data-index="${idx}">◎ View</button>
+                    </div>
                 </div>
-            </div>
+            </article>
         `).join("");
 
         overviewView.style.display = "none";
         detailView.classList.add("active");
 
-        itemsContainer.querySelectorAll(".item-preview-card").forEach((card) => {
-            const handleOpen = () => {
-                const cKey = card.getAttribute("data-cat");
-                const itemIdx = Number(card.getAttribute("data-index"));
-                openModal(cKey, itemIdx, card);
-            };
-            card.addEventListener("click", handleOpen);
-            card.addEventListener("keydown", (e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    handleOpen();
-                }
+        itemsContainer.querySelectorAll(".item-modal-trigger").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const cKey = btn.getAttribute("data-cat");
+                const itemIdx = Number(btn.getAttribute("data-index"));
+                openModal(cKey, itemIdx, btn);
             });
         });
 
@@ -1018,7 +995,7 @@
         } else {
             modalPreviewEl.innerHTML = `
                 <div class="evidence-modal-placeholder">
-                    <span class="item-badge-code">${item.placeholderLabel}</span>
+                    <span class="ev-placeholder-badge">${item.placeholderLabel}</span>
                     <strong>Placeholder Ready for Your Screenshot / Certificate / Document</strong>
                     <code>${item.placeholderPath}</code>
                 </div>
@@ -1044,10 +1021,10 @@
         }
     }
 
-    document.querySelectorAll(".cat-showcase-card").forEach((btn) => {
+    document.querySelectorAll(".ev-view-btn[data-category]").forEach((btn) => {
         btn.addEventListener("click", () => {
             const key = btn.getAttribute("data-category");
-            openCategory(key);
+            openCategory(key, btn);
         });
     });
 
