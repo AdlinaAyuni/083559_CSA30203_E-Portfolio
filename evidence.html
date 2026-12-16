@@ -6,271 +6,301 @@
     <title>Supporting Evidence &amp; References | Adlina Ayuni</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        /* Additional styling for Section H: Interactive Category Gallery & Lightbox Modal */
-        .evidence-stage-card {
-            border-top: 4px solid #d97e9d;
+        /* Modern Archive Bento Styling for Section H */
+        .archive-stage-card {
+            border-top: 4px solid #29252a;
             background: linear-gradient(180deg, #fffdfd 0%, #ffffff 100%);
         }
 
-        .evidence-category-grid {
+        .archive-cat-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
         }
 
-        .evidence-cat-card {
-            background: #fff8fb;
-            border: 1px solid #efdce4;
+        .archive-cat-btn {
+            background: #ffffff;
+            border: 1px solid #ecd5df;
+            border-left: 5px solid #29252a;
             border-radius: 16px;
-            padding: 22px;
+            padding: 20px 22px;
             text-align: left;
             cursor: pointer;
             display: flex;
-            flex-direction: column;
+            align-items: center;
             justify-content: space-between;
-            gap: 14px;
+            gap: 16px;
             width: 100%;
             font-family: inherit;
             color: #29252a;
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
-            box-shadow: 0 6px 18px rgba(185, 94, 128, 0.05);
+            box-shadow: 0 6px 18px rgba(41, 37, 42, 0.05);
         }
 
-        .evidence-cat-card:hover {
-            transform: translateY(-4px);
-            background: #ffffff;
+        .archive-cat-btn:hover {
+            transform: translateY(-3px);
+            background: #fff8fb;
             border-color: #d97e9d;
-            box-shadow: 0 12px 26px rgba(185, 94, 128, 0.12);
+            border-left-color: #b95e80;
+            box-shadow: 0 12px 24px rgba(185, 94, 128, 0.14);
         }
 
-        .evidence-cat-top {
+        .archive-cat-main {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
+            align-items: flex-start;
+            gap: 14px;
         }
 
-        .evidence-cat-icon {
+        .archive-cat-badge {
             width: 44px;
             height: 44px;
             border-radius: 12px;
-            background: #fff0f5;
-            border: 1px solid #f0d8e2;
+            background: #29252a;
+            color: #fff0f6;
+            font-size: 13px;
+            font-weight: bold;
             display: grid;
             place-items: center;
-            color: #b95e80;
-            font-size: 18px;
-            font-weight: bold;
             flex-shrink: 0;
+            transition: background 0.25s ease;
         }
 
-        .evidence-count-badge {
-            background: #29252a;
-            color: #fff8fb;
-            font-size: 11.5px;
-            font-weight: bold;
-            padding: 4px 11px;
-            border-radius: 20px;
-            white-space: nowrap;
+        .archive-cat-btn:hover .archive-cat-badge {
+            background: #b95e80;
+            color: #ffffff;
         }
 
-        .evidence-cat-card h3 {
-            margin: 0 0 6px !important;
+        .archive-cat-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .archive-cat-meta h3 {
+            margin: 0 !important;
             font-size: 16.5px;
             color: #29252a;
         }
 
-        .evidence-cat-card p {
+        .archive-count-pill {
+            background: #fff0f5;
+            color: #b95e80;
+            border: 1px solid #f0d8e2;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 2px 10px;
+            border-radius: 20px;
+        }
+
+        .archive-cat-btn p {
             font-size: 13px;
-            color: #655d64;
+            color: #5c545b;
             margin: 0 !important;
         }
 
-        .evidence-cat-cta {
-            display: inline-flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 12.5px;
+        .archive-arrow-chip {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: #fff4f8;
+            border: 1px solid #ebd0dc;
+            color: #29252a;
+            font-size: 15px;
             font-weight: bold;
-            color: #b95e80;
-            padding-top: 12px;
-            border-top: 1px dashed #ebd2de;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+            transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
         }
 
-        /* Active Category Gallery View */
-        .category-gallery-view {
+        .archive-cat-btn:hover .archive-arrow-chip {
+            background: #29252a;
+            border-color: #29252a;
+            color: #fff8fb;
+            transform: translateX(3px);
+        }
+
+        /* Active Category View */
+        .archive-detail-view {
             display: none;
         }
 
-        .category-gallery-view.active {
+        .archive-detail-view.active {
             display: block;
             animation: reflectionRise 0.35s ease both;
         }
 
-        .gallery-topbar {
+        .archive-topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 12px;
-            padding-bottom: 16px;
+            gap: 14px;
+            background: #29252a;
+            color: #fff8fb;
+            border-radius: 16px;
+            padding: 18px 22px;
             margin-bottom: 18px;
-            border-bottom: 1px solid #f2e4ea;
         }
 
-        .evidence-breadcrumb {
+        .archive-breadcrumb {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
             gap: 6px;
-            font-size: 12.5px;
-            color: #655d64;
+            font-size: 12px;
+            color: #f3bfd1;
+            margin-bottom: 6px;
         }
 
-        .breadcrumb-link-btn {
+        .archive-crumb-btn {
             background: none;
             border: none;
             padding: 0;
-            color: #b95e80;
+            color: #ffffff;
             font-weight: bold;
-            font-size: 12.5px;
+            font-size: 12px;
             cursor: pointer;
             text-decoration: underline;
             font-family: inherit;
         }
 
-        .breadcrumb-current {
-            color: #29252a;
-            font-weight: bold;
+        .archive-topbar h2 {
+            margin: 0 !important;
+            padding: 0 !important;
+            border: none !important;
+            color: #ffffff !important;
+            font-size: 20px;
         }
 
-        .back-to-cats-btn {
-            background: #29252a;
-            color: #fff8fb;
-            border: none;
+        .archive-back-btn {
+            background: #fff0f5;
+            color: #29252a;
+            border: 1px solid #f0d8e2;
             padding: 9px 16px;
             border-radius: 10px;
             font-size: 12.5px;
             font-weight: bold;
             cursor: pointer;
             font-family: inherit;
-            transition: background 0.2s ease, transform 0.2s ease;
+            transition: background 0.2s ease, color 0.2s ease;
         }
 
-        .back-to-cats-btn:hover {
-            background: #b95e80;
-            transform: translateY(-1px);
+        .archive-back-btn:hover {
+            background: #d97e9d;
+            border-color: #d97e9d;
+            color: #ffffff;
         }
 
-        .evidence-items-grid {
+        .archive-items-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 18px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
         }
 
-        .evidence-item-card {
+        .archive-item-card {
             background: #fff8fb;
-            border: 1px solid #efdce4;
+            border: 1px solid #ecd5df;
             border-radius: 16px;
-            overflow: hidden;
+            padding: 14px;
             cursor: pointer;
-            display: flex;
-            flex-direction: column;
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 16px;
+            align-items: stretch;
             transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
         }
 
-        .evidence-item-card:hover {
-            transform: translateY(-4px);
+        .archive-item-card:hover {
+            transform: translateY(-3px);
             background: #ffffff;
             border-color: #d97e9d;
             box-shadow: 0 12px 24px rgba(185, 94, 128, 0.12);
         }
 
-        .evidence-thumb-box {
+        .archive-thumb-frame {
             width: 100%;
-            height: 155px;
-            background: #fff1f7;
-            border-bottom: 1px solid #f0dce5;
+            min-height: 124px;
+            height: 100%;
+            border-radius: 12px;
             overflow: hidden;
-            position: relative;
+            border: 1px solid #ebd0dc;
+            background: #fff0f6;
         }
 
-        .evidence-thumb-box img {
+        .archive-thumb-frame img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
         }
 
-        .evidence-placeholder-thumb {
+        .archive-thumb-placeholder {
             width: 100%;
             height: 100%;
-            padding: 12px;
+            min-height: 124px;
+            padding: 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 5px;
             text-align: center;
-            background: repeating-linear-gradient(
-                -45deg,
-                #fff8fb,
-                #fff8fb 10px,
-                #fff0f6 10px,
-                #fff0f6 20px
-            );
+            background: linear-gradient(160deg, #29252a 0%, #3d353e 100%);
+            color: #fff8fb;
         }
 
-        .evidence-placeholder-tag {
-            background: #29252a;
-            color: #fff8fb;
-            font-size: 10px;
+        .archive-thumb-tag {
+            background: #d97e9d;
+            color: #ffffff;
+            font-size: 9.5px;
             font-weight: bold;
-            letter-spacing: 1px;
-            padding: 3px 9px;
+            letter-spacing: 0.8px;
+            padding: 2px 8px;
             border-radius: 6px;
         }
 
-        .evidence-placeholder-path {
-            font-size: 11px;
-            color: #655d64;
+        .archive-thumb-path {
+            font-size: 10.5px;
+            color: #f3bfd1;
             word-break: break-all;
         }
 
-        .evidence-item-body {
-            padding: 16px 18px 18px;
+        .archive-item-content {
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            flex: 1;
-            gap: 10px;
+            gap: 8px;
+            padding: 4px 2px;
         }
 
-        .evidence-item-body h3 {
+        .archive-item-content h3 {
             margin: 0 0 6px !important;
             font-size: 15.5px;
             color: #29252a;
         }
 
-        .evidence-item-body p {
+        .archive-item-content p {
             font-size: 13px;
             color: #5c545b;
             margin: 0 !important;
         }
 
-        .evidence-view-hint {
+        .archive-open-label {
             font-size: 12px;
             font-weight: bold;
             color: #b95e80;
             padding-top: 8px;
-            border-top: 1px dashed #ebd2de;
+            border-top: 1px dashed #e6cbd7;
         }
 
         /* Lightbox / Preview Modal */
-        .evidence-modal-backdrop {
+        .archive-modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(41, 37, 42, 0.72);
+            background: rgba(41, 37, 42, 0.75);
             backdrop-filter: blur(4px);
             display: none;
             align-items: center;
@@ -279,13 +309,14 @@
             z-index: 999;
         }
 
-        .evidence-modal-backdrop.open {
+        .archive-modal-backdrop.open {
             display: flex;
         }
 
-        .evidence-modal-dialog {
+        .archive-modal-dialog {
             background: #ffffff;
-            border: 1px solid #f0dce5;
+            border: 1px solid #ecd5df;
+            border-top: 5px solid #29252a;
             border-radius: 20px;
             max-width: 780px;
             width: 100%;
@@ -293,11 +324,10 @@
             overflow-y: auto;
             box-shadow: 0 24px 60px rgba(41, 37, 42, 0.35);
             padding: 24px;
-            position: relative;
             animation: reflectionRise 0.25s ease both;
         }
 
-        .evidence-modal-header {
+        .archive-modal-header {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
@@ -307,7 +337,7 @@
             border-bottom: 1px solid #f2e4ea;
         }
 
-        .evidence-modal-category {
+        .archive-modal-cat {
             display: inline-block;
             background: #fff0f5;
             color: #b95e80;
@@ -319,16 +349,16 @@
             margin-bottom: 6px;
         }
 
-        .evidence-modal-title {
+        .archive-modal-title {
             margin: 0 !important;
             font-size: 20px;
             color: #29252a;
         }
 
-        .evidence-modal-close {
-            background: #fff8fb;
-            color: #29252a;
-            border: 1px solid #e6cad6;
+        .archive-modal-close {
+            background: #29252a;
+            color: #fff8fb;
+            border: none;
             border-radius: 10px;
             padding: 8px 14px;
             font-size: 12.5px;
@@ -336,17 +366,15 @@
             cursor: pointer;
             font-family: inherit;
             flex-shrink: 0;
-            transition: background 0.2s ease, color 0.2s ease;
         }
 
-        .evidence-modal-close:hover {
-            background: #29252a;
-            color: #fff8fb;
+        .archive-modal-close:hover {
+            background: #b95e80;
         }
 
-        .evidence-modal-preview {
+        .archive-modal-preview {
             width: 100%;
-            min-height: 260px;
+            min-height: 250px;
             max-height: 420px;
             border-radius: 14px;
             background: #fff6fa;
@@ -358,16 +386,15 @@
             margin-bottom: 16px;
         }
 
-        .evidence-modal-preview img {
+        .archive-modal-preview img {
             width: 100%;
             height: 100%;
             max-height: 420px;
             object-fit: contain;
             display: block;
-            background: #fff8fb;
         }
 
-        .evidence-modal-placeholder {
+        .archive-modal-placeholder {
             padding: 28px 20px;
             text-align: center;
             display: flex;
@@ -376,12 +403,12 @@
             gap: 8px;
         }
 
-        .evidence-modal-placeholder strong {
+        .archive-modal-placeholder strong {
             font-size: 15px;
             color: #29252a;
         }
 
-        .evidence-modal-placeholder code {
+        .archive-modal-placeholder code {
             background: #ffffff;
             border: 1px solid #ebd2de;
             color: #b95e80;
@@ -390,13 +417,13 @@
             font-size: 12.5px;
         }
 
-        .evidence-modal-desc {
+        .archive-modal-desc {
             font-size: 14px;
             color: #524a52;
             margin-bottom: 16px !important;
         }
 
-        .evidence-modal-footer {
+        .archive-modal-footer {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -406,31 +433,30 @@
             border-top: 1px solid #f2e4ea;
         }
 
-        .evidence-source-link {
+        .archive-source-link {
             color: #b95e80;
             font-size: 13px;
             font-weight: bold;
             text-decoration: none;
         }
 
-        .evidence-source-link:hover {
+        .archive-source-link:hover {
             text-decoration: underline;
         }
 
-        @media (max-width: 960px) {
-            .evidence-category-grid,
-            .evidence-items-grid {
-                grid-template-columns: repeat(2, 1fr);
+        @media (max-width: 820px) {
+            .archive-cat-grid,
+            .archive-items-grid {
+                grid-template-columns: 1fr;
             }
         }
 
-        @media (max-width: 600px) {
-            .evidence-category-grid,
-            .evidence-items-grid {
+        @media (max-width: 560px) {
+            .archive-item-card {
                 grid-template-columns: 1fr;
             }
 
-            .evidence-modal-dialog {
+            .archive-modal-dialog {
                 padding: 18px;
             }
         }
@@ -462,26 +488,32 @@
                 <p class="eyebrow">SECTION H · SUPPORTING EVIDENCE &amp; REFERENCES</p>
                 <h1>Supporting <span>Evidence</span> &amp; References</h1>
                 <p>
-                    Explore my supporting evidence by category. Select a category card to
-                    view its items, then click any item to open a larger preview.
+                    Browse my supporting evidence by category. Click any category card to
+                    view its items, then click an item to open a larger preview.
                 </p>
 
                 <div class="hero-actions">
-                    <a href="#evidence-gallery-section" class="main-cta-btn">Browse Categories ↓</a>
+                    <a href="#evidence-gallery-section" class="main-cta-btn">Open Archive Categories ↓</a>
                     <a href="#references-section" class="secondary-cta-btn">View References</a>
                 </div>
             </div>
 
             <div class="career-visual-card">
-                <svg viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive Evidence Gallery Illustration">
+                <svg viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Modern Archive Bento Illustration">
                     <rect x="16" y="16" width="228" height="158" rx="18" fill="#FFF8FB" stroke="#F0D8E2" stroke-width="2"/>
-                    <rect x="36" y="42" width="84" height="46" rx="10" fill="#FFFFFF" stroke="#D97E9D" stroke-width="1.8"/>
-                    <rect x="140" y="42" width="84" height="46" rx="10" fill="#FFF0F5" stroke="#D97E9D" stroke-width="1.8"/>
-                    <rect x="36" y="102" width="84" height="46" rx="10" fill="#FFF0F5" stroke="#D97E9D" stroke-width="1.8"/>
-                    <rect x="140" y="102" width="84" height="46" rx="10" fill="#29252A"/>
-                    <text x="182" y="129" text-anchor="middle" fill="#FFF8FB" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold">5 CATEGORIES</text>
+                    <rect x="34" y="40" width="192" height="34" rx="10" fill="#29252A"/>
+                    <rect x="44" y="49" width="24" height="16" rx="4" fill="#D97E9D"/>
+                    <text x="132" y="61" text-anchor="middle" fill="#FFF8FB" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold">ARCHIVE CATEGORIES</text>
+
+                    <rect x="34" y="84" width="90" height="62" rx="10" fill="#FFFFFF" stroke="#D97E9D" stroke-width="1.8"/>
+                    <text x="79" y="112" text-anchor="middle" fill="#29252A" font-family="Arial, sans-serif" font-size="10" font-weight="bold">2-COL</text>
+                    <text x="79" y="127" text-anchor="middle" fill="#B95E80" font-family="Arial, sans-serif" font-size="9">Bento Grid</text>
+
+                    <rect x="136" y="84" width="90" height="62" rx="10" fill="#FFF0F5" stroke="#29252A" stroke-width="1.8"/>
+                    <text x="181" y="112" text-anchor="middle" fill="#29252A" font-family="Arial, sans-serif" font-size="10" font-weight="bold">MODAL</text>
+                    <text x="181" y="127" text-anchor="middle" fill="#5C545B" font-family="Arial, sans-serif" font-size="9">Zoom View</text>
                 </svg>
-                <p class="visual-caption">Interactive Category Gallery</p>
+                <p class="visual-caption">2-Column Archive Bento</p>
             </div>
         </div>
     </div>
@@ -489,115 +521,110 @@
 
 <main class="page-container">
 
-    <!-- INTERACTIVE EVIDENCE GALLERY -->
-    <section id="evidence-gallery-section" class="content-card evidence-stage-card">
+    <!-- INTERACTIVE EVIDENCE ARCHIVE -->
+    <section id="evidence-gallery-section" class="content-card archive-stage-card">
 
         <!-- VIEW 1: CATEGORY CARDS (SHOWN INITIALLY) -->
         <div id="category-overview-view">
-            <div class="section-label">01 · INTERACTIVE EVIDENCE GALLERY</div>
-            <h2>Select an Evidence Category</h2>
+            <div class="section-label">01 · INTERACTIVE EVIDENCE ARCHIVE</div>
+            <h2>Choose a Category to Inspect</h2>
             <p class="section-intro">
-                Click any category card below to open its evidence items without cluttering
-                the main page.
+                Select any category card below to open its items in a focused view.
             </p>
 
-            <div class="evidence-category-grid">
-                <button type="button" class="evidence-cat-card" data-category="career">
-                    <div>
-                        <div class="evidence-cat-top">
-                            <span class="evidence-cat-icon">01</span>
-                            <span class="evidence-count-badge">3 Items</span>
+            <div class="archive-cat-grid">
+                <button type="button" class="archive-cat-btn" data-category="career">
+                    <div class="archive-cat-main">
+                        <span class="archive-cat-badge">01</span>
+                        <div>
+                            <div class="archive-cat-meta">
+                                <h3>Career and Industry Evidence</h3>
+                                <span class="archive-count-pill">3 Items</span>
+                            </div>
+                            <p>DBA job advertisement 1, job advertisement 2, and career websites &amp; industry reports.</p>
                         </div>
-                        <h3>Career and Industry Evidence</h3>
-                        <p>
-                            DBA job advertisements, career portal listings, and industry
-                            outlook reports.
-                        </p>
                     </div>
-                    <span class="evidence-cat-cta">Open Category →</span>
+                    <span class="archive-arrow-chip">→</span>
                 </button>
 
-                <button type="button" class="evidence-cat-card" data-category="development">
-                    <div>
-                        <div class="evidence-cat-top">
-                            <span class="evidence-cat-icon">02</span>
-                            <span class="evidence-count-badge">3 Items</span>
+                <button type="button" class="archive-cat-btn" data-category="development">
+                    <div class="archive-cat-main">
+                        <span class="archive-cat-badge">02</span>
+                        <div>
+                            <div class="archive-cat-meta">
+                                <h3>Professional Development</h3>
+                                <span class="archive-count-pill">3 Items</span>
+                            </div>
+                            <p>Professional body information, certification requirements, and training opportunities.</p>
                         </div>
-                        <h3>Professional Development</h3>
-                        <p>
-                            Professional body guidance, certification criteria, and
-                            training pathways.
-                        </p>
                     </div>
-                    <span class="evidence-cat-cta">Open Category →</span>
+                    <span class="archive-arrow-chip">→</span>
                 </button>
 
-                <button type="button" class="evidence-cat-card" data-category="certificates">
-                    <div>
-                        <div class="evidence-cat-top">
-                            <span class="evidence-cat-icon">03</span>
-                            <span class="evidence-count-badge">3 Items</span>
+                <button type="button" class="archive-cat-btn" data-category="certificates">
+                    <div class="archive-cat-main">
+                        <span class="archive-cat-badge">03</span>
+                        <div>
+                            <div class="archive-cat-meta">
+                                <h3>Certificates and Achievements</h3>
+                                <span class="archive-count-pill">3 Items</span>
+                            </div>
+                            <p>GNOME Asia Summit 2026, Microsoft Excel programme, and other participation records.</p>
                         </div>
-                        <h3>Certificates and Achievements</h3>
-                        <p>
-                            GNOME Asia Summit 2026, Microsoft Excel programme, and
-                            participation records.
-                        </p>
                     </div>
-                    <span class="evidence-cat-cta">Open Category →</span>
+                    <span class="archive-arrow-chip">→</span>
                 </button>
 
-                <button type="button" class="evidence-cat-card" data-category="projects">
-                    <div>
-                        <div class="evidence-cat-top">
-                            <span class="evidence-cat-icon">04</span>
-                            <span class="evidence-count-badge">4 Items</span>
+                <button type="button" class="archive-cat-btn" data-category="projects">
+                    <div class="archive-cat-main">
+                        <span class="archive-cat-badge">04</span>
+                        <div>
+                            <div class="archive-cat-meta">
+                                <h3>Personal Projects and Internship</h3>
+                                <span class="archive-count-pill">4 Items</span>
+                            </div>
+                            <p>Internship company website, HTML &amp; CSS, MySQL &amp; phpMyAdmin, and database ERDs.</p>
                         </div>
-                        <h3>Personal Projects and Internship</h3>
-                        <p>
-                            Internship company website, HTML/CSS, MySQL/phpMyAdmin, and
-                            database ERDs.
-                        </p>
                     </div>
-                    <span class="evidence-cat-cta">Open Category →</span>
+                    <span class="archive-arrow-chip">→</span>
                 </button>
 
-                <button type="button" class="evidence-cat-card" data-category="profile">
-                    <div>
-                        <div class="evidence-cat-top">
-                            <span class="evidence-cat-icon">05</span>
-                            <span class="evidence-count-badge">2 Items</span>
+                <button type="button" class="archive-cat-btn" data-category="profile">
+                    <div class="archive-cat-main">
+                        <span class="archive-cat-badge">05</span>
+                        <div>
+                            <div class="archive-cat-meta">
+                                <h3>Professional Profile</h3>
+                                <span class="archive-count-pill">2 Items</span>
+                            </div>
+                            <p>Updated resume/CV and LinkedIn professional profile.</p>
                         </div>
-                        <h3>Professional Profile</h3>
-                        <p>
-                            Updated resume/CV and LinkedIn professional profile summary.
-                        </p>
                     </div>
-                    <span class="evidence-cat-cta">Open Category →</span>
+                    <span class="archive-arrow-chip">→</span>
                 </button>
             </div>
         </div>
 
-        <!-- VIEW 2: SINGLE SELECTED CATEGORY ITEMS -->
-        <div id="category-detail-view" class="category-gallery-view" aria-live="polite">
-            <div class="gallery-topbar">
+        <!-- VIEW 2: SELECTED CATEGORY ITEMS -->
+        <div id="category-detail-view" class="archive-detail-view" aria-live="polite">
+            <div class="archive-topbar">
                 <div>
-                    <nav class="evidence-breadcrumb" aria-label="Evidence gallery breadcrumb">
-                        <button type="button" id="breadcrumb-home-btn" class="breadcrumb-link-btn">All Categories</button>
+                    <nav class="archive-breadcrumb" aria-label="Evidence breadcrumb">
+                        <button type="button" id="breadcrumb-home-btn" class="archive-crumb-btn">All Categories</button>
                         <span>/</span>
-                        <span id="active-category-breadcrumb" class="breadcrumb-current">Category</span>
+                        <span id="active-category-breadcrumb">Category</span>
                     </nav>
-                    <h2 id="active-category-heading" style="margin-top: 6px; margin-bottom: 0; border-bottom: none; padding-bottom: 0;">Category Title</h2>
+                    <h2 id="active-category-heading">Category Title</h2>
                 </div>
 
-                <button type="button" id="back-to-categories-btn" class="back-to-cats-btn">← Back to Categories</button>
+                <button type="button" id="back-to-categories-btn" class="archive-back-btn">← Back to Categories</button>
             </div>
 
             <p id="active-category-desc" class="section-intro">
-                Click any item card to inspect its preview in a larger popup.
+                Click any item card below to open a larger preview modal.
             </p>
 
-            <div id="category-items-container" class="evidence-items-grid"></div>
+            <div id="category-items-container" class="archive-items-grid"></div>
         </div>
 
     </section>
@@ -642,22 +669,22 @@
 </main>
 
 <!-- PREVIEW LIGHTBOX MODAL -->
-<div id="evidence-modal" class="evidence-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-evidence-title">
-    <div class="evidence-modal-dialog">
-        <div class="evidence-modal-header">
+<div id="evidence-modal" class="archive-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-evidence-title">
+    <div class="archive-modal-dialog">
+        <div class="archive-modal-header">
             <div>
-                <span id="modal-evidence-category" class="evidence-modal-category">Category</span>
-                <h3 id="modal-evidence-title" class="evidence-modal-title">Evidence Title</h3>
+                <span id="modal-evidence-category" class="archive-modal-cat">Category</span>
+                <h3 id="modal-evidence-title" class="archive-modal-title">Evidence Title</h3>
             </div>
-            <button type="button" id="close-evidence-modal" class="evidence-modal-close" aria-label="Close preview modal">✕ Close</button>
+            <button type="button" id="close-evidence-modal" class="archive-modal-close" aria-label="Close preview modal">✕ Close</button>
         </div>
 
-        <div id="modal-evidence-preview" class="evidence-modal-preview"></div>
+        <div id="modal-evidence-preview" class="archive-modal-preview"></div>
 
-        <p id="modal-evidence-desc" class="evidence-modal-desc"></p>
+        <p id="modal-evidence-desc" class="archive-modal-desc"></p>
 
-        <div class="evidence-modal-footer">
-            <a id="modal-evidence-link" href="#" target="_blank" rel="noopener noreferrer" class="evidence-source-link" style="display: none;">Open External Reference →</a>
+        <div class="archive-modal-footer">
+            <a id="modal-evidence-link" href="#" target="_blank" rel="noopener noreferrer" class="archive-source-link" style="display: none;">Open External Reference →</a>
             <button type="button" id="close-evidence-modal-bottom" class="back-to-cats-btn">Return to Gallery</button>
         </div>
     </div>
@@ -669,7 +696,7 @@
 
 <script>
     /*
-     * Replace `image: null` with your actual image path once uploaded, e.g.:
+     * Replace `image: null` with your uploaded image path, e.g.:
      * image: "assets/evidence/job-ad-1-snsoft.png"
      */
     const EVIDENCE_DATA = {
@@ -704,7 +731,7 @@
                     title: "Career Websites and Industry Reports",
                     shortDesc: "Captured job portal results and industry outlook notes on database and data protection trends.",
                     fullDesc: "Screenshots and notes from career portals and industry reports showing ongoing demand for database administration, cloud data management, backup resilience, and data security.",
-                    placeholderLabel: "CAREER PORTALS & REPORTS",
+                    placeholderLabel: "PORTALS & REPORTS",
                     image: null,
                     placeholderPath: "assets/evidence/career-websites-reports.png",
                     sourceUrl: "https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm",
@@ -760,7 +787,7 @@
                     title: "GNOME Asia Summit 2026",
                     shortDesc: "Certificate or participation record from GNOME Asia Summit 2026.",
                     fullDesc: "Supporting evidence for participating in GNOME Asia Summit 2026, reflecting open-source and computing community engagement.",
-                    placeholderLabel: "GNOME ASIA SUMMIT 2026",
+                    placeholderLabel: "GNOME ASIA 2026",
                     image: null,
                     placeholderPath: "assets/evidence/cert-gnome-asia-2026.png",
                     sourceUrl: null,
@@ -771,7 +798,7 @@
                     title: "Microsoft Excel Programme",
                     shortDesc: "Certificate or completion record from the Microsoft Excel programme.",
                     fullDesc: "Evidence of completing structured spreadsheet and data organization training using Microsoft Excel.",
-                    placeholderLabel: "MICROSOFT EXCEL PROGRAMME",
+                    placeholderLabel: "EXCEL PROGRAMME",
                     image: null,
                     placeholderPath: "assets/evidence/cert-microsoft-excel.png",
                     sourceUrl: null,
@@ -782,7 +809,7 @@
                     title: "Other Certificates and Participation Records",
                     shortDesc: "Additional workshops, courses, and academic/co-curricular certificates.",
                     fullDesc: "Collection of additional certificates and participation records supporting continuous skill development.",
-                    placeholderLabel: "OTHER CERTIFICATES",
+                    placeholderLabel: "OTHER RECORDS",
                     image: null,
                     placeholderPath: "assets/evidence/cert-other-records.png",
                     sourceUrl: null,
@@ -799,7 +826,7 @@
                     title: "Diploma Internship Company Website",
                     shortDesc: "Screenshot and notes from the company website worked on during diploma internship.",
                     fullDesc: "Visual evidence from my diploma internship experience involving company web systems and practical workplace tasks.",
-                    placeholderLabel: "INTERNSHIP WEBSITE",
+                    placeholderLabel: "INTERNSHIP WEB",
                     image: null,
                     placeholderPath: "assets/evidence/project-internship-website.png",
                     sourceUrl: null,
@@ -810,7 +837,7 @@
                     title: "HTML and CSS Screenshots",
                     shortDesc: "Front-end layout and responsive styling captures built across coursework and projects.",
                     fullDesc: "Screenshots showing structured HTML markup and clean CSS layouts developed for academic and personal web projects.",
-                    placeholderLabel: "HTML & CSS CAPTURES",
+                    placeholderLabel: "HTML & CSS",
                     image: null,
                     placeholderPath: "assets/evidence/project-html-css.png",
                     sourceUrl: null,
@@ -832,7 +859,7 @@
                     title: "Database Projects and ERD",
                     shortDesc: "Entity-Relationship Diagrams and database-backed system designs.",
                     fullDesc: "Entity-Relationship Diagrams (ERD) and database design artifacts created for academic and personal software development projects.",
-                    placeholderLabel: "DATABASE & ERD DESIGN",
+                    placeholderLabel: "DATABASE & ERD",
                     image: null,
                     placeholderPath: "assets/evidence/project-database-erd.png",
                     sourceUrl: null,
@@ -895,9 +922,9 @@
             return `<img src="${item.image}" alt="${item.title}">`;
         }
         return `
-            <div class="evidence-placeholder-thumb">
-                <span class="evidence-placeholder-tag">${item.placeholderLabel}</span>
-                <span class="evidence-placeholder-path">${item.placeholderPath}</span>
+            <div class="archive-thumb-placeholder">
+                <span class="archive-thumb-tag">${item.placeholderLabel}</span>
+                <span class="archive-thumb-path">${item.placeholderPath}</span>
             </div>
         `;
     }
@@ -911,16 +938,16 @@
         activeDesc.textContent = category.description;
 
         itemsContainer.innerHTML = category.items.map((item, idx) => `
-            <div class="evidence-item-card" role="button" tabindex="0" data-cat="${categoryKey}" data-index="${idx}" aria-label="Preview ${item.title}">
-                <div class="evidence-thumb-box">
+            <div class="archive-item-card" role="button" tabindex="0" data-cat="${categoryKey}" data-index="${idx}" aria-label="Preview ${item.title}">
+                <div class="archive-thumb-frame">
                     ${renderThumbMarkup(item)}
                 </div>
-                <div class="evidence-item-body">
+                <div class="archive-item-content">
                     <div>
                         <h3>${item.title}</h3>
                         <p>${item.shortDesc}</p>
                     </div>
-                    <span class="evidence-view-hint">Click to enlarge preview ↗</span>
+                    <span class="archive-open-label">Click for full preview ↗</span>
                 </div>
             </div>
         `).join("");
@@ -928,7 +955,7 @@
         overviewView.style.display = "none";
         detailView.classList.add("active");
 
-        itemsContainer.querySelectorAll(".evidence-item-card").forEach((card) => {
+        itemsContainer.querySelectorAll(".archive-item-card").forEach((card) => {
             const handleOpen = () => {
                 const cKey = card.getAttribute("data-cat");
                 const itemIdx = Number(card.getAttribute("data-index"));
@@ -965,8 +992,8 @@
             modalPreviewEl.innerHTML = `<img src="${item.image}" alt="${item.title}">`;
         } else {
             modalPreviewEl.innerHTML = `
-                <div class="evidence-modal-placeholder">
-                    <span class="evidence-placeholder-tag">${item.placeholderLabel}</span>
+                <div class="archive-modal-placeholder">
+                    <span class="archive-thumb-tag">${item.placeholderLabel}</span>
                     <strong>Placeholder Ready for Your Screenshot / Certificate / Document</strong>
                     <code>${item.placeholderPath}</code>
                 </div>
@@ -992,7 +1019,7 @@
         }
     }
 
-    document.querySelectorAll(".evidence-cat-card").forEach((btn) => {
+    document.querySelectorAll(".archive-cat-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
             const key = btn.getAttribute("data-category");
             openCategory(key);
