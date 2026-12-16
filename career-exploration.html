@@ -219,6 +219,43 @@
             margin: 0 !important;
         }
 
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .comparison-table th {
+            background: #fff0f5;
+            color: #b95e80;
+            text-align: left;
+            padding: 12px 14px;
+            border-bottom: 2px solid #f0d8e2;
+        }
+
+        .comparison-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #f2e6ec;
+            color: #5c545b;
+            vertical-align: top;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tbody tr:hover {
+            background: #fffbfd;
+        }
+
+        .career-summary-box {
+            background: #fff8fb;
+            border: 1px solid #f0e4e9;
+            border-left: 4px solid #d97e9d;
+            border-radius: 14px;
+            padding: 18px 20px;
+        }
+
         @media (max-width: 900px) {
             .panel-triple,
             .compare-strip {
@@ -249,8 +286,8 @@
         <a href="career-exploration.html" class="active">Career</a>
         <a href="selected-career.html">My Choice</a>
         <a href="future-prospects.html">Future</a>
-        <a href="skills.html">Skills</a>
-        <a href="career-plan.html">Plan</a>
+        <a href="skills-gaps.html">Skills</a>
+        <a href="development-plan.html">Plan</a>
         <a href="reflection.html">Reflection</a>
         <a href="evidence.html">Evidence</a>
     </nav>
@@ -265,8 +302,8 @@
                 <h1>Exploring Security-Related <span>Career Pathways</span></h1>
                 <p>
                     Switch between Database Administrator, Cybersecurity Analyst, and
-                    Network Security Engineer to compare responsibilities, technical skills,
-                    certifications, and computer network security relevance.
+                    Secure Software Developer to compare responsibilities, technical skills,
+                    qualifications, and computer network security relevance.
                 </p>
 
                 <div class="hero-actions">
@@ -285,7 +322,7 @@
                     <text x="130" y="100" text-anchor="middle" fill="#29252A" font-family="Arial, sans-serif" font-size="11" font-weight="bold">02 · Cybersecurity Analyst</text>
 
                     <rect x="34" y="120" width="192" height="32" rx="16" fill="#29252A"/>
-                    <text x="130" y="140" text-anchor="middle" fill="#FFF0F5" font-family="Arial, sans-serif" font-size="11" font-weight="bold">03 · Network Security Engineer</text>
+                    <text x="130" y="140" text-anchor="middle" fill="#FFF0F5" font-family="Arial, sans-serif" font-size="11" font-weight="bold">03 · Secure Software Developer</text>
                 </svg>
                 <p class="visual-caption">3 Security-Linked Pathways</p>
             </div>
@@ -306,7 +343,7 @@
             <div class="role-switcher" role="tablist" aria-label="Career pathways">
                 <button type="button" class="role-pill-btn active" data-target="dba">01 · DBA</button>
                 <button type="button" class="role-pill-btn" data-target="analyst">02 · Cybersecurity Analyst</button>
-                <button type="button" class="role-pill-btn" data-target="netsec">03 · Network Security Engineer</button>
+                <button type="button" class="role-pill-btn" data-target="secdev">03 · Secure Software Developer</button>
             </div>
         </div>
 
@@ -322,7 +359,7 @@
                         </svg>
                     </div>
                     <div>
-                        <span class="mini-code">PATHWAY 01</span>
+                        <span class="mini-code">PATHWAY 01 · SELECTED CAREER</span>
                         <h3>Database Administrator (DBA)</h3>
                     </div>
                 </div>
@@ -421,56 +458,60 @@
             </div>
         </div>
 
-        <!-- PANEL 3: NETWORK SECURITY ENGINEER -->
-        <div class="role-panel" id="panel-netsec">
+        <!-- PANEL 3: SECURE SOFTWARE DEVELOPER -->
+        <div class="role-panel" id="panel-secdev">
             <div class="panel-top-banner">
                 <div class="panel-title-wrap">
                     <div class="svg-icon-box">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                            <path d="M12 3L20 6.5V12C20 17 16.6 20.4 12 22C7.4 20.4 4 17 4 12V6.5L12 3Z" stroke="#B95E80" stroke-width="2" stroke-linejoin="round"/>
-                            <path d="M9 12L11 14L15 10" stroke="#29252A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M8 8L4 12L8 16" stroke="#B95E80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 8L20 12L16 16" stroke="#B95E80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M13.5 6L10.5 18" stroke="#29252A" stroke-width="2" stroke-linecap="round"/>
                         </svg>
                     </div>
                     <div>
                         <span class="mini-code">PATHWAY 03</span>
-                        <h3>Network Security Engineer</h3>
+                        <h3>Secure Software Developer</h3>
                     </div>
                 </div>
-                <span class="focus-badge">Secure Network Defense</span>
+                <span class="focus-badge">Secure Code &amp; Application Safety</span>
             </div>
 
             <div class="panel-split">
                 <div class="panel-box">
                     <h4>Job Description &amp; Main Responsibilities</h4>
                     <p>
-                        A Network Security Engineer designs, configures, and maintains secure
-                        network setups—managing firewalls, VPNs, network segmentation, and
-                        intrusion controls to protect organizational traffic.
+                        A Secure Software Developer focuses on developing secure websites and
+                        applications while applying secure coding practices from the start.
+                        Main duties include validating inputs, using parameterized queries and
+                        output encoding to prevent vulnerabilities such as SQL Injection and
+                        Cross-Site Scripting (XSS), and protecting user data and application security.
                     </p>
                 </div>
 
                 <div class="panel-box pink-tint">
                     <h4>Relation to Computer Network Security</h4>
                     <p>
-                        This role directly controls allowed network traffic, isolates sensitive
-                        subnets (such as database or server zones), and keeps network links safe
-                        from interception or unauthorized entry.
+                        Because websites and applications send and receive data over networks,
+                        flawed code or weak session handling can open entry points into
+                        connected servers and databases. Secure coding, safe authentication,
+                        and encrypted transport help keep network-facing applications resilient.
                     </p>
                 </div>
             </div>
 
             <div class="panel-triple">
                 <div class="detail-tile">
-                    <strong>Technical Skills &amp; Knowledge</strong>
-                    <p>Routing, switching, subnets, VLANs, VPNs, firewall/ACL configuration, network troubleshooting.</p>
+                    <strong>Key Skills &amp; Knowledge</strong>
+                    <p>Secure web/app development, secure coding practices, SQL Injection &amp; XSS prevention, input validation, and user data protection.</p>
                 </div>
                 <div class="detail-tile">
                     <strong>Certifications &amp; Qualifications</strong>
-                    <p>CS/Networking/Cybersecurity degree plus credentials such as Cisco CCNA or CompTIA Network+/Security+.</p>
+                    <p>CS/Software Development degree plus secure coding or application security fundamentals (e.g., OWASP practices, secure SDLC).</p>
                 </div>
                 <div class="detail-tile">
                     <strong>Opportunities &amp; Workplaces</strong>
-                    <p>Junior Network Engineer, Network Security Engineer, or Infrastructure Support in telcos, data centers, and IT teams.</p>
+                    <p>Junior Web/Application Developer, Secure Software Engineer, or Product Teams building data-driven web and mobile systems.</p>
                 </div>
             </div>
         </div>
@@ -483,20 +524,92 @@
 
         <div class="compare-strip">
             <div class="compare-mini">
-                <span class="step-pill">01 · DBA</span>
+                <span class="step-pill">01 · DBA (SELECTED)</span>
                 <h3>Protects Data &amp; Access</h3>
                 <p>Focuses on structured data, least-privilege permissions, query speed, and backups.</p>
             </div>
             <div class="compare-mini">
-                <span class="step-pill">02 · Analyst</span>
+                <span class="step-pill">02 · ANALYST</span>
                 <h3>Watches &amp; Investigates</h3>
                 <p>Focuses on security alerts, traffic logs, suspicious activity, and incident response.</p>
             </div>
             <div class="compare-mini">
-                <span class="step-pill">03 · NetSec Engineer</span>
-                <h3>Secures Network Paths</h3>
-                <p>Focuses on firewalls, VPNs, network segmentation, and traffic rules.</p>
+                <span class="step-pill">03 · SECURE DEV</span>
+                <h3>Builds Safe Applications</h3>
+                <p>Focuses on secure coding, preventing SQL Injection and XSS, and protecting user data.</p>
             </div>
+        </div>
+    </section>
+
+    <!-- CAREER COMPARISON TABLE -->
+    <section class="content-card">
+        <div class="section-label">03 · COMPARISON TABLE</div>
+        <h2>Side-by-Side Comparison of the Three Pathways</h2>
+
+        <div class="table-wrap">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Aspect</th>
+                        <th>Database Administrator (DBA)</th>
+                        <th>Cybersecurity Analyst</th>
+                        <th>Secure Software Developer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Main Focus</strong></td>
+                        <td>Database reliability, tuning, backups, and data access control</td>
+                        <td>Threat monitoring, log review, and incident response</td>
+                        <td>Developing secure websites/apps and preventing code flaws</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Core Responsibilities</strong></td>
+                        <td>Schema &amp; query optimization, user roles, backup and recovery</td>
+                        <td>Investigating alerts, spotting vulnerabilities, supporting defense</td>
+                        <td>Secure coding, preventing SQL Injection &amp; XSS, protecting user data</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Key Skills</strong></td>
+                        <td>SQL, MySQL, ERD design, backup/recovery, access control</td>
+                        <td>Network security basics, log/SIEM analysis, incident handling</td>
+                        <td>Web/app coding, secure coding practices, input validation, data safety</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Network Security Link</strong></td>
+                        <td>Secures networked DB access, encrypted links, and recovery readiness</td>
+                        <td>Detects suspicious network/system activity and contains threats</td>
+                        <td>Prevents app-layer flaws and protects data moving over networks</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Career Alignment</strong></td>
+                        <td><strong>Selected Career</strong> — matches my database &amp; internship foundation</td>
+                        <td>Strong security focus, less centered on database management</td>
+                        <td>Matches software background, more focused on application code</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- SUMMARY / CONCLUSION -->
+    <section class="content-card">
+        <div class="section-label">04 · SUMMARY &amp; CONCLUSION</div>
+        <h2>Why I Chose Database Administrator (DBA)</h2>
+
+        <div class="career-summary-box">
+            <p>
+                Comparing <strong>Database Administrator (DBA)</strong>,
+                <strong>Cybersecurity Analyst</strong>, and
+                <strong>Secure Software Developer</strong> highlights how each role safeguards
+                systems in a distinct way: a Secure Software Developer builds safe websites and
+                applications while preventing vulnerabilities like SQL Injection and XSS and
+                protecting user data, and a Cybersecurity Analyst monitors threats and supports
+                incident response. However, <strong>Database Administrator (DBA)</strong> remains
+                my selected career choice because it builds naturally on my database and
+                internship experience while letting me focus on reliable data management,
+                performance, and security.
+            </p>
         </div>
     </section>
 
@@ -516,9 +629,9 @@
                 <a href="https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm" target="_blank" rel="noopener noreferrer">View BLS Guide →</a>
             </li>
             <li>
-                <strong>NIST NICE Workforce Framework for Cybersecurity:</strong>
-                Standardized descriptions of cybersecurity and network/data protection roles and skills.
-                <a href="https://niccs.cisa.gov/workforce-development/nice-framework" target="_blank" rel="noopener noreferrer">View CISA / NICE Framework →</a>
+                <strong>OWASP Foundation — Secure Coding &amp; Application Security Resources:</strong>
+                Guidance on preventing common web and application risks such as SQL Injection and XSS.
+                <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer">View OWASP Top 10 →</a>
             </li>
         </ul>
     </section>
