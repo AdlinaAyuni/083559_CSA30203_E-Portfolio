@@ -5,132 +5,212 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Supporting Evidence &amp; References | Adlina Ayuni</title>
     <link rel="stylesheet" href="style.css">
-
     <style>
-        .flip-cards-grid {
+        /* Additional styling for Section H: Interactive Category Gallery & Lightbox Modal */
+        .evidence-stage-card {
+            border-top: 4px solid #d97e9d;
+            background: linear-gradient(180deg, #fffdfd 0%, #ffffff 100%);
+        }
+
+        .evidence-category-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 18px;
         }
 
-        .flip-card-scene {
-            perspective: 1100px;
-            min-height: 290px;
-        }
-
-        .flip-card {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            min-height: 290px;
-            transform-style: preserve-3d;
-            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-            cursor: pointer;
-            border-radius: 16px;
-        }
-
-        .flip-card:focus-visible {
-            outline: 3px solid #b95e80;
-            outline-offset: 3px;
-        }
-
-        .flip-card.is-flipped {
-            transform: rotateY(180deg);
-        }
-
-        .flip-face {
-            position: relative;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
+        .evidence-cat-card {
             background: #fff8fb;
             border: 1px solid #efdce4;
             border-radius: 16px;
-            padding: 20px;
-            height: 100%;
+            padding: 22px;
+            text-align: left;
+            cursor: pointer;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            box-shadow: 0 6px 18px rgba(185, 94, 128, 0.06);
+            gap: 14px;
+            width: 100%;
+            font-family: inherit;
+            color: #29252a;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+            box-shadow: 0 6px 18px rgba(185, 94, 128, 0.05);
         }
 
-        .flip-card:hover .flip-front {
+        .evidence-cat-card:hover {
+            transform: translateY(-4px);
+            background: #ffffff;
+            border-color: #d97e9d;
+            box-shadow: 0 12px 26px rgba(185, 94, 128, 0.12);
+        }
+
+        .evidence-cat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .evidence-cat-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: #fff0f5;
+            border: 1px solid #f0d8e2;
+            display: grid;
+            place-items: center;
+            color: #b95e80;
+            font-size: 18px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .evidence-count-badge {
+            background: #29252a;
+            color: #fff8fb;
+            font-size: 11.5px;
+            font-weight: bold;
+            padding: 4px 11px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .evidence-cat-card h3 {
+            margin: 0 0 6px !important;
+            font-size: 16.5px;
+            color: #29252a;
+        }
+
+        .evidence-cat-card p {
+            font-size: 13px;
+            color: #655d64;
+            margin: 0 !important;
+        }
+
+        .evidence-cat-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12.5px;
+            font-weight: bold;
+            color: #b95e80;
+            padding-top: 12px;
+            border-top: 1px dashed #ebd2de;
+        }
+
+        /* Active Category Gallery View */
+        .category-gallery-view {
+            display: none;
+        }
+
+        .category-gallery-view.active {
+            display: block;
+            animation: reflectionRise 0.35s ease both;
+        }
+
+        .gallery-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #f2e4ea;
+        }
+
+        .evidence-breadcrumb {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-size: 12.5px;
+            color: #655d64;
+        }
+
+        .breadcrumb-link-btn {
+            background: none;
+            border: none;
+            padding: 0;
+            color: #b95e80;
+            font-weight: bold;
+            font-size: 12.5px;
+            cursor: pointer;
+            text-decoration: underline;
+            font-family: inherit;
+        }
+
+        .breadcrumb-current {
+            color: #29252a;
+            font-weight: bold;
+        }
+
+        .back-to-cats-btn {
+            background: #29252a;
+            color: #fff8fb;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .back-to-cats-btn:hover {
+            background: #b95e80;
+            transform: translateY(-1px);
+        }
+
+        .evidence-items-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .evidence-item-card {
+            background: #fff8fb;
+            border: 1px solid #efdce4;
+            border-radius: 16px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .evidence-item-card:hover {
+            transform: translateY(-4px);
+            background: #ffffff;
             border-color: #d97e9d;
             box-shadow: 0 12px 24px rgba(185, 94, 128, 0.12);
         }
 
-        .flip-top-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .flip-cat-pill {
-            background: #fff0f5;
-            color: #b95e80;
-            border: 1px solid #f0d8e2;
-            font-size: 11px;
-            font-weight: bold;
-            padding: 3px 10px;
-            border-radius: 20px;
-        }
-
-        .flip-face h3 {
-            margin: 0 0 8px !important;
-            font-size: 16px;
-            color: #29252a;
-        }
-
-        .flip-face p {
-            font-size: 13px;
-            color: #5c545b;
-            margin-bottom: 12px !important;
-        }
-
-        .flip-cue {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: bold;
-            color: #b95e80;
-            padding-top: 10px;
-            border-top: 1px dashed #ebd2de;
-        }
-
-        .flip-back {
-            position: absolute;
-            inset: 0;
-            transform: rotateY(180deg);
-            background: #ffffff;
-            border-color: #d97e9d;
-        }
-
-        .flip-media-frame {
+        .evidence-thumb-box {
             width: 100%;
-            height: 124px;
-            border-radius: 12px;
+            height: 155px;
+            background: #fff1f7;
+            border-bottom: 1px solid #f0dce5;
             overflow: hidden;
-            background: #fff4f8;
-            border: 1px solid #f0d8e2;
-            margin-bottom: 10px;
+            position: relative;
         }
 
-        .flip-media-frame img {
+        .evidence-thumb-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
         }
 
-        .flip-img-placeholder {
+        .evidence-placeholder-thumb {
             width: 100%;
             height: 100%;
+            padding: 12px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 4px;
-            padding: 10px;
+            gap: 5px;
             text-align: center;
             background: repeating-linear-gradient(
                 -45deg,
@@ -141,53 +221,217 @@
             );
         }
 
-        .flip-img-placeholder span {
+        .evidence-placeholder-tag {
             background: #29252a;
             color: #fff8fb;
-            font-size: 10.5px;
+            font-size: 10px;
             font-weight: bold;
             letter-spacing: 1px;
             padding: 3px 9px;
             border-radius: 6px;
         }
 
-        .flip-img-placeholder small {
+        .evidence-placeholder-path {
             font-size: 11px;
-            color: #777078;
+            color: #655d64;
             word-break: break-all;
         }
 
-        .flip-back-caption {
-            font-size: 12px !important;
-            color: #524a52 !important;
-            margin-bottom: 8px !important;
+        .evidence-item-body {
+            padding: 16px 18px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+            gap: 10px;
         }
 
-        .flip-back-caption a {
-            display: inline-block;
-            margin-top: 4px;
+        .evidence-item-body h3 {
+            margin: 0 0 6px !important;
+            font-size: 15.5px;
+            color: #29252a;
+        }
+
+        .evidence-item-body p {
+            font-size: 13px;
+            color: #5c545b;
+            margin: 0 !important;
+        }
+
+        .evidence-view-hint {
+            font-size: 12px;
+            font-weight: bold;
             color: #b95e80;
+            padding-top: 8px;
+            border-top: 1px dashed #ebd2de;
+        }
+
+        /* Lightbox / Preview Modal */
+        .evidence-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(41, 37, 42, 0.72);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 999;
+        }
+
+        .evidence-modal-backdrop.open {
+            display: flex;
+        }
+
+        .evidence-modal-dialog {
+            background: #ffffff;
+            border: 1px solid #f0dce5;
+            border-radius: 20px;
+            max-width: 780px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 24px 60px rgba(41, 37, 42, 0.35);
+            padding: 24px;
+            position: relative;
+            animation: reflectionRise 0.25s ease both;
+        }
+
+        .evidence-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #f2e4ea;
+        }
+
+        .evidence-modal-category {
+            display: inline-block;
+            background: #fff0f5;
+            color: #b95e80;
+            border: 1px solid #f0d8e2;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 11px;
+            border-radius: 20px;
+            margin-bottom: 6px;
+        }
+
+        .evidence-modal-title {
+            margin: 0 !important;
+            font-size: 20px;
+            color: #29252a;
+        }
+
+        .evidence-modal-close {
+            background: #fff8fb;
+            color: #29252a;
+            border: 1px solid #e6cad6;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-size: 12.5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+            flex-shrink: 0;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .evidence-modal-close:hover {
+            background: #29252a;
+            color: #fff8fb;
+        }
+
+        .evidence-modal-preview {
+            width: 100%;
+            min-height: 260px;
+            max-height: 420px;
+            border-radius: 14px;
+            background: #fff6fa;
+            border: 1px solid #f0dce5;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .evidence-modal-preview img {
+            width: 100%;
+            height: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            display: block;
+            background: #fff8fb;
+        }
+
+        .evidence-modal-placeholder {
+            padding: 28px 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .evidence-modal-placeholder strong {
+            font-size: 15px;
+            color: #29252a;
+        }
+
+        .evidence-modal-placeholder code {
+            background: #ffffff;
+            border: 1px solid #ebd2de;
+            color: #b95e80;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 12.5px;
+        }
+
+        .evidence-modal-desc {
+            font-size: 14px;
+            color: #524a52;
+            margin-bottom: 16px !important;
+        }
+
+        .evidence-modal-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 1px solid #f2e4ea;
+        }
+
+        .evidence-source-link {
+            color: #b95e80;
+            font-size: 13px;
             font-weight: bold;
             text-decoration: none;
         }
 
-        .flip-back-caption a:hover {
+        .evidence-source-link:hover {
             text-decoration: underline;
         }
 
-        .back-cue {
-            color: #29252a;
-        }
-
         @media (max-width: 960px) {
-            .flip-cards-grid {
+            .evidence-category-grid,
+            .evidence-items-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 600px) {
-            .flip-cards-grid {
+            .evidence-category-grid,
+            .evidence-items-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .evidence-modal-dialog {
+                padding: 18px;
             }
         }
     </style>
@@ -218,30 +462,26 @@
                 <p class="eyebrow">SECTION H · SUPPORTING EVIDENCE &amp; REFERENCES</p>
                 <h1>Supporting <span>Evidence</span> &amp; References</h1>
                 <p>
-                    Click any flip card below to reveal the supporting visual evidence,
-                    verified job advertisements, and source notes for my Database
-                    Administrator (DBA) career exploration and development plan.
+                    Explore my supporting evidence by category. Select a category card to
+                    view its items, then click any item to open a larger preview.
                 </p>
 
                 <div class="hero-actions">
-                    <a href="#evidence-flip-grid" class="main-cta-btn">Browse Flip Cards ↓</a>
-                    <a href="reflection.html" class="secondary-cta-btn">← Previous: Reflection</a>
+                    <a href="#evidence-gallery-section" class="main-cta-btn">Browse Categories ↓</a>
+                    <a href="#references-section" class="secondary-cta-btn">View References</a>
                 </div>
             </div>
 
             <div class="career-visual-card">
-                <svg viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive Evidence Flip Card Illustration">
+                <svg viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Interactive Evidence Gallery Illustration">
                     <rect x="16" y="16" width="228" height="158" rx="18" fill="#FFF8FB" stroke="#F0D8E2" stroke-width="2"/>
-                    <rect x="42" y="42" width="112" height="106" rx="12" fill="#FFFFFF" stroke="#D97E9D" stroke-width="2"/>
-                    <rect x="56" y="58" width="84" height="46" rx="8" fill="#FFF0F5" stroke="#F0D8E2"/>
-                    <line x1="56" y1="118" x2="122" y2="118" stroke="#29252A" stroke-width="2.5" stroke-linecap="round"/>
-                    <line x1="56" y1="130" x2="100" y2="130" stroke="#B95E80" stroke-width="2" stroke-linecap="round"/>
-
-                    <rect x="114" y="54" width="104" height="82" rx="12" fill="#29252A"/>
-                    <text x="166" y="90" text-anchor="middle" fill="#FFF0F5" font-family="Arial, sans-serif" font-size="11" font-weight="bold">FLIP TO VIEW</text>
-                    <text x="166" y="108" text-anchor="middle" fill="#F3BFD1" font-family="Arial, sans-serif" font-size="9.5">Evidence &amp; Proof</text>
+                    <rect x="36" y="42" width="84" height="46" rx="10" fill="#FFFFFF" stroke="#D97E9D" stroke-width="1.8"/>
+                    <rect x="140" y="42" width="84" height="46" rx="10" fill="#FFF0F5" stroke="#D97E9D" stroke-width="1.8"/>
+                    <rect x="36" y="102" width="84" height="46" rx="10" fill="#FFF0F5" stroke="#D97E9D" stroke-width="1.8"/>
+                    <rect x="140" y="102" width="84" height="46" rx="10" fill="#29252A"/>
+                    <text x="182" y="129" text-anchor="middle" fill="#FFF8FB" font-family="Arial, sans-serif" font-size="10.5" font-weight="bold">5 CATEGORIES</text>
                 </svg>
-                <p class="visual-caption">Tap / Click Any Card to Flip</p>
+                <p class="visual-caption">Interactive Category Gallery</p>
             </div>
         </div>
     </div>
@@ -249,392 +489,147 @@
 
 <main class="page-container">
 
-    <!-- FLIP CARDS SECTION -->
-    <section id="evidence-flip-grid" class="content-card">
-        <div class="plan-header-row">
-            <div>
-                <div class="section-label">01 · INTERACTIVE EVIDENCE CARDS</div>
-                <h2>Click a Card to Reveal Its Evidence</h2>
-            </div>
+    <!-- INTERACTIVE EVIDENCE GALLERY -->
+    <section id="evidence-gallery-section" class="content-card evidence-stage-card">
 
-            <div class="table-filter-group" role="group" aria-label="Filter evidence cards by category">
-                <button type="button" class="t-filter-btn active" data-efilter="all">All (11)</button>
-                <button type="button" class="t-filter-btn" data-efilter="career">Market &amp; Bodies</button>
-                <button type="button" class="t-filter-btn" data-efilter="growth">Certs &amp; Training</button>
-                <button type="button" class="t-filter-btn" data-efilter="profile">Profile &amp; Projects</button>
+        <!-- VIEW 1: CATEGORY CARDS (SHOWN INITIALLY) -->
+        <div id="category-overview-view">
+            <div class="section-label">01 · INTERACTIVE EVIDENCE GALLERY</div>
+            <h2>Select an Evidence Category</h2>
+            <p class="section-intro">
+                Click any category card below to open its evidence items without cluttering
+                the main page.
+            </p>
+
+            <div class="evidence-category-grid">
+                <button type="button" class="evidence-cat-card" data-category="career">
+                    <div>
+                        <div class="evidence-cat-top">
+                            <span class="evidence-cat-icon">01</span>
+                            <span class="evidence-count-badge">3 Items</span>
+                        </div>
+                        <h3>Career and Industry Evidence</h3>
+                        <p>
+                            DBA job advertisements, career portal listings, and industry
+                            outlook reports.
+                        </p>
+                    </div>
+                    <span class="evidence-cat-cta">Open Category →</span>
+                </button>
+
+                <button type="button" class="evidence-cat-card" data-category="development">
+                    <div>
+                        <div class="evidence-cat-top">
+                            <span class="evidence-cat-icon">02</span>
+                            <span class="evidence-count-badge">3 Items</span>
+                        </div>
+                        <h3>Professional Development</h3>
+                        <p>
+                            Professional body guidance, certification criteria, and
+                            training pathways.
+                        </p>
+                    </div>
+                    <span class="evidence-cat-cta">Open Category →</span>
+                </button>
+
+                <button type="button" class="evidence-cat-card" data-category="certificates">
+                    <div>
+                        <div class="evidence-cat-top">
+                            <span class="evidence-cat-icon">03</span>
+                            <span class="evidence-count-badge">3 Items</span>
+                        </div>
+                        <h3>Certificates and Achievements</h3>
+                        <p>
+                            GNOME Asia Summit 2026, Microsoft Excel programme, and
+                            participation records.
+                        </p>
+                    </div>
+                    <span class="evidence-cat-cta">Open Category →</span>
+                </button>
+
+                <button type="button" class="evidence-cat-card" data-category="projects">
+                    <div>
+                        <div class="evidence-cat-top">
+                            <span class="evidence-cat-icon">04</span>
+                            <span class="evidence-count-badge">4 Items</span>
+                        </div>
+                        <h3>Personal Projects and Internship</h3>
+                        <p>
+                            Internship company website, HTML/CSS, MySQL/phpMyAdmin, and
+                            database ERDs.
+                        </p>
+                    </div>
+                    <span class="evidence-cat-cta">Open Category →</span>
+                </button>
+
+                <button type="button" class="evidence-cat-card" data-category="profile">
+                    <div>
+                        <div class="evidence-cat-top">
+                            <span class="evidence-cat-icon">05</span>
+                            <span class="evidence-count-badge">2 Items</span>
+                        </div>
+                        <h3>Professional Profile</h3>
+                        <p>
+                            Updated resume/CV and LinkedIn professional profile summary.
+                        </p>
+                    </div>
+                    <span class="evidence-cat-cta">Open Category →</span>
+                </button>
             </div>
         </div>
-        <p class="section-intro">
-            Front summarizes each supporting artifact; click any card to flip and inspect
-            the attached screenshot slot and verification notes.
-        </p>
 
-        <div class="flip-cards-grid">
-
-            <!-- 01. Actual Job Advertisement 1 (SNSOFT Sdn. Bhd.) -->
-            <div class="flip-card-scene" data-ecategory="career">
-                <div class="flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip card: Job Advertisement 1 - SNSOFT Sdn. Bhd.">
-                    <div class="flip-face flip-front">
-                        <div class="flip-top-meta">
-                            <span class="row-num">01</span>
-                            <span class="flip-cat-pill">Job Ad · 01</span>
-                        </div>
-                        <h3>Database Administrator — SNSOFT Sdn. Bhd.</h3>
-                        <p>
-                            JobStreet Malaysia listing (Bangsar South, Kuala Lumpur) seeking a
-                            DBA to manage, optimize, and secure production databases.
-                        </p>
-                        <span class="flip-cue">Click to flip &amp; view screenshot ↻</span>
-                    </div>
-                    <div class="flip-face flip-back">
-                        <div class="flip-media-frame">
-                            <div class="flip-img-placeholder">
-                                <span>IMAGE SLOT · 01</span>
-                                <small>assets/evidence/job-ad-snsoft.png</small>
-                            </div>
-                        </div>
-                        <p class="flip-back-caption">
-                            Confirms employer demand for database performance, reliability, and security in production environments.
-                            <a href="https://my.jobstreet.com/database-administration-jobs-in-information-communication-technology/in-Kuala-Lumpur?jobId=96456106&type=standard" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">Open JobStreet Ad →</a>
-                        </p>
-                        <span class="flip-cue back-cue">Click again for summary ↺</span>
-                    </div>
+        <!-- VIEW 2: SINGLE SELECTED CATEGORY ITEMS -->
+        <div id="category-detail-view" class="category-gallery-view" aria-live="polite">
+            <div class="gallery-topbar">
+                <div>
+                    <nav class="evidence-breadcrumb" aria-label="Evidence gallery breadcrumb">
+                        <button type="button" id="breadcrumb-home-btn" class="breadcrumb-link-btn">All Categories</button>
+                        <span>/</span>
+                        <span id="active-category-breadcrumb" class="breadcrumb-current">Category</span>
+                    </nav>
+                    <h2 id="active-category-heading" style="margin-top: 6px; margin-bottom: 0; border-bottom: none; padding-bottom: 0;">Category Title</h2>
                 </div>
+
+                <button type="button" id="back-to-categories-btn" class="back-to-cats-btn">← Back to Categories</button>
             </div>
 
-            <!-- 02. Actual Job Advertisement 2 (UWC Industrial Sdn Bhd) -->
-            <div class="flip-card-scene" data-ecategory="career">
-                <div class="flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip card: Job Advertisement 2 - UWC Industrial Sdn Bhd">
-                    <div class="flip-face flip-front">
-                        <div class="flip-top-meta">
-                            <span class="row-num">02</span>
-                            <span class="flip-cat-pill">Job Ad · 02</span>
-                        </div>
-                        <h3>IT SQL DBA — UWC Industrial Sdn Bhd</h3>
-                        <p>
-                            Indeed Malaysia fresh-graduate opening (Batu Kawan) covering SQL
-                            database setup, performance monitoring, backups, and access control.
-                        </p>
-                        <span class="flip-cue">Click to flip &amp; view screenshot ↻</span>
-                    </div>
-                    <div class="flip-face flip-back">
-                        <div class="flip-media-frame">
-                            <div class="flip-img-placeholder">
-                                <span>IMAGE SLOT · 02</span>
-                                <small>assets/evidence/job-ad-uwc.png</small>
-                            </div>
-                        </div>
-                        <p class="flip-back-caption">
-                            Entry-level DBA role requiring SQL, backup/recovery, user permission management, and SOP documentation.
-                            <a href="https://malaysia.indeed.com/viewjob?jk=a89d12a450882ad5" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation();">Open Indeed Ad →</a>
-                        </p>
-                        <span class="flip-cue back-cue">Click again for summary ↺</span>
-                    </div>
-                </div>
-            </div>
+            <p id="active-category-desc" class="section-intro">
+                Click any item card to inspect its preview in a larger popup.
+            </p>
 
-            <!-- 03. Screenshots from Career Websites -->
-            <div class="flip-card-scene" data-ecategory="career">
-                <div class="flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip card: Screenshots from Career Websites">
-                    <div class="flip-face flip-front">
-                        <div class="flip-top-meta">
-                            <span class="row-num">03</span>
-                            <span class="flip-cat-pill">Career Portals</span>
-                        </div>
-                        <h3>Screenshots from Career Websites</h3>
-                        <p>
-                            Search results and role overviews captured from JobStreet Malaysia
-                            and Indeed Malaysia for DBA positions.
-                        </p>
-                        <span class="flip-cue">Click to flip &amp; view screenshot ↻</span>
-                    </div>
-                    <div class="flip-face flip-back">
-                        <div class="flip-media-frame">
-                            <div class="flip-img-placeholder">
-                                <span>IMAGE SLOT · 03</span>
-                                <small>assets/evidence/career-websites.png</small>
-                            </div>
-                        </div>
-                        <p class="flip-back-caption">
-                            Demonstrates active Malaysian market listings across relational platforms such as MySQL, SQL Server, and Oracle.
-                        </p>
-                        <span class="flip-cue back-cue">Click again for summary ↺</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 04. Professional-Body Information -->
-            <div class="flip-card-scene" data-ecategory="career">
-                <div class="flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip card: Professional-Body Information">
-                    <div class="flip-face flip-front">
-                        <div class="flip-top-meta">
-                            <span class="row-num">04</span>
-                            <span class="flip-cat-pill">Standards</span>
-                        </div>
-                        <h3>Professional-Body Information</h3>
-                        <p>
-                            Occupational and cybersecurity workforce guidance from BLS and
-                            the NIST NICE Workforce Framework.
-                        </p>
-                        <span class="flip-cue">Click to flip &amp; view screenshot ↻</span>
-                    </div>
-                    <div class="flip-face flip-back">
-                        <div class="flip-media-frame">
-                            <div class="flip-img-placeholder">
-                                <span>IMAGE SLOT · 04</span>
-                                <small>assets/evidence/professional-body.png</small>
-                            </div>
-                        </div>
-                        <p class="flip-back-caption">
-                            Aligns database administration and data protection duties with established industry frameworks.
-                        </p>
-                        <span class="flip-cue back-cue">Click again for summary ↺</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 05. Certification Requirements -->
-            <div class="flip-card-scene" data-ecategory="growth">
-                <div class="flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip card: Certification Requirements">
-                    <div class="flip-face flip-front">
-                        <div class="flip-top-meta">
-                            <span class="row-num">05</span>
-                            <span class="flip-cat-pill">Credentials</span>
-                        </div>
-                        <h3>Certification Requirements</h3>
-                        <p>
-                            Target database, cloud data, and foundational security
-                            certifications mapped to my 6–12 month roadmap.
-                        </p>
-                        <span class="flip-cue">Click to flip &amp; view screenshot ↻</span>
-                    </div>
-                    <div class="flip-face flip-back">
-                        <div class="flip-media-frame">
-                            <div class="flip-img-placeholder">
-                                <span>IMAGE SLOT · 05</span>
-                                <small>assets/evidence/certification-requirements.png</small>
-                            </div>
-                        </div>
-                        <p class="flip-back-caption">
-                            Tracks prerequisites and exam topics for foundational database and security credentials.
-                        </p>
-                        <span class="flip-cue back-cue">Click again for summary ↺</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 06. Industry Reports -->
-            <div class="flip-card-scene" data-ecategory="career">
-                <div class="flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip card: Industry Reports">
-                    <div class="flip-face flip-front">
-                        <div class="flip-top-meta">
-                            <span class="row-num">06</span>
-                            <span class="flip-cat-pill">Trends &amp; Outlook</span>
-                        </div>
-                        <h3>Industry Reports</h3>
-                        <p>
-                            Data and security reports covering cloud databases, data growth,
-                            and threat resilience.
-                        </p>
-                        <span class="flip-cue">Click to flip &amp; view screenshot ↻</span>
-                    </div>
-                    <div class="flip-face flip-back">
-                        <div class="flip-media-frame">
-                            <div class="flip-img-placeholder">
-                                <span>IMAGE SLOT · 06</span>
-                                <small>assets/evidence/industry-reports.png</small>
-                            </div>
-                        </div>
-                        <p class="flip-back-caption">
-                            Supports Section D findings on cloud adoption, automated backups, and data protection priorities.
-                        </p>
-                        <span class="flip-cue back-cue">Click again for summary ↺</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 07. Training Opportunities -->
-            <div class="flip-card-scene" data-ecategory="growth">
-                <div class="flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip card: Training Opportunities">
-                    <div class="flip-face flip-front">
-                        <div class="flip-top-meta">
-                            <span class="row-num">07</span>
-                            <span class="flip-cat-pill">Upskilling</span>
-                        </div>
-                        <h3>Training Opportunities</h3>
-                        <p>
-                            Workshops, online courses, and lab tracks for SQL tuning,
-                            MySQL, and database security basics.
-                        </p>
-                        <span class="flip-cue">Click to flip &amp; view screenshot ↻</span>
-                    </div>
-                    <div class="flip-face flip-back">
-                        <div class="flip-media-frame">
-                            <div class="flip-img-placeholder">
-                                <span>IMAGE SLOT · 07</span>
-                                <small>assets/evidence/training-opportunities.png</small>
-                            </div>
-                        </div>
-                        <p class="flip-back-caption">
-                            Connects directly to my 0–6 month learning steps in database management and security.
-                        </p>
-                        <span class="flip-cue back-cue">Click again for summary ↺</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 08. CV / Resume -->
-            <div class="flip-card-scene" data-ecategory="profile">
-                <div class="flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip card: CV / Resume">
-                    <div class="flip-face flip-front">
-                        <div class="flip-top-meta">
-                            <span class="row-num">08</span>
-                            <span class="flip-cat-pill">Career Readiness</span>
-                        </div>
-                        <h3>CV / Resume</h3>
-                        <p>
-                            Summary of my academic background, internship work, technical
-                            tools, and project roles.
-                        </p>
-                        <span class="flip-cue">Click to flip &amp; view screenshot ↻</span>
-                    </div>
-                    <div class="flip-face flip-back">
-                        <div class="flip-media-frame">
-                            <div class="flip-img-placeholder">
-                                <span>IMAGE SLOT · 08</span>
-                                <small>assets/evidence/cv-resume.png</small>
-                            </div>
-                        </div>
-                        <p class="flip-back-caption">
-                            Documents my software development coursework and hands-on database foundation.
-                        </p>
-                        <span class="flip-cue back-cue">Click again for summary ↺</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 09. LinkedIn or Professional Profile -->
-            <div class="flip-card-scene" data-ecategory="profile">
-                <div class="flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip card: LinkedIn or Professional Profile">
-                    <div class="flip-face flip-front">
-                        <div class="flip-top-meta">
-                            <span class="row-num">09</span>
-                            <span class="flip-cat-pill">Online Presence</span>
-                        </div>
-                        <h3>LinkedIn or Professional Profile</h3>
-                        <p>
-                            My professional profile and E-Portfolio presentation for
-                            academic and career visibility.
-                        </p>
-                        <span class="flip-cue">Click to flip &amp; view screenshot ↻</span>
-                    </div>
-                    <div class="flip-face flip-back">
-                        <div class="flip-media-frame">
-                            <div class="flip-img-placeholder">
-                                <span>IMAGE SLOT · 09</span>
-                                <small>assets/evidence/linkedin-profile.png</small>
-                            </div>
-                        </div>
-                        <p class="flip-back-caption">
-                            Showcases my career focus, technical skills, and continuous learning commitment.
-                        </p>
-                        <span class="flip-cue back-cue">Click again for summary ↺</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 10. Certificates -->
-            <div class="flip-card-scene" data-ecategory="growth">
-                <div class="flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip card: Certificates">
-                    <div class="flip-face flip-front">
-                        <div class="flip-top-meta">
-                            <span class="row-num">10</span>
-                            <span class="flip-cat-pill">Achievements</span>
-                        </div>
-                        <h3>Certificates</h3>
-                        <p>
-                            Course completion records, badges, or academic/training
-                            certificates earned so far.
-                        </p>
-                        <span class="flip-cue">Click to flip &amp; view screenshot ↻</span>
-                    </div>
-                    <div class="flip-face flip-back">
-                        <div class="flip-media-frame">
-                            <div class="flip-img-placeholder">
-                                <span>IMAGE SLOT · 10</span>
-                                <small>assets/evidence/certificates.png</small>
-                            </div>
-                        </div>
-                        <p class="flip-back-caption">
-                            Provides verifiable proof of completed coursework and targeted skill modules.
-                        </p>
-                        <span class="flip-cue back-cue">Click again for summary ↺</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 11. Relevant Personal Projects -->
-            <div class="flip-card-scene" data-ecategory="profile">
-                <div class="flip-card" role="button" tabindex="0" aria-pressed="false" aria-label="Flip card: Relevant Personal Projects">
-                    <div class="flip-face flip-front">
-                        <div class="flip-top-meta">
-                            <span class="row-num">11</span>
-                            <span class="flip-cat-pill">Practical Work</span>
-                        </div>
-                        <h3>Relevant Personal Projects</h3>
-                        <p>
-                            Database-backed applications, ERD/schema designs, and internship
-                            or coursework builds.
-                        </p>
-                        <span class="flip-cue">Click to flip &amp; view screenshot ↻</span>
-                    </div>
-                    <div class="flip-face flip-back">
-                        <div class="flip-media-frame">
-                            <div class="flip-img-placeholder">
-                                <span>IMAGE SLOT · 11</span>
-                                <small>assets/evidence/personal-projects.png</small>
-                            </div>
-                        </div>
-                        <p class="flip-back-caption">
-                            Demonstrates practical application of relational databases, queries, and system structure.
-                        </p>
-                        <span class="flip-cue back-cue">Click again for summary ↺</span>
-                    </div>
-                </div>
-            </div>
-
+            <div id="category-items-container" class="evidence-items-grid"></div>
         </div>
+
     </section>
 
-    <!-- REFERENCES -->
-    <section class="content-card">
-        <div class="section-label">02 · VERIFIED JOB ADVERTISEMENTS &amp; REFERENCES</div>
-        <h2>Key Evidence &amp; Reference Sources</h2>
+    <!-- REFERENCES SECTION -->
+    <section id="references-section" class="content-card">
+        <div class="section-label">02 · REFERENCES</div>
+        <h2>Supporting References &amp; Sources</h2>
         <ul class="reference-list">
             <li>
-                <strong>Job Advertisement 1 — SNSOFT Sdn. Bhd. (Database Administrator, Kuala Lumpur):</strong>
-                Actual DBA job listing retrieved from JobStreet Malaysia.
-                <a href="https://my.jobstreet.com/database-administration-jobs-in-information-communication-technology/in-Kuala-Lumpur?jobId=96456106&type=standard" target="_blank" rel="noopener noreferrer">View JobStreet Listing →</a>
+                <strong>Job Advertisement 1 — SNSOFT Sdn. Bhd. (Database Administrator):</strong>
+                <a href="https://my.jobstreet.com/database-administration-jobs-in-information-communication-technology/in-Kuala-Lumpur?jobId=96456106&type=standard" target="_blank" rel="noopener noreferrer">JobStreet Malaysia — Database Administrator Listing →</a>
             </li>
             <li>
-                <strong>Job Advertisement 2 — UWC Industrial Sdn Bhd (IT SQL Database Administrator, Batu Kawan):</strong>
-                Actual fresh-graduate SQL DBA job listing retrieved from Indeed Malaysia.
-                <a href="https://malaysia.indeed.com/viewjob?jk=a89d12a450882ad5" target="_blank" rel="noopener noreferrer">View Indeed Listing →</a>
+                <strong>Job Advertisement 2 — UWC Industrial Sdn Bhd (IT SQL Database Administrator):</strong>
+                <a href="https://malaysia.indeed.com/viewjob?jk=a89d12a450882ad5" target="_blank" rel="noopener noreferrer">Indeed Malaysia — IT SQL Database Administrator (Fresh Graduate) →</a>
             </li>
             <li>
-                <strong>U.S. Bureau of Labor Statistics (BLS) — Database Administrators and Architects:</strong>
-                Role overview, employment outlook, and typical qualifications.
-                <a href="https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm" target="_blank" rel="noopener noreferrer">View Source →</a>
+                <strong>U.S. Bureau of Labor Statistics (BLS):</strong>
+                <a href="https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm" target="_blank" rel="noopener noreferrer">Occupational Outlook Handbook — Database Administrators and Architects →</a>
             </li>
             <li>
-                <strong>OWASP Foundation — Web &amp; Application Security Guidance:</strong>
-                Reference material on preventing SQL Injection, XSS, and application data risks.
-                <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer">View Source →</a>
+                <strong>NIST NICE Workforce Framework for Cybersecurity:</strong>
+                <a href="https://niccs.cisa.gov/workforce-development/nice-framework" target="_blank" rel="noopener noreferrer">CISA / NIST NICE Workforce Framework →</a>
             </li>
             <li>
-                <strong>MySQL Official Documentation — Security, Backups &amp; Administration:</strong>
-                Technical reference for access privileges, backup/recovery tools, and database management.
-                <a href="https://dev.mysql.com/doc/" target="_blank" rel="noopener noreferrer">View Source →</a>
+                <strong>OWASP Foundation — Application Security:</strong>
+                <a href="https://owasp.org/www-project-top-ten/" target="_blank" rel="noopener noreferrer">OWASP Top Ten Web Application Security Risks →</a>
+            </li>
+            <li>
+                <strong>MySQL Documentation:</strong>
+                <a href="https://dev.mysql.com/doc/" target="_blank" rel="noopener noreferrer">MySQL Official Reference Manual →</a>
             </li>
         </ul>
     </section>
@@ -646,42 +641,380 @@
 
 </main>
 
+<!-- PREVIEW LIGHTBOX MODAL -->
+<div id="evidence-modal" class="evidence-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-evidence-title">
+    <div class="evidence-modal-dialog">
+        <div class="evidence-modal-header">
+            <div>
+                <span id="modal-evidence-category" class="evidence-modal-category">Category</span>
+                <h3 id="modal-evidence-title" class="evidence-modal-title">Evidence Title</h3>
+            </div>
+            <button type="button" id="close-evidence-modal" class="evidence-modal-close" aria-label="Close preview modal">✕ Close</button>
+        </div>
+
+        <div id="modal-evidence-preview" class="evidence-modal-preview"></div>
+
+        <p id="modal-evidence-desc" class="evidence-modal-desc"></p>
+
+        <div class="evidence-modal-footer">
+            <a id="modal-evidence-link" href="#" target="_blank" rel="noopener noreferrer" class="evidence-source-link" style="display: none;">Open External Reference →</a>
+            <button type="button" id="close-evidence-modal-bottom" class="back-to-cats-btn">Return to Gallery</button>
+        </div>
+    </div>
+</div>
+
 <footer>
     <p>© 2026 Adlina Ayuni | CSA30203 E-Portfolio</p>
 </footer>
 
 <script>
-    const flipCards = document.querySelectorAll('.flip-card');
+    /*
+     * Replace `image: null` with your actual image path once uploaded, e.g.:
+     * image: "assets/evidence/job-ad-1-snsoft.png"
+     */
+    const EVIDENCE_DATA = {
+        career: {
+            title: "Career and Industry Evidence",
+            description: "Actual job listings, portal captures, and industry context supporting the Database Administrator role.",
+            items: [
+                {
+                    id: "job-ad-1",
+                    title: "Database Administrator Job Advertisement 1",
+                    shortDesc: "SNSOFT Sdn. Bhd. listing on JobStreet Malaysia for production database management and security.",
+                    fullDesc: "Verified Malaysian DBA job advertisement from SNSOFT Sdn. Bhd. (Kuala Lumpur) highlighting production database maintenance, performance optimization, reliability, and data security.",
+                    placeholderLabel: "JOB AD 1 · SNSOFT",
+                    image: null,
+                    placeholderPath: "assets/evidence/job-ad-1-snsoft.png",
+                    sourceUrl: "https://my.jobstreet.com/database-administration-jobs-in-information-communication-technology/in-Kuala-Lumpur?jobId=96456106&type=standard",
+                    sourceText: "View SNSOFT JobStreet Listing →"
+                },
+                {
+                    id: "job-ad-2",
+                    title: "Database Administrator Job Advertisement 2",
+                    shortDesc: "UWC Industrial Sdn Bhd fresh-graduate IT SQL DBA posting on Indeed Malaysia.",
+                    fullDesc: "Verified entry-level IT SQL Database Administrator posting from UWC Industrial Sdn Bhd (Batu Kawan), covering SQL database setup, monitoring, backup/recovery, access control, and SOP documentation.",
+                    placeholderLabel: "JOB AD 2 · UWC INDUSTRIAL",
+                    image: null,
+                    placeholderPath: "assets/evidence/job-ad-2-uwc.png",
+                    sourceUrl: "https://malaysia.indeed.com/viewjob?jk=a89d12a450882ad5",
+                    sourceText: "View UWC Industrial Indeed Listing →"
+                },
+                {
+                    id: "career-websites-reports",
+                    title: "Career Websites and Industry Reports",
+                    shortDesc: "Captured job portal results and industry outlook notes on database and data protection trends.",
+                    fullDesc: "Screenshots and notes from career portals and industry reports showing ongoing demand for database administration, cloud data management, backup resilience, and data security.",
+                    placeholderLabel: "CAREER PORTALS & REPORTS",
+                    image: null,
+                    placeholderPath: "assets/evidence/career-websites-reports.png",
+                    sourceUrl: "https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm",
+                    sourceText: "View BLS DBA Overview →"
+                }
+            ]
+        },
+        development: {
+            title: "Professional Development",
+            description: "Professional body standards, certification targets, and structured training opportunities.",
+            items: [
+                {
+                    id: "professional-body-info",
+                    title: "Professional Body Information",
+                    shortDesc: "Reference captures from occupational and cybersecurity workforce frameworks.",
+                    fullDesc: "Documentation from recognized workforce and occupational sources outlining core competencies for data administration, access protection, and operational resilience.",
+                    placeholderLabel: "PROFESSIONAL BODY",
+                    image: null,
+                    placeholderPath: "assets/evidence/professional-body-info.png",
+                    sourceUrl: "https://niccs.cisa.gov/workforce-development/nice-framework",
+                    sourceText: "View NIST NICE Framework →"
+                },
+                {
+                    id: "certification-requirements",
+                    title: "Certification Requirements",
+                    shortDesc: "Target relational database, cloud data, and foundational security credentials.",
+                    fullDesc: "Summary of certification requirements and study areas planned across my 6–12 month roadmap to strengthen database administration and security credibility.",
+                    placeholderLabel: "CERTIFICATION SPECS",
+                    image: null,
+                    placeholderPath: "assets/evidence/certification-requirements.png",
+                    sourceUrl: null,
+                    sourceText: null
+                },
+                {
+                    id: "training-opportunities",
+                    title: "Training Opportunities",
+                    shortDesc: "Courses, labs, and workshops on SQL tuning, MySQL, and backup/recovery.",
+                    fullDesc: "Selected online courses and hands-on practice tracks focused on complex SQL queries, MySQL administration, access permissions, and recovery workflows.",
+                    placeholderLabel: "TRAINING & LABS",
+                    image: null,
+                    placeholderPath: "assets/evidence/training-opportunities.png",
+                    sourceUrl: "https://dev.mysql.com/doc/",
+                    sourceText: "View MySQL Documentation →"
+                }
+            ]
+        },
+        certificates: {
+            title: "Certificates and Achievements",
+            description: "Event participation, technical programmes, and supporting achievement records.",
+            items: [
+                {
+                    id: "gnome-asia-2026",
+                    title: "GNOME Asia Summit 2026",
+                    shortDesc: "Certificate or participation record from GNOME Asia Summit 2026.",
+                    fullDesc: "Supporting evidence for participating in GNOME Asia Summit 2026, reflecting open-source and computing community engagement.",
+                    placeholderLabel: "GNOME ASIA SUMMIT 2026",
+                    image: null,
+                    placeholderPath: "assets/evidence/cert-gnome-asia-2026.png",
+                    sourceUrl: null,
+                    sourceText: null
+                },
+                {
+                    id: "microsoft-excel-programme",
+                    title: "Microsoft Excel Programme",
+                    shortDesc: "Certificate or completion record from the Microsoft Excel programme.",
+                    fullDesc: "Evidence of completing structured spreadsheet and data organization training using Microsoft Excel.",
+                    placeholderLabel: "MICROSOFT EXCEL PROGRAMME",
+                    image: null,
+                    placeholderPath: "assets/evidence/cert-microsoft-excel.png",
+                    sourceUrl: null,
+                    sourceText: null
+                },
+                {
+                    id: "other-certificates",
+                    title: "Other Certificates and Participation Records",
+                    shortDesc: "Additional workshops, courses, and academic/co-curricular certificates.",
+                    fullDesc: "Collection of additional certificates and participation records supporting continuous skill development.",
+                    placeholderLabel: "OTHER CERTIFICATES",
+                    image: null,
+                    placeholderPath: "assets/evidence/cert-other-records.png",
+                    sourceUrl: null,
+                    sourceText: null
+                }
+            ]
+        },
+        projects: {
+            title: "Personal Projects and Internship",
+            description: "Practical work from diploma internship, web interfaces, MySQL/phpMyAdmin, and database ERDs.",
+            items: [
+                {
+                    id: "internship-company-website",
+                    title: "Diploma Internship Company Website",
+                    shortDesc: "Screenshot and notes from the company website worked on during diploma internship.",
+                    fullDesc: "Visual evidence from my diploma internship experience involving company web systems and practical workplace tasks.",
+                    placeholderLabel: "INTERNSHIP WEBSITE",
+                    image: null,
+                    placeholderPath: "assets/evidence/project-internship-website.png",
+                    sourceUrl: null,
+                    sourceText: null
+                },
+                {
+                    id: "html-css-screenshots",
+                    title: "HTML and CSS Screenshots",
+                    shortDesc: "Front-end layout and responsive styling captures built across coursework and projects.",
+                    fullDesc: "Screenshots showing structured HTML markup and clean CSS layouts developed for academic and personal web projects.",
+                    placeholderLabel: "HTML & CSS CAPTURES",
+                    image: null,
+                    placeholderPath: "assets/evidence/project-html-css.png",
+                    sourceUrl: null,
+                    sourceText: null
+                },
+                {
+                    id: "mysql-phpmyadmin-screenshots",
+                    title: "MySQL and phpMyAdmin Screenshots",
+                    shortDesc: "Database tables, queries, and management views in MySQL and phpMyAdmin.",
+                    fullDesc: "Screenshots demonstrating relational table structures, SQL queries, and database management tasks in MySQL and phpMyAdmin.",
+                    placeholderLabel: "MYSQL & PHPMYADMIN",
+                    image: null,
+                    placeholderPath: "assets/evidence/project-mysql-phpmyadmin.png",
+                    sourceUrl: null,
+                    sourceText: null
+                },
+                {
+                    id: "database-projects-erd",
+                    title: "Database Projects and ERD",
+                    shortDesc: "Entity-Relationship Diagrams and database-backed system designs.",
+                    fullDesc: "Entity-Relationship Diagrams (ERD) and database design artifacts created for academic and personal software development projects.",
+                    placeholderLabel: "DATABASE & ERD DESIGN",
+                    image: null,
+                    placeholderPath: "assets/evidence/project-database-erd.png",
+                    sourceUrl: null,
+                    sourceText: null
+                }
+            ]
+        },
+        profile: {
+            title: "Professional Profile",
+            description: "Resume/CV and professional online profile supporting career readiness.",
+            items: [
+                {
+                    id: "resume-cv",
+                    title: "My Resume / CV",
+                    shortDesc: "Summary preview or document capture of my academic and project background.",
+                    fullDesc: "Highlights my Computer Science (Software Development) background, internship experience, database/programming skills, and project contributions.",
+                    placeholderLabel: "RESUME / CV",
+                    image: null,
+                    placeholderPath: "assets/evidence/profile-resume-cv.png",
+                    sourceUrl: null,
+                    sourceText: null
+                },
+                {
+                    id: "linkedin-profile",
+                    title: "LinkedIn Profile",
+                    shortDesc: "Snapshot of my LinkedIn professional profile and career focus.",
+                    fullDesc: "Showcases my professional profile, technical interests, and career alignment toward Database Administration.",
+                    placeholderLabel: "LINKEDIN PROFILE",
+                    image: null,
+                    placeholderPath: "assets/evidence/profile-linkedin.png",
+                    sourceUrl: null,
+                    sourceText: null
+                }
+            ]
+        }
+    };
 
-    flipCards.forEach((card) => {
-        const toggleFlip = () => {
-            const flipped = card.classList.toggle('is-flipped');
-            card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
-        };
+    const overviewView = document.getElementById("category-overview-view");
+    const detailView = document.getElementById("category-detail-view");
+    const itemsContainer = document.getElementById("category-items-container");
+    const activeHeading = document.getElementById("active-category-heading");
+    const activeBreadcrumb = document.getElementById("active-category-breadcrumb");
+    const activeDesc = document.getElementById("active-category-desc");
+    const backBtn = document.getElementById("back-to-categories-btn");
+    const breadcrumbHomeBtn = document.getElementById("breadcrumb-home-btn");
 
-        card.addEventListener('click', toggleFlip);
-        card.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                toggleFlip();
-            }
+    const modalBackdrop = document.getElementById("evidence-modal");
+    const modalCategoryEl = document.getElementById("modal-evidence-category");
+    const modalTitleEl = document.getElementById("modal-evidence-title");
+    const modalPreviewEl = document.getElementById("modal-evidence-preview");
+    const modalDescEl = document.getElementById("modal-evidence-desc");
+    const modalLinkEl = document.getElementById("modal-evidence-link");
+    const closeModalTop = document.getElementById("close-evidence-modal");
+    const closeModalBottom = document.getElementById("close-evidence-modal-bottom");
+
+    let lastFocusedElement = null;
+
+    function renderThumbMarkup(item) {
+        if (item.image) {
+            return `<img src="${item.image}" alt="${item.title}">`;
+        }
+        return `
+            <div class="evidence-placeholder-thumb">
+                <span class="evidence-placeholder-tag">${item.placeholderLabel}</span>
+                <span class="evidence-placeholder-path">${item.placeholderPath}</span>
+            </div>
+        `;
+    }
+
+    function openCategory(categoryKey) {
+        const category = EVIDENCE_DATA[categoryKey];
+        if (!category) return;
+
+        activeHeading.textContent = category.title;
+        activeBreadcrumb.textContent = category.title;
+        activeDesc.textContent = category.description;
+
+        itemsContainer.innerHTML = category.items.map((item, idx) => `
+            <div class="evidence-item-card" role="button" tabindex="0" data-cat="${categoryKey}" data-index="${idx}" aria-label="Preview ${item.title}">
+                <div class="evidence-thumb-box">
+                    ${renderThumbMarkup(item)}
+                </div>
+                <div class="evidence-item-body">
+                    <div>
+                        <h3>${item.title}</h3>
+                        <p>${item.shortDesc}</p>
+                    </div>
+                    <span class="evidence-view-hint">Click to enlarge preview ↗</span>
+                </div>
+            </div>
+        `).join("");
+
+        overviewView.style.display = "none";
+        detailView.classList.add("active");
+
+        itemsContainer.querySelectorAll(".evidence-item-card").forEach((card) => {
+            const handleOpen = () => {
+                const cKey = card.getAttribute("data-cat");
+                const itemIdx = Number(card.getAttribute("data-index"));
+                openModal(cKey, itemIdx, card);
+            };
+            card.addEventListener("click", handleOpen);
+            card.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleOpen();
+                }
+            });
+        });
+
+        document.getElementById("evidence-gallery-section").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function showAllCategories() {
+        detailView.classList.remove("active");
+        overviewView.style.display = "";
+    }
+
+    function openModal(categoryKey, itemIdx, triggerEl) {
+        const category = EVIDENCE_DATA[categoryKey];
+        const item = category && category.items[itemIdx];
+        if (!item) return;
+
+        lastFocusedElement = triggerEl || document.activeElement;
+        modalCategoryEl.textContent = category.title;
+        modalTitleEl.textContent = item.title;
+        modalDescEl.textContent = item.fullDesc;
+
+        if (item.image) {
+            modalPreviewEl.innerHTML = `<img src="${item.image}" alt="${item.title}">`;
+        } else {
+            modalPreviewEl.innerHTML = `
+                <div class="evidence-modal-placeholder">
+                    <span class="evidence-placeholder-tag">${item.placeholderLabel}</span>
+                    <strong>Placeholder Ready for Your Screenshot / Certificate / Document</strong>
+                    <code>${item.placeholderPath}</code>
+                </div>
+            `;
+        }
+
+        if (item.sourceUrl) {
+            modalLinkEl.href = item.sourceUrl;
+            modalLinkEl.textContent = item.sourceText || "Open Reference →";
+            modalLinkEl.style.display = "inline-block";
+        } else {
+            modalLinkEl.style.display = "none";
+        }
+
+        modalBackdrop.classList.add("open");
+        closeModalTop.focus();
+    }
+
+    function closeModal() {
+        modalBackdrop.classList.remove("open");
+        if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+            lastFocusedElement.focus();
+        }
+    }
+
+    document.querySelectorAll(".evidence-cat-card").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const key = btn.getAttribute("data-category");
+            openCategory(key);
         });
     });
 
-    const eFilterBtns = document.querySelectorAll('.t-filter-btn');
-    const flipScenes = document.querySelectorAll('.flip-card-scene');
+    backBtn.addEventListener("click", showAllCategories);
+    breadcrumbHomeBtn.addEventListener("click", showAllCategories);
 
-    eFilterBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const filterVal = btn.getAttribute('data-efilter');
-            eFilterBtns.forEach((b) => b.classList.remove('active'));
-            btn.classList.add('active');
+    closeModalTop.addEventListener("click", closeModal);
+    closeModalBottom.addEventListener("click", closeModal);
 
-            flipScenes.forEach((scene) => {
-                const cat = scene.getAttribute('data-ecategory');
-                scene.style.display = (filterVal === 'all' || cat === filterVal) ? '' : 'none';
-            });
-        });
+    modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modalBackdrop.classList.contains("open")) {
+            closeModal();
+        }
     });
 </script>
 
