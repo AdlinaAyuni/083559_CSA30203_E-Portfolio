@@ -974,75 +974,56 @@
                             src: "assets/evidence/cert1.jpg",
                             title: "Program Bersihkan Pantai",
                             caption: "",
-                            desc: "Participated in a beach cleaning programme to 
-                                support environmental conservation, promote community awareness, 
-                            and encourage teamwork through volunteer activities."
+                            desc: "Participated in a beach cleaning programme to support environmental conservation, promote community awareness, and encourage teamwork through volunteer activities."
                         },
                         {
                             src: "assets/evidence/cert2.png",
                             title: "Sijil Final Year Project Diploma",
                             caption: "",
-                            desc: "Completed a Diploma Final Year Project (FYP), demonstrating the ability to
-                                plan, develop, and present a project while applying technical knowledge,
-                            problem-solving, and project management skills."
+                            desc: "Completed a Diploma Final Year Project (FYP), demonstrating the ability to plan, develop, and present a project while applying technical knowledge, problem-solving, and project management skills."
                         },
                         {
                             src: "assets/evidence/cert3.png",
                             title: "Internship Completion Letter",
                             caption: "",
-                            desc: "Completed an industrial training programme, gaining practical work
-                                experience and applying technical skills in a real working environment. 
-                                Developed a company website using HTML, CSS, and MySQL, with phpMyAdmin for database management."
+                            desc: "Completed an industrial training programme, gaining practical work experience and applying technical skills in a real working environment. Developed a company website using HTML, CSS, and MySQL, with phpMyAdmin for database management."
                         },
                         {
                             src: "assets/evidence/cert4.png",
                             title: "Webminar: How Hackers Break into AI",
                             caption: "",
-                            desc: "Participated in the webinar “How Hackers
-                            Break into AI” to gain insights into AI security vulnerabilities, 
-                            common cyberattack techniques, and the importance of protecting AI systems against potential threats."
+                            desc: "Participated in the webinar “How Hackers Break into AI” to gain insights into AI security vulnerabilities, common cyberattack techniques, and the importance of protecting AI systems against potential threats."
                         },
                         {
                             src: "assets/evidence/cert5.png",
                             title: "CONCORDIA-MALAYSIA EXPLORING NEW FRONTIERS IN STRATEGIC TECHNOLOGIES",
                             caption: "",
-                            desc: "Participated in the “Concordia-Malaysia: Exploring New Frontiers in Strategic 
-                                Technologies” programme to gain insights into emerging technologies, innovation, 
-                                 and their impact on future career opportunities."
+                            desc: "Participated in the “Concordia-Malaysia: Exploring New Frontiers in Strategic Technologies” programme to gain insights into emerging technologies, innovation, and their impact on future career opportunities."
                         },
                         {
                             src: "assets/evidence/cert6.jpg",
-                            title: "Future Caliph Camp 2026 – Programme Participation ",
+                            title: "Future Caliph Camp 2026 – Programme Participation",
                             caption: "",
-                            desc: "Participated in Future Caliph Camp 2026, a programme focused on personal development,
-                                teamwork, leadership, and building positive values through camp activities."
+                            desc: "Participated in Future Caliph Camp 2026, a programme focused on personal development, teamwork, leadership, and building positive values through camp activities."
                         },
                         {
                             src: "assets/evidence/cert7.jpg",
                             title: "Career Forum: From Campus to Career – Your Next Big Step",
                             caption: "",
-                            desc: "Participated in a career forum that provided insights into 
-                                career opportunities, workplace expectations, and preparation for entering the 
-                                professional world after graduation."
+                            desc: "Participated in a career forum that provided insights into career opportunities, workplace expectations, and preparation for entering the professional world after graduation."
                         },
                         {
                             src: "assets/evidence/cert8.jpg",
-                            title: "PEP TALK: DOA, USAHA ,TAWAKAL ",
+                            title: "PEP TALK: DOA, USAHA, TAWAKAL",
                             caption: "",
-                            desc: "Participated in the “Pep Talk: Doa, Usaha, Tawakal” programme, which highlighted
-                                the importance of combining spiritual values, continuous effort, and trust in achieving 
-                                personal and professional success. The programme also emphasized developing a positive 
-                                professional attitude and building a strong foundation for a successful career."
+                            desc: "Participated in the “Pep Talk: Doa, Usaha, Tawakal” programme, which highlighted the importance of combining spiritual values, continuous effort, and trust in achieving personal and professional success. The programme also emphasized developing a positive professional attitude and building a strong foundation for a successful career."
                         },
                         {
                             src: "assets/evidence/cert9.png",
                             title: "TDM x TI SKILL FESTIVAL 2025",
                             caption: "",
-                            desc: "Participated in the “TDM x TI Skill Festival 2025” to explore technical skills,
-                                gain new knowledge, and enhance understanding of industry-related skills and professional 
-                                development opportunities."
-                        },
-                
+                            desc: "Participated in the “TDM x TI Skill Festival 2025” to explore technical skills, gain new knowledge, and enhance understanding of industry-related skills and professional development opportunities."
+                        }
                     ],
                     sourceUrl: null,
                     sourceText: null
@@ -1158,21 +1139,27 @@
     let activeGalleryImages = [];
     let activeGalleryIndex = 0;
 
-    function fallbackImgHtml(label, path) {
-        return `
-            <div class="evidence-modal-placeholder">
-                <span class="ev-placeholder-badge">${label}</span>
-                <strong>Placeholder Ready for Your Screenshot / Certificate / Document</strong>
-                <code>${path}</code>
-            </div>
-        `.replace(/"/g, "&quot;");
+    function buildPlaceholderNode(label, path) {
+        const box = document.createElement("div");
+        box.className = "evidence-modal-placeholder";
+        box.innerHTML = `<span class="ev-placeholder-badge">${label}</span><strong>Placeholder Ready for Your Screenshot / Certificate / Document</strong><code>${path}</code>`;
+        return box;
+    }
+
+    function attachImageFallbacks(container) {
+        container.querySelectorAll("img[data-fallback-label]").forEach((img) => {
+            img.addEventListener("error", () => {
+                const label = img.getAttribute("data-fallback-label") || "EVIDENCE";
+                const path = img.getAttribute("src") || "";
+                img.replaceWith(buildPlaceholderNode(label, path));
+            }, { once: true });
+        });
     }
 
     function renderThumbMarkup(item) {
         const thumbSrc = (item.images && item.images.length > 0) ? item.images[0].src : item.image;
         if (thumbSrc) {
-            const fallback = fallbackImgHtml(item.placeholderLabel || "EVIDENCE", thumbSrc);
-            return `<img src="${thumbSrc}" alt="${item.title}" onerror="this.outerHTML='${fallback}'">`;
+            return `<img src="${thumbSrc}" alt="${item.title}" data-fallback-label="${item.placeholderLabel || "EVIDENCE"}">`;
         }
         return `
             <div class="ev-item-placeholder">
@@ -1209,6 +1196,8 @@
             </article>
         `).join("");
 
+        attachImageFallbacks(itemsContainer);
+
         overviewView.style.display = "none";
         detailView.classList.add("active");
 
@@ -1230,7 +1219,6 @@
         const current = activeGalleryImages[activeGalleryIndex];
         const slideTitle = current.title || current.caption || item.title;
         const slideCaption = current.caption || "";
-        const fallback = fallbackImgHtml(item.placeholderLabel || `PAGE ${activeGalleryIndex + 1}`, current.src);
 
         modalTitleEl.textContent = slideTitle;
         modalDescEl.textContent = current.desc || item.fullDesc;
@@ -1239,7 +1227,7 @@
             <div style="width:100%;">
                 <div class="modal-slider-wrap">
                     <button type="button" id="gal-prev-btn" class="modal-arrow-btn modal-arrow-prev" aria-label="Previous image">‹</button>
-                    <img src="${current.src}" alt="${slideTitle}" class="modal-slider-img" onerror="this.outerHTML='${fallback}'">
+                    <img src="${current.src}" alt="${slideTitle}" class="modal-slider-img" data-fallback-label="${item.placeholderLabel || `PAGE ${activeGalleryIndex + 1}`}">
                     <button type="button" id="gal-next-btn" class="modal-arrow-btn modal-arrow-next" aria-label="Next image">›</button>
                 </div>
                 <div class="modal-slide-meta">
@@ -1248,6 +1236,8 @@
                 </div>
             </div>
         `;
+
+        attachImageFallbacks(modalPreviewEl);
 
         document.getElementById("gal-prev-btn").addEventListener("click", () => stepSlide(-1));
         document.getElementById("gal-next-btn").addEventListener("click", () => stepSlide(1));
@@ -1274,8 +1264,8 @@
             activeGalleryIndex = 0;
 
             if (item.image) {
-                const fallback = fallbackImgHtml(item.placeholderLabel || "EVIDENCE", item.image);
-                modalPreviewEl.innerHTML = `<img src="${item.image}" alt="${item.title}" onerror="this.outerHTML='${fallback}'">`;
+                modalPreviewEl.innerHTML = `<img src="${item.image}" alt="${item.title}" data-fallback-label="${item.placeholderLabel || "EVIDENCE"}">`;
+                attachImageFallbacks(modalPreviewEl);
             } else {
                 modalPreviewEl.innerHTML = `
                     <div class="evidence-modal-placeholder">
