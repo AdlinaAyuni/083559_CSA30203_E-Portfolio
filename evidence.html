@@ -504,6 +504,61 @@
         grid-template-columns: 1fr;
     }
 }
+        .modal-slider-wrap {
+    position: relative;
+    width: 100%;
+    padding: 10px 44px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-slider-img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    border-radius: 10px;
+}
+
+.modal-arrow-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #d97e9d;
+    background: #ffffff;
+    color: #2f2a2e;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.modal-arrow-btn:hover {
+    background: #d97e9d;
+    color: #ffffff;
+}
+
+.modal-arrow-prev { left: 6px; }
+.modal-arrow-next { right: 6px; }
+
+.modal-slide-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: #524a52;
+    margin-top: 8px;
+    padding: 0 4px;
+}
     </style>
 </head>
 <body>
@@ -802,31 +857,37 @@
                     sourceText: "View Listing →"
                 },
                 {
-    id: "career-websites-reports",
-    title: "Career Websites and Industry Reports",
-    shortDesc: "Official U.S. Bureau of Labor Statistics (BLS) screenshots on duties, qualifications, and 2025–2035 job outlook.",
-    fullDesc: "Click any BLS screenshot below to view it full-size, then use Next / Prev to browse through all three sections.",
-    placeholderLabel: "BLS · OOH PROFILE",
-    tagLabel: "BLS · 2025–2035",
-    image: "assets/evidence/bls-job-outlook.png",
-    placeholderPath: "assets/evidence/bls-job-outlook.png",
-    images: [
-        {
-            src: "assets/evidence/bls-duties.jpg",
-            caption: "BLS: What Database Administrators and Architects Do"
-        },
-        {
-            src: "assets/evidence/bls-how-to-become.jpg",
-            caption: "BLS: How to Become a Database Administrator or Architect"
-        },
-        {
-            src: "assets/evidence/bls-job-outlook.png",
-            caption: "BLS: Job Outlook & Employment Growth (2025–2035)"
-        }
-    ],
-    sourceUrl: "https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm",
-    sourceText: "View BLS DBA Overview →"
-},
+                    id: "career-websites-reports",
+                    title: "Career Websites and Industry Reports",
+                    shortDesc: "Official U.S. Bureau of Labor Statistics (BLS) screenshots on duties, qualifications, and 2025–2035 job outlook.",
+                    fullDesc: "Click Next / Prev arrows to browse through all three BLS sections.",
+                    placeholderLabel: "BLS · OOH PROFILE",
+                    tagLabel: "BLS · 2025–2035",
+                    image: "assets/evidence/bls-job-outlook.png",
+                    placeholderPath: "assets/evidence/bls-job-outlook.png",
+                    images: [
+                        {
+                            src: "assets/evidence/bls-duties.jpg",
+                            title: "BLS: What Database Administrators and Architects Do",
+                            caption: "Duties, specialties, and core responsibilities",
+                            desc: "Official BLS overview of DBA and database architect duties."
+                        },
+                        {
+                            src: "assets/evidence/bls-how-to-become.jpg",
+                            title: "BLS: How to Become a Database Administrator or Architect",
+                            caption: "Education, SQL skills, certifications, and advancement",
+                            desc: "Qualification requirements and career progression notes from BLS."
+                        },
+                        {
+                            src: "assets/evidence/bls-job-outlook.png",
+                            title: "BLS: Job Outlook & Employment Growth (2025–2035)",
+                            caption: "Projected openings and growth comparison chart",
+                            desc: "Projected employment demand and chart from the Occupational Outlook Handbook."
+                        }
+                    ],
+                    sourceUrl: "https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm",
+                    sourceText: "View BLS DBA Overview →"
+                }
             ]
         },
         development: {
@@ -858,17 +919,17 @@
                     sourceText: "View CDMP Overview →"
                 },
                 {
-    id: "training-opportunities",
-    title: "Training Opportunities",
-    shortDesc: "IBM's beginner-friendly SQL course on Coursera covering practical database querying across 5 modules.",
-    fullDesc: "Official Coursera course capture for 'SQL: A Practical Introduction for Querying Databases' by IBM (Instructor: Rav Ahuja), featuring 5 modules on a flexible schedule (2 weeks at 10 hours/week).",
-    placeholderLabel: "COURSERA · IBM SQL",
-    tagLabel: "Coursera · IBM SQL",
-    image: "assets/evidence/training-opportunities.png",
-    placeholderPath: "assets/evidence/training-opportunities.png",
-    sourceUrl: "https://www.coursera.org/learn/sql-practical-introduction-for-querying-databases",
-    sourceText: "View IBM SQL Course on Coursera →"
-}
+                    id: "training-opportunities",
+                    title: "Training Opportunities",
+                    shortDesc: "IBM's beginner-friendly SQL course on Coursera covering practical database querying across 5 modules.",
+                    fullDesc: "Official Coursera course capture for 'SQL: A Practical Introduction for Querying Databases' by IBM (Instructor: Rav Ahuja), featuring 5 modules on a flexible schedule (2 weeks at 10 hours/week).",
+                    placeholderLabel: "COURSERA · IBM SQL",
+                    tagLabel: "Coursera · IBM SQL",
+                    image: "assets/evidence/training-opportunities.png",
+                    placeholderPath: "assets/evidence/training-opportunities.png",
+                    sourceUrl: "https://www.coursera.org/learn/sql-practical-introduction-for-querying-databases",
+                    sourceText: "View IBM SQL Course on Coursera →"
+                }
             ]
         },
         certificates: {
@@ -908,6 +969,26 @@
                     tagLabel: "Participation",
                     image: null,
                     placeholderPath: "assets/evidence/cert-other-records.png",
+                    images: [
+                        {
+                            src: "assets/evidence/cert-other-1.png",
+                            title: "Additional Certificate 1",
+                            caption: "Workshop / seminar participation record",
+                            desc: "Supporting participation evidence from an academic or technical session."
+                        },
+                        {
+                            src: "assets/evidence/cert-other-2.png",
+                            title: "Additional Certificate 2",
+                            caption: "Course / webinar completion record",
+                            desc: "Supporting evidence for ongoing self-paced or guided learning."
+                        },
+                        {
+                            src: "assets/evidence/cert-other-3.png",
+                            title: "Additional Certificate 3",
+                            caption: "Co-curricular / community record",
+                            desc: "Additional engagement record supporting professional readiness."
+                        }
+                    ],
                     sourceUrl: null,
                     sourceText: null
                 }
@@ -1018,12 +1099,25 @@
     const closeModalBottom = document.getElementById("close-evidence-modal-bottom");
 
     let lastFocusedElement = null;
+    let activeGalleryItem = null;
     let activeGalleryImages = [];
     let activeGalleryIndex = 0;
 
+    function fallbackImgHtml(label, path) {
+        return `
+            <div class="evidence-modal-placeholder">
+                <span class="ev-placeholder-badge">${label}</span>
+                <strong>Placeholder Ready for Your Screenshot / Certificate / Document</strong>
+                <code>${path}</code>
+            </div>
+        `.replace(/"/g, "&quot;");
+    }
+
     function renderThumbMarkup(item) {
-        if (item.image) {
-            return `<img src="${item.image}" alt="${item.title}">`;
+        const thumbSrc = (item.images && item.images.length > 0) ? item.images[0].src : item.image;
+        if (thumbSrc) {
+            const fallback = fallbackImgHtml(item.placeholderLabel || "EVIDENCE", thumbSrc);
+            return `<img src="${thumbSrc}" alt="${item.title}" onerror="this.outerHTML='${fallback}'">`;
         }
         return `
             <div class="ev-item-placeholder">
@@ -1071,51 +1165,37 @@
         overviewView.style.display = "";
     }
 
-    function renderModalGalleryGrid(item) {
-        modalPreviewEl.innerHTML = `
-            <div class="modal-gallery-grid">
-                ${item.images.map((img, i) => `
-                    <button type="button" class="modal-gallery-thumb" data-gal-idx="${i}">
-                        <img src="${img.src}" alt="${img.caption}">
-                        <span>${img.caption}</span>
-                    </button>
-                `).join("")}
-            </div>
-        `;
-        modalPreviewEl.querySelectorAll(".modal-gallery-thumb").forEach((btn) => {
-            btn.addEventListener("click", () => {
-                activeGalleryIndex = Number(btn.getAttribute("data-gal-idx"));
-                renderModalSingleImage(item);
-            });
-        });
+    function stepSlide(delta) {
+        if (!activeGalleryItem || activeGalleryImages.length === 0) return;
+        activeGalleryIndex = (activeGalleryIndex + delta + activeGalleryImages.length) % activeGalleryImages.length;
+        renderModalSlide(activeGalleryItem);
     }
 
-    function renderModalSingleImage(item) {
+    function renderModalSlide(item) {
         const current = activeGalleryImages[activeGalleryIndex];
+        const slideTitle = current.title || current.caption || item.title;
+        const slideCaption = current.caption || "";
+        const fallback = fallbackImgHtml(item.placeholderLabel || `PAGE ${activeGalleryIndex + 1}`, current.src);
+
+        modalTitleEl.textContent = slideTitle;
+        modalDescEl.textContent = current.desc || item.fullDesc;
+
         modalPreviewEl.innerHTML = `
-            <div style="width:100%; padding:10px;">
-                <div class="lightbox-nav-bar">
-                    <button type="button" id="gal-back-grid-btn" class="lightbox-nav-btn">⊞ All Screenshots</button>
-                    <span class="lightbox-counter">${activeGalleryIndex + 1} / ${activeGalleryImages.length}</span>
-                    <div>
-                        <button type="button" id="gal-prev-btn" class="lightbox-nav-btn">← Prev</button>
-                        <button type="button" id="gal-next-btn" class="lightbox-nav-btn">Next →</button>
-                    </div>
+            <div style="width:100%;">
+                <div class="modal-slider-wrap">
+                    <button type="button" id="gal-prev-btn" class="modal-arrow-btn modal-arrow-prev" aria-label="Previous image">‹</button>
+                    <img src="${current.src}" alt="${slideTitle}" class="modal-slider-img" onerror="this.outerHTML='${fallback}'">
+                    <button type="button" id="gal-next-btn" class="modal-arrow-btn modal-arrow-next" aria-label="Next image">›</button>
                 </div>
-                <img src="${current.src}" alt="${current.caption}" style="width:100%; max-height:360px; object-fit:contain; display:block; margin:0 auto;">
-                <p style="text-align:center; font-size:12.5px; color:#524a52; margin:8px 0 0; font-weight:bold;">${current.caption}</p>
+                <div class="modal-slide-meta">
+                    <span>${slideCaption}</span>
+                    <strong>${activeGalleryIndex + 1} / ${activeGalleryImages.length}</strong>
+                </div>
             </div>
         `;
 
-        document.getElementById("gal-back-grid-btn").addEventListener("click", () => renderModalGalleryGrid(item));
-        document.getElementById("gal-prev-btn").addEventListener("click", () => {
-            activeGalleryIndex = (activeGalleryIndex - 1 + activeGalleryImages.length) % activeGalleryImages.length;
-            renderModalSingleImage(item);
-        });
-        document.getElementById("gal-next-btn").addEventListener("click", () => {
-            activeGalleryIndex = (activeGalleryIndex + 1) % activeGalleryImages.length;
-            renderModalSingleImage(item);
-        });
+        document.getElementById("gal-prev-btn").addEventListener("click", () => stepSlide(-1));
+        document.getElementById("gal-next-btn").addEventListener("click", () => stepSlide(1));
     }
 
     function openModal(categoryKey, itemIdx, triggerEl) {
@@ -1129,19 +1209,27 @@
         modalDescEl.textContent = item.fullDesc;
 
         if (item.images && item.images.length > 0) {
+            activeGalleryItem = item;
             activeGalleryImages = item.images;
             activeGalleryIndex = 0;
-            renderModalGalleryGrid(item);
-        } else if (item.image) {
-            modalPreviewEl.innerHTML = `<img src="${item.image}" alt="${item.title}">`;
+            renderModalSlide(item);
         } else {
-            modalPreviewEl.innerHTML = `
-                <div class="evidence-modal-placeholder">
-                    <span class="ev-placeholder-badge">${item.placeholderLabel}</span>
-                    <strong>Placeholder Ready for Your Screenshot / Certificate / Document</strong>
-                    <code>${item.placeholderPath}</code>
-                </div>
-            `;
+            activeGalleryItem = null;
+            activeGalleryImages = [];
+            activeGalleryIndex = 0;
+
+            if (item.image) {
+                const fallback = fallbackImgHtml(item.placeholderLabel || "EVIDENCE", item.image);
+                modalPreviewEl.innerHTML = `<img src="${item.image}" alt="${item.title}" onerror="this.outerHTML='${fallback}'">`;
+            } else {
+                modalPreviewEl.innerHTML = `
+                    <div class="evidence-modal-placeholder">
+                        <span class="ev-placeholder-badge">${item.placeholderLabel}</span>
+                        <strong>Placeholder Ready for Your Screenshot / Certificate / Document</strong>
+                        <code>${item.placeholderPath}</code>
+                    </div>
+                `;
+            }
         }
 
         if (item.sourceUrl) {
@@ -1158,6 +1246,8 @@
 
     function closeModal() {
         modalBackdrop.classList.remove("open");
+        activeGalleryItem = null;
+        activeGalleryImages = [];
         if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
             lastFocusedElement.focus();
         }
@@ -1191,8 +1281,13 @@
     });
 
     document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && modalBackdrop.classList.contains("open")) {
+        if (!modalBackdrop.classList.contains("open")) return;
+        if (e.key === "Escape") {
             closeModal();
+        } else if (activeGalleryImages.length > 0 && e.key === "ArrowLeft") {
+            stepSlide(-1);
+        } else if (activeGalleryImages.length > 0 && e.key === "ArrowRight") {
+            stepSlide(1);
         }
     });
 </script>
