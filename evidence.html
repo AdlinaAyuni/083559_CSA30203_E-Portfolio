@@ -333,18 +333,18 @@
         }
 
         .evidence-modal-preview {
-    width: 100%;
-    min-height: 250px;
-    max-height: 520px;
-    border-radius: 14px;
-    background: #fff6fa;
-    border: 1px solid #f0dce5;
-    overflow-y: auto;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    margin-bottom: 16px;
-}
+            width: 100%;
+            min-height: 250px;
+            max-height: 520px;
+            border-radius: 14px;
+            background: #fff6fa;
+            border: 1px solid #f0dce5;
+            overflow-y: auto;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
 
         .evidence-modal-preview img {
             width: 100%;
@@ -404,6 +404,81 @@
             text-decoration: underline;
         }
 
+        .modal-slider-wrap {
+            position: relative;
+            width: 100%;
+            padding: 10px 44px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-slider-img {
+            width: 100%;
+            max-height: 360px;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+            border-radius: 10px;
+        }
+
+        .modal-pdf-frame {
+            width: 100%;
+            height: 380px;
+            border: 1px solid #e6cad6;
+            border-radius: 10px;
+            background: #ffffff;
+        }
+
+        .modal-arrow-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid #d97e9d;
+            background: #ffffff;
+            color: #2f2a2e;
+            font-size: 18px;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .modal-arrow-btn:hover {
+            background: #d97e9d;
+            color: #ffffff;
+        }
+
+        .modal-arrow-prev { left: 6px; }
+        .modal-arrow-next { right: 6px; }
+
+        .modal-slide-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 12.5px;
+            color: #524a52;
+            margin-top: 8px;
+            padding: 0 4px 10px;
+        }
+
+        .modal-slide-meta a {
+            color: #b95e80;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .modal-slide-meta a:hover {
+            text-decoration: underline;
+        }
+
         @media (max-width: 920px) {
             .styled-cat-grid,
             .styled-items-grid {
@@ -420,145 +495,11 @@
             .evidence-modal-dialog {
                 padding: 18px;
             }
+
+            .modal-pdf-frame {
+                height: 290px;
+            }
         }
-
-        /* Gallery grid inside modal (when an item has multiple screenshots) */
-.modal-gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-    width: 100%;
-    padding: 14px;
-}
-
-.modal-gallery-thumb {
-    border: 1.5px solid #e6cad6;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #ffffff;
-    cursor: pointer;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-    padding: 0;
-    text-align: left;
-}
-
-.modal-gallery-thumb:hover {
-    transform: translateY(-2px);
-    border-color: #b95e80;
-}
-
-.modal-gallery-thumb img {
-    width: 100%;
-    height: 140px;
-    object-fit: cover;
-    display: block;
-}
-
-.modal-gallery-thumb span {
-    display: block;
-    font-size: 11.5px;
-    font-weight: bold;
-    color: #29252a;
-    padding: 8px 10px;
-    background: #fff8fb;
-    border-top: 1px solid #f0dde5;
-}
-
-/* Lightbox navigation controls */
-.lightbox-nav-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    gap: 10px;
-    margin-bottom: 12px;
-}
-
-.lightbox-nav-btn {
-    background: #fff0f5;
-    color: #29252a;
-    border: 1px solid #e6cad6;
-    border-radius: 8px;
-    padding: 6px 14px;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background 0.2s ease, color 0.2s ease;
-}
-
-.lightbox-nav-btn:hover {
-    background: #b95e80;
-    border-color: #b95e80;
-    color: #ffffff;
-}
-
-.lightbox-counter {
-    font-size: 12px;
-    font-weight: bold;
-    color: #655d64;
-}
-
-@media (max-width: 560px) {
-    .modal-gallery-grid {
-        grid-template-columns: 1fr;
-    }
-}
-        .modal-slider-wrap {
-    position: relative;
-    width: 100%;
-    padding: 10px 44px;
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.modal-slider-img {
-    width: 100%;
-    max-height: 360px;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto;
-    border-radius: 10px;
-}
-
-.modal-arrow-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1px solid #d97e9d;
-    background: #ffffff;
-    color: #2f2a2e;
-    font-size: 18px;
-    line-height: 1;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.modal-arrow-btn:hover {
-    background: #d97e9d;
-    color: #ffffff;
-}
-
-.modal-arrow-prev { left: 6px; }
-.modal-arrow-next { right: 6px; }
-
-.modal-slide-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12.5px;
-    color: #524a52;
-    margin-top: 8px;
-    padding: 0 4px;
-}
     </style>
 </head>
 <body>
@@ -699,12 +640,12 @@
                         <div>
                             <h3>Personal Projects and Internship</h3>
                             <p>
-                                Covers diploma internship company website, HTML/CSS,
-                                MySQL/phpMyAdmin, and database ERDs.
+                                Covers diploma internship, FYP, HTML/CSS, MySQL/phpMyAdmin,
+                                database ERDs, project PDFs, and Linux assignments.
                             </p>
                         </div>
                         <div class="ev-card-meta-footer">
-                            <span class="ev-chip-tag">4 Items · Web &amp; SQL</span>
+                            <span class="ev-chip-tag">6 Items · Web, PDF &amp; Linux</span>
                             <button type="button" class="ev-view-btn" data-category="projects">◎ View</button>
                         </div>
                     </div>
@@ -823,10 +764,6 @@
 </footer>
 
 <script>
-    /*
-     * Replace `image: null` with your uploaded image path, e.g.:
-     * image: "assets/evidence/job-ad-1-snsoft.png"
-     */
     const EVIDENCE_DATA = {
         career: {
             title: "Career and Industry Evidence",
@@ -1032,7 +969,7 @@
         },
         projects: {
             title: "Personal Projects and Internship",
-            description: "Practical work from diploma internship, FYP, web interfaces, MySQL/phpMyAdmin, and database ERDs.",
+            description: "Practical work from diploma internship, FYP, web interfaces, MySQL/phpMyAdmin, database ERDs, PDFs, and Linux assignments.",
             items: [
                 {
                     id: "internship-company-website",
@@ -1149,6 +1086,58 @@
                     ],
                     sourceUrl: null,
                     sourceText: null
+                },
+                {
+                    id: "web-mobile-project-pdfs",
+                    title: "Web & Mobile Project PDFs",
+                    shortDesc: "2-page PDF viewer for the Web Project report and Mobile App Project report.",
+                    fullDesc: "Switch between the Web Project PDF and Mobile App Project PDF inside the modal, or open each file in a new tab.",
+                    placeholderLabel: "WEB & MOBILE PDF",
+                    tagLabel: "PDF · Web & Mobile",
+                    image: null,
+                    placeholderPath: "assets/evidence/project-web-report.pdf",
+                    pages: [
+                        {
+                            title: "Web Project PDF",
+                            caption: "Page 1 of 2 · Web Project Report",
+                            desc: "Documentation and system overview for the web development project.",
+                            pdf: "assets/evidence/project-web-report.pdf"
+                        },
+                        {
+                            title: "Mobile App Project PDF",
+                            caption: "Page 2 of 2 · Mobile Project Report",
+                            desc: "Documentation, screens, and workflow notes for the mobile application project.",
+                            pdf: "assets/evidence/project-mobile-report.pdf"
+                        }
+                    ],
+                    sourceUrl: null,
+                    sourceText: null
+                },
+                {
+                    id: "linux-assignments",
+                    title: "Linux Assignments (Ass 1 & Ass 2)",
+                    shortDesc: "2-page slider for Linux Assignment 1 and Linux Assignment 2.",
+                    fullDesc: "Browse between Linux Assignment 1 and Linux Assignment 2 using the left/right arrows.",
+                    placeholderLabel: "LINUX ASS 1 & 2",
+                    tagLabel: "Linux · Ass 1 & 2",
+                    image: "assets/evidence/linux-ass1.png",
+                    placeholderPath: "assets/evidence/linux-ass1.png",
+                    images: [
+                        {
+                            src: "assets/evidence/linux-ass1.png",
+                            title: "Linux Assignment 1",
+                            caption: "Page 1 of 2 · Assignment 1",
+                            desc: "Commands, setup, and screenshots for Linux Assignment 1."
+                        },
+                        {
+                            src: "assets/evidence/linux-ass2.png",
+                            title: "Linux Assignment 2",
+                            caption: "Page 2 of 2 · Assignment 2",
+                            desc: "Commands, configuration, and screenshots for Linux Assignment 2."
+                        }
+                    ],
+                    sourceUrl: null,
+                    sourceText: null
                 }
             ]
         },
@@ -1225,7 +1214,12 @@
     }
 
     function renderThumbMarkup(item) {
-        const thumbSrc = (item.images && item.images.length > 0) ? item.images[0].src : item.image;
+        const thumbSrc = (item.images && item.images.length > 0)
+            ? item.images[0].src
+            : (item.pages && item.pages.length > 0)
+                ? null
+                : item.image;
+
         if (thumbSrc) {
             return `<img src="${thumbSrc}" alt="${item.title}" data-fallback-label="${item.placeholderLabel || "EVIDENCE"}">`;
         }
@@ -1280,7 +1274,11 @@
     function stepSlide(delta) {
         if (!activeGalleryItem || activeGalleryImages.length === 0) return;
         activeGalleryIndex = (activeGalleryIndex + delta + activeGalleryImages.length) % activeGalleryImages.length;
-        renderModalSlide(activeGalleryItem);
+        if (activeGalleryItem.pages && activeGalleryItem.pages.length > 0) {
+            renderModalPdfPages(activeGalleryItem);
+        } else {
+            renderModalSlide(activeGalleryItem);
+        }
     }
 
     function renderModalSlide(item) {
@@ -1311,6 +1309,29 @@
         document.getElementById("gal-next-btn").addEventListener("click", () => stepSlide(1));
     }
 
+    function renderModalPdfPages(item) {
+        const current = activeGalleryImages[activeGalleryIndex];
+        modalTitleEl.textContent = current.title || item.title;
+        modalDescEl.textContent = current.desc || item.fullDesc;
+
+        modalPreviewEl.innerHTML = `
+            <div style="width:100%;">
+                <div class="modal-slider-wrap">
+                    <button type="button" id="gal-prev-btn" class="modal-arrow-btn modal-arrow-prev" aria-label="Previous PDF">‹</button>
+                    <iframe src="${current.pdf}" title="${current.title}" class="modal-pdf-frame"></iframe>
+                    <button type="button" id="gal-next-btn" class="modal-arrow-btn modal-arrow-next" aria-label="Next PDF">›</button>
+                </div>
+                <div class="modal-slide-meta">
+                    <span><a href="${current.pdf}" target="_blank" rel="noopener noreferrer">Open PDF in new tab →</a></span>
+                    <strong>${activeGalleryIndex + 1} / ${activeGalleryImages.length}</strong>
+                </div>
+            </div>
+        `;
+
+        document.getElementById("gal-prev-btn").addEventListener("click", () => stepSlide(-1));
+        document.getElementById("gal-next-btn").addEventListener("click", () => stepSlide(1));
+    }
+
     function openModal(categoryKey, itemIdx, triggerEl) {
         const category = EVIDENCE_DATA[categoryKey];
         const item = category && category.items[itemIdx];
@@ -1321,7 +1342,12 @@
         modalTitleEl.textContent = item.title;
         modalDescEl.textContent = item.fullDesc;
 
-        if (item.images && item.images.length > 0) {
+        if (item.pages && item.pages.length > 0) {
+            activeGalleryItem = item;
+            activeGalleryImages = item.pages;
+            activeGalleryIndex = 0;
+            renderModalPdfPages(item);
+        } else if (item.images && item.images.length > 0) {
             activeGalleryItem = item;
             activeGalleryImages = item.images;
             activeGalleryIndex = 0;
