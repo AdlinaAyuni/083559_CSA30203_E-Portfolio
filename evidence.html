@@ -655,18 +655,17 @@
                 <article class="styled-ev-card">
                     <div class="ev-card-banner">
                         <span class="ev-banner-icon">05</span>
-                        <span class="ev-banner-label">CV &amp; Online Profile</span>
+                        <span class="ev-banner-label">CV &amp; Profile</span>
                     </div>
                     <div class="ev-card-body">
                         <div>
                             <h3>Professional Profile</h3>
                             <p>
-                                Includes my updated resume/CV and LinkedIn professional profile
-                                summary.
+                                Includes my updated resume/CV preview for career readiness.
                             </p>
                         </div>
                         <div class="ev-card-meta-footer">
-                            <span class="ev-chip-tag">2 Items · Readiness</span>
+                            <span class="ev-chip-tag">1 Item · Resume / CV</span>
                             <button type="button" class="ev-view-btn" data-category="profile">◎ View</button>
                         </div>
                     </div>
@@ -696,6 +695,28 @@
             <div id="category-items-container" class="styled-items-grid"></div>
         </div>
 
+    </section>
+
+    <!-- LINKEDIN PROFILE LINK SECTION -->
+    <section id="linkedin-profile-section" class="content-card">
+        <div class="section-label">01B · PROFESSIONAL LINK</div>
+        <h2>LinkedIn Profile</h2>
+        <p class="section-intro">
+            Direct link to my LinkedIn profile for career background, skills, and Database Administration alignment.
+        </p>
+
+        <div class="detail-banner" style="margin-bottom: 0;">
+            <div>
+                <span class="ev-chip-tag">LinkedIn · External Link</span>
+                <h3 style="margin: 8px 0 4px; color: #29252a;">Adlina Ayuni — LinkedIn</h3>
+                <p style="margin: 0; font-size: 13px; color: #5c545b;">
+                    Open profile in a new tab to view full experience and connections.
+                </p>
+            </div>
+            <a href="https://www.linkedin.com/in/YOUR-PROFILE-SLUG/" target="_blank" rel="noopener noreferrer" class="ev-view-btn" style="text-decoration: none;">
+                Open LinkedIn Profile →
+            </a>
+        </div>
     </section>
 
     <!-- REFERENCES SECTION -->
@@ -1095,20 +1116,20 @@
                     placeholderLabel: "WEB & MOBILE PDF",
                     tagLabel: "PDF · Web & Mobile",
                     image: null,
-                    placeholderPath: "assets/evidence/project-web-report.pdf",
+                    placeholderPath: "assets/evidence/083559_DormApp.pdf",
                     pages: [
-    {
-        title: "Web Project PDF",
-        caption: "Page 1 of 2 · Web Project Report",
-        desc: "Documentation and system overview for the web development project.",
-        pdf: "assets/evidence/083559_CAMPUS%20EVENT%20REGISTRATION%20SYSTEM%20(1).pdf"
-    },
-    {
-        title: "Mobile App Project PDF",
-        caption: "Page 2 of 2 · Mobile Project Report",
-        desc: "Documentation, screens, and workflow notes for the mobile application project.",
-        pdf: "assets/evidence/083559_DormApp.pdf"
-    }
+                        {
+                            title: "Web Project PDF",
+                            caption: "Page 1 of 2 · Web Project Report",
+                            desc: "Documentation and system overview for the web development project.",
+                            pdf: "assets/evidence/083559_CAMPUS%20EVENT%20REGISTRATION%20SYSTEM%20(1).pdf"
+                        },
+                        {
+                            title: "Mobile App Project PDF",
+                            caption: "Page 2 of 2 · Mobile Project Report",
+                            desc: "Documentation, screens, and workflow notes for the mobile application project.",
+                            pdf: "assets/evidence/083559_DormApp.pdf"
+                        }
                     ],
                     sourceUrl: null,
                     sourceText: null
@@ -1143,33 +1164,20 @@
         },
         profile: {
             title: "Professional Profile",
-            description: "Resume/CV and professional online profile supporting career readiness.",
+            description: "Resume/CV supporting career readiness.",
             items: [
                 {
                     id: "resume-cv",
                     title: "My Resume / CV",
-                    shortDesc: "Summary preview or document capture of my academic and project background.",
+                    shortDesc: "Preview of my updated resume/CV covering academic background and projects.",
                     fullDesc: "Highlights my Computer Science (Software Development) background, internship experience, database/programming skills, and project contributions.",
                     placeholderLabel: "RESUME / CV",
                     tagLabel: "Resume / CV",
-                    image: null,
+                    image: "assets/evidence/profile-resume-cv.png",
                     placeholderPath: "assets/evidence/profile-resume-cv.png",
                     sourceUrl: null,
                     sourceText: null
-                },
-                {
-    id: "linkedin-profile",
-    title: "LinkedIn Profile",
-    shortDesc: "Direct link to my LinkedIn professional profile and career focus.",
-    fullDesc: "Open my LinkedIn profile in a new tab to view my background, technical skills, and career alignment toward Database Administration.",
-    placeholderLabel: "LINKEDIN LINK",
-    tagLabel: "External Link",
-    image: null,
-    placeholderPath: null,
-    externalOnly: true,
-    sourceUrl: "https://www.linkedin.com/in/YOUR-PROFILE-SLUG/",
-    sourceText: "Open LinkedIn Profile →"
-}
+                }
             ]
         }
     };
